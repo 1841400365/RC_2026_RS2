@@ -1,0 +1,57 @@
+{
+  "name": "stlink-only-openocd-stm32",
+  "description": "ST-Link only workflow for STM32 using OpenOCD without GDB attach. Focus on connect, reset, erase, flash, and quick diagnostics.",
+  "version": "1.0.0",
+  "author": "Codex",
+  "commands": {
+    "connect_check": {
+      "description": "Check ST-Link and target connection",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; targets; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "reset_halt": {
+      "description": "Reset and halt target, then exit",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset halt; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "flash": {
+      "description": "Flash ELF and reset (no GDB server workflow)",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"program \\\"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\\\" verify reset\" -c shutdown",
+      "working_directory": "${workspaceRoot}"
+    },
+    "mass_erase": {
+      "description": "Full chip erase",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset halt; stm32f4x mass_erase 0; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "erase_and_flash": {
+      "description": "Mass erase then flash and reset",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset halt; stm32f4x mass_erase 0; program \\\"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\\\" verify reset\" -c shutdown",
+      "working_directory": "${workspaceRoot}"
+    },
+    "run_no_debug": {
+      "description": "Reset then run target without opening debug session",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset run; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    }
+  },
+  "configuration": {
+    "project": {
+      "name": "RC_2026_RS2",
+      "elf": "${workspaceRoot}/build/Debug/RC_2026_RS2.elf",
+      "openocd_cfg": "${workspaceRoot}/config/F4.cfg"
+    },
+    "debugger": {
+      "type": "ST-Link + OpenOCD",
+      "interface": "SWD",
+      "openocd_exe": "D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe",
+      "openocd_scripts": "D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts",
+      "adapter_speed_khz": 200
+    }
+  },
+  "notes": [
+    "Use this profile when GDB is unnecessary or unstable.",
+    "Avoid running CLion debugger and OpenOCD commands at the same time to prevent ST-Link conflicts.",
+    "If init fails, check power, wiring, common ground, and NRST strategy in config/F4.cfg."
+  ]
+}

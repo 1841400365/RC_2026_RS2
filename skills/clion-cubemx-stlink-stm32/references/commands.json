@@ -1,0 +1,87 @@
+{
+  "name": "clion-cubemx-stlink-stm32",
+  "description": "Command set for STM32 development with CLion, CubeMX, and ST-Link(OpenOCD): configure, build, flash, debug, and diagnostics.",
+  "version": "1.0.0",
+  "author": "Codex",
+  "commands": {
+    "configure": {
+      "description": "Configure Debug preset from CMakePresets.json",
+      "command": "cmake --preset Debug",
+      "working_directory": "${workspaceRoot}"
+    },
+    "build": {
+      "description": "Build target RC_2026_RS2",
+      "command": "cmake --build --preset Debug --target RC_2026_RS2 -j 12",
+      "working_directory": "${workspaceRoot}"
+    },
+    "clean_build": {
+      "description": "Clean and rebuild target RC_2026_RS2",
+      "command": "cmake --build --preset Debug --target RC_2026_RS2 --clean-first -j 12",
+      "working_directory": "${workspaceRoot}"
+    },
+    "flash": {
+      "description": "Flash ELF with OpenOCD (program + verify + reset + shutdown)",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"program \\\"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\\\" verify reset\" -c shutdown",
+      "working_directory": "${workspaceRoot}"
+    },
+    "flash_erase_first": {
+      "description": "Mass erase then flash and reset",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset halt; stm32f4x mass_erase 0; program \\\"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\\\" verify reset\" -c shutdown",
+      "working_directory": "${workspaceRoot}"
+    },
+    "debug_server": {
+      "description": "Start OpenOCD debug server (gdb 3333, telnet 4444)",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset init\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "gdb_attach": {
+      "description": "Attach GDB to OpenOCD and break at main",
+      "command": "\"D:/APP/STM32/stm32cubeclt/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe\" \"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\" -ex \"target extended-remote :3333\" -ex \"monitor reset halt\" -ex \"break main\" -ex \"continue\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "status": {
+      "description": "Print OpenOCD target status",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; targets; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "reset_halt": {
+      "description": "Connect then reset halt and exit",
+      "command": "\"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"init; reset halt; shutdown\"",
+      "working_directory": "${workspaceRoot}"
+    },
+    "rebuild_and_flash": {
+      "description": "Clean rebuild then flash",
+      "command": "cmake --build --preset Debug --target RC_2026_RS2 --clean-first -j 12 && \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe\" -s \"D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts\" -f \"${workspaceRoot}/config/F4.cfg\" -c \"program \\\"${workspaceRoot}/build/Debug/RC_2026_RS2.elf\\\" verify reset\" -c shutdown",
+      "working_directory": "${workspaceRoot}"
+    }
+  },
+  "configuration": {
+    "project": {
+      "name": "RC_2026_RS2",
+      "workspace_root": "${workspaceRoot}",
+      "cmake_build_dir": "${workspaceRoot}/build/Debug",
+      "elf": "${workspaceRoot}/build/Debug/RC_2026_RS2.elf",
+      "openocd_cfg": "${workspaceRoot}/config/F4.cfg"
+    },
+    "toolchain": {
+      "cmake_generator": "Ninja",
+      "toolchain_file": "${workspaceRoot}/cmake/gcc-arm-none-eabi.cmake",
+      "gcc": "D:/APP/STM32/stm32cubeclt/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe",
+      "gdb": "D:/APP/STM32/stm32cubeclt/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe"
+    },
+    "debugger": {
+      "type": "ST-Link + OpenOCD",
+      "interface": "SWD",
+      "openocd_exe": "D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/bin/openocd.exe",
+      "openocd_scripts": "D:/APP/STM32/stm32cubeclt/openocd-20260121/OpenOCD-20260121-0.12.0/share/openocd/scripts",
+      "adapter_speed_khz": 200
+    }
+  },
+  "notes": [
+    "If OpenOCD cannot connect, check ST-Link occupancy, power, SWD wiring, and common ground.",
+    "If GDB reports errno 10061, make sure debug_server is running.",
+    "If flash succeeds but behavior is wrong, confirm firmware reached main loop via UART or breakpoints.",
+    "This skill is aligned to the project's CMake preset output at build/Debug.",
+    "Paths are machine-specific. Update if your install directory changes."
+  ]
+}
