@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmake --build --preset Debug)",
+      "WebSearch"
+    ]
+  }
+}

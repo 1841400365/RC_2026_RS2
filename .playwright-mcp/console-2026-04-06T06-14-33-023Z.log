@@ -1,0 +1,4 @@
+[    2831ms] [LOG] 集群标示：cloud-node-prod-3 @ https://skillhub.tencent.com/about:101
+[    3336ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api.skillhub.tencent.com/api/v1/auth/me:0
+[    4794ms] [ERROR] Access to fetch at 'https://dnspod.cloud.tencent.com/ajax/rainbow?action=getRainbowConfig' from origin 'https://skillhub.tencent.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://skillhub.tencent.com/about:0
+[    4794ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://dnspod.cloud.tencent.com/ajax/rainbow?action=getRainbowConfig:0

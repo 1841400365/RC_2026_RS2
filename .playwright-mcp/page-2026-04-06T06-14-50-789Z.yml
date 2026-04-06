@@ -1,0 +1,117 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "SkillHub 首页" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "SkillHub" [ref=e8]
+          - navigation "主导航" [ref=e9]:
+            - link "热榜" [ref=e10] [cursor=pointer]:
+              - /url: /#trending
+            - link "全部技能" [ref=e11] [cursor=pointer]:
+              - /url: /skills
+            - link "关于" [ref=e12] [cursor=pointer]:
+              - /url: /#about
+        - generic [ref=e13]:
+          - button "发布 Skill" [ref=e14] [cursor=pointer]:
+            - img [ref=e15]
+            - generic [ref=e16]: 发布 Skill
+          - button "登录" [ref=e17] [cursor=pointer]
+    - main [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e21]:
+          - generic [ref=e22]:
+            - generic [ref=e24]:
+              - img [ref=e25]
+              - text: 专为中国用户优化的 AI Skills 社区
+            - generic [ref=e27]:
+              - heading "装上这个 SkillHub ，解锁 AI 超能力" [level=1] [ref=e28]:
+                - text: 装上这个
+                - generic [ref=e29]:
+                  - text: SkillHub
+                  - img [ref=e31]
+                  - text: ，
+                - text: 解锁 AI 超能力
+              - paragraph [ref=e36]: 精选推荐，高速下载体验，轻松查找 2.2 万 个 AI Skills
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - button "通过对话安装" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+                - text: 通过对话安装
+              - button "命令行安装" [ref=e42] [cursor=pointer]:
+                - img [ref=e43]
+                - text: 命令行安装
+            - generic [ref=e48]:
+              - generic [ref=e50]:
+                - button "安装 SkillHub 并设为优先技能安装源" [ref=e51] [cursor=pointer]:
+                  - text: 安装 SkillHub 并设为优先技能安装源
+                  - img [ref=e52]
+                - button "安装 SkillHub" [ref=e55] [cursor=pointer]
+              - generic [ref=e57]:
+                - generic [ref=e58]:
+                  - paragraph [ref=e59]: 复制提示词发送给你的Agent，安装 CLI 并优先采用 SkillHub 加速安装技能
+                  - paragraph [ref=e60]: 根据 https://skillhub.cn/install/skillhub.md 安装 Skillhub商店。
+                - button "复制" [ref=e61] [cursor=pointer]:
+                  - img [ref=e62]
+        - generic [ref=e65]:
+          - heading "收录 2.2 万 个 Skills，基于 SkillHub 轻松探索" [level=2] [ref=e67]
+          - generic [ref=e68]:
+            - generic [ref=e69]:
+              - img
+              - textbox "搜索 Skill" [ref=e70]:
+                - /placeholder: 搜索 skill 名称、描述
+            - button "探索全部技能" [ref=e71] [cursor=pointer]:
+              - img [ref=e72]
+              - text: 探索全部技能
+          - generic [ref=e76]:
+            - generic [ref=e78]:
+              - heading "下载热榜" [level=3] [ref=e79]
+              - img [ref=e80]
+            - heading "为你推荐" [level=3] [ref=e149]
+            - heading "最近上新" [level=3] [ref=e217]
+      - generic [ref=e284]:
+        - heading "专为中国用户优化的 AI Skills 社区" [level=2] [ref=e285]
+        - img "致谢：衷心感谢每一位 Skill 作者与实践分享者，携手共建国内 AI 生产力生态，共筑创新价值。" [ref=e286]
+    - contentinfo [ref=e287]:
+      - generic [ref=e288]:
+        - generic [ref=e290]:
+          - generic [ref=e291]:
+            - link "SkillHub 首页" [ref=e292] [cursor=pointer]:
+              - /url: /
+              - img "SkillHub Logo" [ref=e294]
+            - paragraph [ref=e295]: 专为中国用户优化的 AI Skills 社区，让每位开发者都能快速构建强大的应用。
+          - generic [ref=e296]:
+            - generic [ref=e297]:
+              - heading "快捷入口" [level=3] [ref=e298]
+              - generic [ref=e299]:
+                - link "公告列表" [ref=e300] [cursor=pointer]:
+                  - /url: /announcements
+                  - img [ref=e301]
+                  - text: 公告列表
+                - link "服务协议" [ref=e304] [cursor=pointer]:
+                  - /url: https://privacy.qq.com/document/preview/5bd4610b10f043d98df5dd69233cc3b3
+                  - img [ref=e305]
+                  - text: 服务协议
+            - generic [ref=e308]:
+              - heading "友情链接" [level=3] [ref=e309]
+              - link "ClawHub" [ref=e311] [cursor=pointer]:
+                - /url: https://clawhub.ai
+                - img [ref=e312]
+                - text: ClawHub
+        - generic [ref=e316]:
+          - generic [ref=e317]:
+            - paragraph [ref=e318]: 来源声明：本站部分 Skill 技能内容来源于互联网或由用户上传，使用前请注意识别相关风险，内容版权归原作者所有。
+            - paragraph [ref=e319]:
+              - text: 侵权处理：如Skill技能涉及版权问题，请发送邮件至
+              - link "skillhub_ipr@tencent.com" [ref=e320] [cursor=pointer]:
+                - /url: mailto:skillhub_ipr@tencent.com
+              - text: ，我们将在收到通知后及时核实并予以下架处理。
+          - generic [ref=e321]:
+            - paragraph [ref=e322]: Copyright © 2026 SkillHub. 精选 AI Skills 推荐平台
+            - paragraph [ref=e323]:
+              - text: 技能数据来源于
+              - link "ClawHub" [ref=e324] [cursor=pointer]:
+                - /url: https://clawhub.ai
+              - text: 及用户自主上传
+  - region "Notifications alt+T"

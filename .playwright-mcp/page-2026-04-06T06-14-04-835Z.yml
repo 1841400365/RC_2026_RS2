@@ -1,0 +1,1983 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "SkillHub 首页" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "SkillHub" [ref=e8]
+          - navigation "主导航" [ref=e9]:
+            - link "热榜" [ref=e10] [cursor=pointer]:
+              - /url: /#trending
+            - link "全部技能" [ref=e11] [cursor=pointer]:
+              - /url: /skills
+            - link "关于" [ref=e12] [cursor=pointer]:
+              - /url: /#about
+        - generic [ref=e13]:
+          - button "发布 Skill" [ref=e14] [cursor=pointer]:
+            - img [ref=e15]
+            - generic [ref=e16]: 发布 Skill
+          - button "登录" [ref=e17] [cursor=pointer]
+    - main [ref=e18]:
+      - generic [ref=e19]:
+        - generic [ref=e21]:
+          - generic [ref=e22]:
+            - generic [ref=e24]:
+              - img [ref=e25]
+              - text: 专为中国用户优化的 AI Skills 社区
+            - generic [ref=e27]:
+              - heading "装上这个 SkillHub ，解锁 AI 超能力" [level=1] [ref=e28]:
+                - text: 装上这个
+                - generic [ref=e29]:
+                  - text: SkillHub
+                  - img [ref=e31]
+                  - text: ，
+                - text: 解锁 AI 超能力
+              - paragraph [ref=e36]: 精选推荐，高速下载体验，轻松查找 3.3 万 个 AI Skills
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - button "通过对话安装" [ref=e39] [cursor=pointer]:
+                - img [ref=e40]
+                - text: 通过对话安装
+              - button "命令行安装" [ref=e42] [cursor=pointer]:
+                - img [ref=e43]
+                - text: 命令行安装
+            - generic [ref=e48]:
+              - generic [ref=e50]:
+                - button "安装 SkillHub 并设为优先技能安装源" [ref=e51] [cursor=pointer]:
+                  - text: 安装 SkillHub 并设为优先技能安装源
+                  - img [ref=e52]
+                - button "安装 SkillHub" [ref=e55] [cursor=pointer]
+              - generic [ref=e57]:
+                - generic [ref=e58]:
+                  - paragraph [ref=e59]: 复制提示词发送给你的Agent，安装 CLI 并优先采用 SkillHub 加速安装技能
+                  - paragraph [ref=e60]: 根据 https://skillhub.cn/install/skillhub.md 安装 Skillhub商店。
+                - button "复制" [ref=e61] [cursor=pointer]:
+                  - img [ref=e62]
+        - generic [ref=e65]:
+          - heading "收录 3.3 万 个 Skills，基于 SkillHub 轻松探索" [level=2] [ref=e67]
+          - generic [ref=e68]:
+            - generic [ref=e69]:
+              - img
+              - textbox "搜索 Skill" [ref=e70]:
+                - /placeholder: 搜索 skill 名称、描述
+            - button "探索全部技能" [ref=e71] [cursor=pointer]:
+              - img [ref=e72]
+              - text: 探索全部技能
+          - generic [ref=e76]:
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - heading "下载热榜" [level=3] [ref=e79]
+                - img [ref=e80]
+              - generic [ref=e82]:
+                - link "查看 self-improving-agent 详情" [ref=e83] [cursor=pointer]:
+                  - /url: /skills/self-improving-agent
+                  - generic [ref=e84]: S
+                  - generic [ref=e85]:
+                    - generic [ref=e86]: self-improving-agent
+                    - generic [ref=e87]:
+                      - generic [ref=e88]: AI增强
+                      - generic [ref=e89]:
+                        - img [ref=e90]
+                        - text: 2.8 千
+                      - generic [ref=e93]:
+                        - img [ref=e94]
+                        - text: 38.2 万
+                - link "查看 Find Skills 详情" [ref=e96] [cursor=pointer]:
+                  - /url: /skills/find-skills
+                  - generic [ref=e97]: F
+                  - generic [ref=e98]:
+                    - generic [ref=e99]: Find Skills
+                    - generic [ref=e100]:
+                      - generic [ref=e101]: 工具
+                      - generic [ref=e102]:
+                        - img [ref=e103]
+                        - text: "907"
+                      - generic [ref=e106]:
+                        - img [ref=e107]
+                        - text: 27.7 万
+                - link "查看 Summarize 详情" [ref=e109] [cursor=pointer]:
+                  - /url: /skills/summarize
+                  - generic [ref=e110]: S
+                  - generic [ref=e111]:
+                    - generic [ref=e112]: Summarize
+                    - generic [ref=e113]:
+                      - generic [ref=e114]: 信息处理
+                      - generic [ref=e115]:
+                        - img [ref=e116]
+                        - text: "637"
+                      - generic [ref=e119]:
+                        - img [ref=e120]
+                        - text: 23.7 万
+                - link "查看 Agent Browser 详情" [ref=e122] [cursor=pointer]:
+                  - /url: /skills/agent-browser
+                  - generic [ref=e123]: A
+                  - generic [ref=e124]:
+                    - generic [ref=e125]: Agent Browser
+                    - generic [ref=e126]:
+                      - generic [ref=e127]: 浏览器自动化
+                      - generic [ref=e128]:
+                        - img [ref=e129]
+                        - text: "597"
+                      - generic [ref=e132]:
+                        - img [ref=e133]
+                        - text: 17.1 万
+                - link "查看 ontology 详情" [ref=e135] [cursor=pointer]:
+                  - /url: /skills/ontology
+                  - generic [ref=e136]: O
+                  - generic [ref=e137]:
+                    - generic [ref=e138]: ontology
+                    - generic [ref=e139]:
+                      - generic [ref=e140]: 知识管理
+                      - generic [ref=e141]:
+                        - img [ref=e142]
+                        - text: "406"
+                      - generic [ref=e145]:
+                        - img [ref=e146]
+                        - text: 16.0 万
+                - link "查看 Self-Improving + Proactive Agent 详情" [ref=e148] [cursor=pointer]:
+                  - /url: /skills/self-improving
+                  - generic [ref=e149]: S
+                  - generic [ref=e150]:
+                    - generic [ref=e151]: Self-Improving + Proactive Agent
+                    - generic [ref=e152]:
+                      - generic [ref=e153]:
+                        - img [ref=e154]
+                        - text: "694"
+                      - generic [ref=e157]:
+                        - img [ref=e158]
+                        - text: 15.8 万
+                - link "查看 Github 详情" [ref=e160] [cursor=pointer]:
+                  - /url: /skills/github
+                  - generic [ref=e161]: G
+                  - generic [ref=e162]:
+                    - generic [ref=e163]: Github
+                    - generic [ref=e164]:
+                      - generic [ref=e165]: 开发工具
+                      - generic [ref=e166]:
+                        - img [ref=e167]
+                        - text: "376"
+                      - generic [ref=e170]:
+                        - img [ref=e171]
+                        - text: 15.6 万
+                - link "查看 Skill Vetter 详情" [ref=e173] [cursor=pointer]:
+                  - /url: /skills/skill-vetter
+                  - generic [ref=e174]: S
+                  - generic [ref=e175]:
+                    - generic [ref=e176]: Skill Vetter
+                    - generic [ref=e177]:
+                      - generic [ref=e178]:
+                        - img [ref=e179]
+                        - text: "432"
+                      - generic [ref=e182]:
+                        - img [ref=e183]
+                        - text: 14.0 万
+                - link "查看 Proactive Agent 详情" [ref=e185] [cursor=pointer]:
+                  - /url: /skills/proactive-agent
+                  - generic [ref=e186]: P
+                  - generic [ref=e187]:
+                    - generic [ref=e188]: Proactive Agent
+                    - generic [ref=e189]:
+                      - generic [ref=e190]: AI增强
+                      - generic [ref=e191]:
+                        - img [ref=e192]
+                        - text: "559"
+                      - generic [ref=e195]:
+                        - img [ref=e196]
+                        - text: 12.9 万
+                - link "查看 Gog 详情" [ref=e198] [cursor=pointer]:
+                  - /url: /skills/gog
+                  - generic [ref=e199]: G
+                  - generic [ref=e200]:
+                    - generic [ref=e201]: Gog
+                    - generic [ref=e202]:
+                      - generic [ref=e203]: 办公协同
+                      - generic [ref=e204]:
+                        - img [ref=e205]
+                        - text: "745"
+                      - generic [ref=e208]:
+                        - img [ref=e209]
+                        - text: 12.8 万
+                - link "查看 Weather 详情" [ref=e211] [cursor=pointer]:
+                  - /url: /skills/weather
+                  - generic [ref=e212]: W
+                  - generic [ref=e213]:
+                    - generic [ref=e214]: Weather
+                    - generic [ref=e215]:
+                      - generic [ref=e216]: 垂直场景
+                      - generic [ref=e217]:
+                        - img [ref=e218]
+                        - text: "295"
+                      - generic [ref=e221]:
+                        - img [ref=e222]
+                        - text: 12.6 万
+                - link "查看 Nano Banana Pro 详情" [ref=e224] [cursor=pointer]:
+                  - /url: /skills/nano-banana-pro
+                  - generic [ref=e225]: "N"
+                  - generic [ref=e226]:
+                    - generic [ref=e227]: Nano Banana Pro
+                    - generic [ref=e228]:
+                      - generic [ref=e229]: AI增强
+                      - generic [ref=e230]:
+                        - img [ref=e231]
+                        - text: "275"
+                      - generic [ref=e234]:
+                        - img [ref=e235]
+                        - text: 9.2 万
+                - link "查看 CodeConductor.ai 详情" [ref=e237] [cursor=pointer]:
+                  - /url: /skills/codeconductor
+                  - generic [ref=e238]: C
+                  - generic [ref=e239]:
+                    - generic [ref=e240]: CodeConductor.ai
+                    - generic [ref=e241]:
+                      - generic [ref=e242]:
+                        - img [ref=e243]
+                        - text: "0"
+                      - generic [ref=e246]:
+                        - img [ref=e247]
+                        - text: 9.0 万
+                - link "查看 Multi Search Engine 详情" [ref=e249] [cursor=pointer]:
+                  - /url: /skills/multi-search-engine
+                  - generic [ref=e250]: M
+                  - generic [ref=e251]:
+                    - generic [ref=e252]: Multi Search Engine
+                    - generic [ref=e253]:
+                      - generic [ref=e254]:
+                        - img [ref=e255]
+                        - text: "299"
+                      - generic [ref=e258]:
+                        - img [ref=e259]
+                        - text: 8.4 万
+                - link "查看 Humanizer 详情" [ref=e261] [cursor=pointer]:
+                  - /url: /skills/humanizer
+                  - generic [ref=e262]: H
+                  - generic [ref=e263]:
+                    - generic [ref=e264]: Humanizer
+                    - generic [ref=e265]:
+                      - generic [ref=e266]: AI增强
+                      - generic [ref=e267]:
+                        - img [ref=e268]
+                        - text: "418"
+                      - generic [ref=e271]:
+                        - img [ref=e272]
+                        - text: 8.4 万
+                - link "查看 AdMapix 详情" [ref=e274] [cursor=pointer]:
+                  - /url: /skills/admapix
+                  - generic [ref=e275]: A
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: AdMapix
+                    - generic [ref=e278]:
+                      - generic [ref=e279]:
+                        - img [ref=e280]
+                        - text: "202"
+                      - generic [ref=e283]:
+                        - img [ref=e284]
+                        - text: 8.4 万
+                - link "查看 Obsidian 详情" [ref=e286] [cursor=pointer]:
+                  - /url: /skills/obsidian
+                  - generic [ref=e287]: O
+                  - generic [ref=e288]:
+                    - generic [ref=e289]: Obsidian
+                    - generic [ref=e290]:
+                      - generic [ref=e291]: 知识管理
+                      - generic [ref=e292]:
+                        - img [ref=e293]
+                        - text: "274"
+                      - generic [ref=e296]:
+                        - img [ref=e297]
+                        - text: 8.1 万
+                - link "查看 Baidu Search 详情" [ref=e299] [cursor=pointer]:
+                  - /url: /skills/baidu-search
+                  - generic [ref=e300]: B
+                  - generic [ref=e301]:
+                    - generic [ref=e302]: Baidu Search
+                    - generic [ref=e303]:
+                      - generic [ref=e304]: 搜索研究
+                      - generic [ref=e305]:
+                        - img [ref=e306]
+                        - text: "169"
+                      - generic [ref=e309]:
+                        - img [ref=e310]
+                        - text: 8.1 万
+                - link "查看 Nano Pdf 详情" [ref=e312] [cursor=pointer]:
+                  - /url: /skills/nano-pdf
+                  - generic [ref=e313]: "N"
+                  - generic [ref=e314]:
+                    - generic [ref=e315]: Nano Pdf
+                    - generic [ref=e316]:
+                      - generic [ref=e317]: 信息处理
+                      - generic [ref=e318]:
+                        - img [ref=e319]
+                        - text: "148"
+                      - generic [ref=e322]:
+                        - img [ref=e323]
+                        - text: 7.2 万
+                - link "查看 API Gateway 详情" [ref=e325] [cursor=pointer]:
+                  - /url: /skills/api-gateway
+                  - generic [ref=e326]: A
+                  - generic [ref=e327]:
+                    - generic [ref=e328]: API Gateway
+                    - generic [ref=e329]:
+                      - generic [ref=e330]: 办公协同
+                      - generic [ref=e331]:
+                        - img [ref=e332]
+                        - text: "275"
+                      - generic [ref=e335]:
+                        - img [ref=e336]
+                        - text: 6.8 万
+                - link "查看 Notion 详情" [ref=e338] [cursor=pointer]:
+                  - /url: /skills/notion
+                  - generic [ref=e339]: "N"
+                  - generic [ref=e340]:
+                    - generic [ref=e341]: Notion
+                    - generic [ref=e342]:
+                      - generic [ref=e343]: 知识管理
+                      - generic [ref=e344]:
+                        - img [ref=e345]
+                        - text: "190"
+                      - generic [ref=e348]:
+                        - img [ref=e349]
+                        - text: 6.5 万
+                - link "查看 Sonoscli 详情" [ref=e351] [cursor=pointer]:
+                  - /url: /skills/sonoscli
+                  - generic [ref=e352]: S
+                  - generic [ref=e353]:
+                    - generic [ref=e354]: Sonoscli
+                    - generic [ref=e355]:
+                      - generic [ref=e356]: 垂直场景
+                      - generic [ref=e357]:
+                        - img [ref=e358]
+                        - text: "41"
+                      - generic [ref=e361]:
+                        - img [ref=e362]
+                        - text: 6.4 万
+                - link "查看 Auto-Updater Skill 详情" [ref=e364] [cursor=pointer]:
+                  - /url: /skills/auto-updater
+                  - generic [ref=e365]: A
+                  - generic [ref=e366]:
+                    - generic [ref=e367]: Auto-Updater Skill
+                    - generic [ref=e368]:
+                      - generic [ref=e369]: AI增强
+                      - generic [ref=e370]:
+                        - img [ref=e371]
+                        - text: "282"
+                      - generic [ref=e374]:
+                        - img [ref=e375]
+                        - text: 6.0 万
+                - link "查看 Openai Whisper 详情" [ref=e377] [cursor=pointer]:
+                  - /url: /skills/openai-whisper
+                  - generic [ref=e378]: O
+                  - generic [ref=e379]:
+                    - generic [ref=e380]: Openai Whisper
+                    - generic [ref=e381]:
+                      - generic [ref=e382]: 多媒体
+                      - generic [ref=e383]:
+                        - img [ref=e384]
+                        - text: "215"
+                      - generic [ref=e387]:
+                        - img [ref=e388]
+                        - text: 5.8 万
+                - link "查看 Skill Creator 详情" [ref=e390] [cursor=pointer]:
+                  - /url: /skills/skill-creator
+                  - generic [ref=e391]: S
+                  - generic [ref=e392]:
+                    - generic [ref=e393]: Skill Creator
+                    - generic [ref=e394]:
+                      - generic [ref=e395]: AI增强
+                      - generic [ref=e396]:
+                        - img [ref=e397]
+                        - text: "152"
+                      - generic [ref=e400]:
+                        - img [ref=e401]
+                        - text: 5.8 万
+                - link "查看 Free Ride - Unlimited free AI 详情" [ref=e403] [cursor=pointer]:
+                  - /url: /skills/free-ride
+                  - generic [ref=e404]: F
+                  - generic [ref=e405]:
+                    - generic [ref=e406]: Free Ride - Unlimited free AI
+                    - generic [ref=e407]:
+                      - generic [ref=e408]: AI增强
+                      - generic [ref=e409]:
+                        - img [ref=e410]
+                        - text: "347"
+                      - generic [ref=e413]:
+                        - img [ref=e414]
+                        - text: 5.6 万
+                - link "查看 Mcporter 详情" [ref=e416] [cursor=pointer]:
+                  - /url: /skills/mcporter
+                  - generic [ref=e417]: M
+                  - generic [ref=e418]:
+                    - generic [ref=e419]: Mcporter
+                    - generic [ref=e420]:
+                      - generic [ref=e421]: 开发工具
+                      - generic [ref=e422]:
+                        - img [ref=e423]
+                        - text: "140"
+                      - generic [ref=e426]:
+                        - img [ref=e427]
+                        - text: 5.2 万
+                - link "查看 Word / DOCX 详情" [ref=e429] [cursor=pointer]:
+                  - /url: /skills/word-docx
+                  - generic [ref=e430]: W
+                  - generic [ref=e431]:
+                    - generic [ref=e432]: Word / DOCX
+                    - generic [ref=e433]:
+                      - generic [ref=e434]:
+                        - img [ref=e435]
+                        - text: "147"
+                      - generic [ref=e438]:
+                        - img [ref=e439]
+                        - text: 5.2 万
+                - link "查看 Automation Workflows 详情" [ref=e441] [cursor=pointer]:
+                  - /url: /skills/automation-workflows
+                  - generic [ref=e442]: A
+                  - generic [ref=e443]:
+                    - generic [ref=e444]: Automation Workflows
+                    - generic [ref=e445]:
+                      - generic [ref=e446]: 自动化
+                      - generic [ref=e447]:
+                        - img [ref=e448]
+                        - text: "182"
+                      - generic [ref=e451]:
+                        - img [ref=e452]
+                        - text: 5.1 万
+                - link "查看 video-generator-seedance 详情" [ref=e454] [cursor=pointer]:
+                  - /url: /skills/video-generator-seedance
+                  - generic [ref=e455]: V
+                  - generic [ref=e456]:
+                    - generic [ref=e457]: video-generator-seedance
+                    - generic [ref=e458]:
+                      - generic [ref=e459]:
+                        - img [ref=e460]
+                        - text: "1"
+                      - generic [ref=e463]:
+                        - img [ref=e464]
+                        - text: 5.1 万
+                - link "查看 Agent Browser 详情" [ref=e466] [cursor=pointer]:
+                  - /url: /skills/agent-browser-clawdbot
+                  - generic [ref=e467]: A
+                  - generic [ref=e468]:
+                    - generic [ref=e469]: Agent Browser
+                    - generic [ref=e470]:
+                      - generic [ref=e471]:
+                        - img [ref=e472]
+                        - text: "164"
+                      - generic [ref=e475]:
+                        - img [ref=e476]
+                        - text: 5.0 万
+                - link "查看 Excel / XLSX 详情" [ref=e478] [cursor=pointer]:
+                  - /url: /skills/excel-xlsx
+                  - generic [ref=e479]: E
+                  - generic [ref=e480]:
+                    - generic [ref=e481]: Excel / XLSX
+                    - generic [ref=e482]:
+                      - generic [ref=e483]:
+                        - img [ref=e484]
+                        - text: "123"
+                      - generic [ref=e487]:
+                        - img [ref=e488]
+                        - text: 4.8 万
+                - link "查看 Brave Search 详情" [ref=e490] [cursor=pointer]:
+                  - /url: /skills/brave-search
+                  - generic [ref=e491]: B
+                  - generic [ref=e492]:
+                    - generic [ref=e493]: Brave Search
+                    - generic [ref=e494]:
+                      - generic [ref=e495]: 搜索研究
+                      - generic [ref=e496]:
+                        - img [ref=e497]
+                        - text: "151"
+                      - generic [ref=e500]:
+                        - img [ref=e501]
+                        - text: 4.7 万
+                - link "查看 Molt Speak 详情" [ref=e503] [cursor=pointer]:
+                  - /url: /skills/moltspeak
+                  - generic [ref=e504]: M
+                  - generic [ref=e505]:
+                    - generic [ref=e506]: Molt Speak
+                    - generic [ref=e507]:
+                      - generic [ref=e508]:
+                        - img [ref=e509]
+                        - text: "2"
+                      - generic [ref=e512]:
+                        - img [ref=e513]
+                        - text: 4.6 万
+                - link "查看 Football Automated Value Betting 详情" [ref=e515] [cursor=pointer]:
+                  - /url: /skills/football-automated-value-betting
+                  - generic [ref=e516]: F
+                  - generic [ref=e517]:
+                    - generic [ref=e518]: Football Automated Value Betting
+                    - generic [ref=e519]:
+                      - generic [ref=e520]:
+                        - img [ref=e521]
+                        - text: "0"
+                      - generic [ref=e524]:
+                        - img [ref=e525]
+                        - text: 4.3 万
+                - link "查看 Tavily 搜索 详情" [ref=e527] [cursor=pointer]:
+                  - /url: /skills/openclaw-tavily-search
+                  - generic [ref=e528]: T
+                  - generic [ref=e529]:
+                    - generic [ref=e530]: Tavily 搜索
+                    - generic [ref=e531]:
+                      - generic [ref=e532]:
+                        - img [ref=e533]
+                        - text: "77"
+                      - generic [ref=e536]:
+                        - img [ref=e537]
+                        - text: 4.3 万
+                - link "查看 Stock Analysis 详情" [ref=e539] [cursor=pointer]:
+                  - /url: /skills/stock-analysis
+                  - generic [ref=e540]: S
+                  - generic [ref=e541]:
+                    - generic [ref=e542]: Stock Analysis
+                    - generic [ref=e543]:
+                      - generic [ref=e544]: 数据分析
+                      - generic [ref=e545]:
+                        - img [ref=e546]
+                        - text: "164"
+                      - generic [ref=e549]:
+                        - img [ref=e550]
+                        - text: 4.3 万
+                - link "查看 Humanize AI text 详情" [ref=e552] [cursor=pointer]:
+                  - /url: /skills/humanize-ai-text
+                  - generic [ref=e553]: H
+                  - generic [ref=e554]:
+                    - generic [ref=e555]: Humanize AI text
+                    - generic [ref=e556]:
+                      - generic [ref=e557]:
+                        - img [ref=e558]
+                        - text: "144"
+                      - generic [ref=e561]:
+                        - img [ref=e562]
+                        - text: 3.9 万
+                - link "查看 Desktop Control 详情" [ref=e564] [cursor=pointer]:
+                  - /url: /skills/desktop-control
+                  - generic [ref=e565]: D
+                  - generic [ref=e566]:
+                    - generic [ref=e567]: Desktop Control
+                    - generic [ref=e568]:
+                      - generic [ref=e569]:
+                        - img [ref=e570]
+                        - text: "215"
+                      - generic [ref=e573]:
+                        - img [ref=e574]
+                        - text: 3.8 万
+                - link "查看 Elite Longterm Memory 详情" [ref=e576] [cursor=pointer]:
+                  - /url: /skills/elite-longterm-memory
+                  - generic [ref=e577]: E
+                  - generic [ref=e578]:
+                    - generic [ref=e579]: Elite Longterm Memory
+                    - generic [ref=e580]:
+                      - generic [ref=e581]: AI增强
+                      - generic [ref=e582]:
+                        - img [ref=e583]
+                        - text: "133"
+                      - generic [ref=e586]:
+                        - img [ref=e587]
+                        - text: 3.7 万
+                - link "查看 YouTube Watcher 详情" [ref=e589] [cursor=pointer]:
+                  - /url: /skills/youtube-watcher
+                  - generic [ref=e590]: "Y"
+                  - generic [ref=e591]:
+                    - generic [ref=e592]: YouTube Watcher
+                    - generic [ref=e593]:
+                      - generic [ref=e594]: 信息处理
+                      - generic [ref=e595]:
+                        - img [ref=e596]
+                        - text: "218"
+                      - generic [ref=e599]:
+                        - img [ref=e600]
+                        - text: 3.6 万
+                - link "查看 ByteRover 详情" [ref=e602] [cursor=pointer]:
+                  - /url: /skills/byterover
+                  - generic [ref=e603]: B
+                  - generic [ref=e604]:
+                    - generic [ref=e605]: ByteRover
+                    - generic [ref=e606]:
+                      - generic [ref=e607]: 知识管理
+                      - generic [ref=e608]:
+                        - img [ref=e609]
+                        - text: "98"
+                      - generic [ref=e612]:
+                        - img [ref=e613]
+                        - text: 3.5 万
+                - link "查看 Browser Use 详情" [ref=e615] [cursor=pointer]:
+                  - /url: /skills/browser-use
+                  - generic [ref=e616]: B
+                  - generic [ref=e617]:
+                    - generic [ref=e618]: Browser Use
+                    - generic [ref=e619]:
+                      - generic [ref=e620]: 浏览器自动化
+                      - generic [ref=e621]:
+                        - img [ref=e622]
+                        - text: "65"
+                      - generic [ref=e625]:
+                        - img [ref=e626]
+                        - text: 3.4 万
+                - link "查看 imap-smtp-email 详情" [ref=e628] [cursor=pointer]:
+                  - /url: /skills/imap-smtp-email
+                  - generic [ref=e629]: I
+                  - generic [ref=e630]:
+                    - generic [ref=e631]: imap-smtp-email
+                    - generic [ref=e632]:
+                      - generic [ref=e633]:
+                        - img [ref=e634]
+                        - text: "79"
+                      - generic [ref=e637]:
+                        - img [ref=e638]
+                        - text: 3.4 万
+                - link "查看 Clawdbot Documentation Expert 详情" [ref=e640] [cursor=pointer]:
+                  - /url: /skills/clawddocs
+                  - generic [ref=e641]: C
+                  - generic [ref=e642]:
+                    - generic [ref=e643]: Clawdbot Documentation Expert
+                    - generic [ref=e644]:
+                      - generic [ref=e645]: 开发工具
+                      - generic [ref=e646]:
+                        - img [ref=e647]
+                        - text: "256"
+                      - generic [ref=e650]:
+                        - img [ref=e651]
+                        - text: 3.3 万
+                - link "查看 Video Frames 详情" [ref=e653] [cursor=pointer]:
+                  - /url: /skills/video-frames
+                  - generic [ref=e654]: V
+                  - generic [ref=e655]:
+                    - generic [ref=e656]: Video Frames
+                    - generic [ref=e657]:
+                      - generic [ref=e658]: 多媒体
+                      - generic [ref=e659]:
+                        - img [ref=e660]
+                        - text: "79"
+                      - generic [ref=e663]:
+                        - img [ref=e664]
+                        - text: 3.3 万
+                - link "查看 Evolver 详情" [ref=e666] [cursor=pointer]:
+                  - /url: /skills/evolver
+                  - generic [ref=e667]: E
+                  - generic [ref=e668]:
+                    - generic [ref=e669]: Evolver
+                    - generic [ref=e670]:
+                      - generic [ref=e671]:
+                        - img [ref=e672]
+                        - text: "58"
+                      - generic [ref=e675]:
+                        - img [ref=e676]
+                        - text: 3.2 万
+                - link "查看 Himalaya 详情" [ref=e678] [cursor=pointer]:
+                  - /url: /skills/himalaya
+                  - generic [ref=e679]: H
+                  - generic [ref=e680]:
+                    - generic [ref=e681]: Himalaya
+                    - generic [ref=e682]:
+                      - generic [ref=e683]: 办公协同
+                      - generic [ref=e684]:
+                        - img [ref=e685]
+                        - text: "50"
+                      - generic [ref=e688]:
+                        - img [ref=e689]
+                        - text: 3.1 万
+                - link "查看 News Summary 详情" [ref=e691] [cursor=pointer]:
+                  - /url: /skills/news-summary
+                  - generic [ref=e692]: "N"
+                  - generic [ref=e693]:
+                    - generic [ref=e694]: News Summary
+                    - generic [ref=e695]:
+                      - generic [ref=e696]:
+                        - img [ref=e697]
+                        - text: "77"
+                      - generic [ref=e700]:
+                        - img [ref=e701]
+                        - text: 3.1 万
+                - link "查看 Slack 详情" [ref=e703] [cursor=pointer]:
+                  - /url: /skills/slack
+                  - generic [ref=e704]: S
+                  - generic [ref=e705]:
+                    - generic [ref=e706]: Slack
+                    - generic [ref=e707]:
+                      - generic [ref=e708]: 办公协同
+                      - generic [ref=e709]:
+                        - img [ref=e710]
+                        - text: "92"
+                      - generic [ref=e713]:
+                        - img [ref=e714]
+                        - text: 3.1 万
+            - generic [ref=e716]:
+              - heading "为你推荐" [level=3] [ref=e718]
+              - generic [ref=e719]:
+                - link "查看 Find Skills 详情" [ref=e720] [cursor=pointer]:
+                  - /url: /skills/find-skills
+                  - generic [ref=e721]: F
+                  - generic [ref=e722]:
+                    - generic [ref=e723]: Find Skills
+                    - generic [ref=e724]:
+                      - generic [ref=e725]: 工具
+                      - generic [ref=e726]:
+                        - img [ref=e727]
+                        - text: "907"
+                      - generic [ref=e730]:
+                        - img [ref=e731]
+                        - text: 27.7 万
+                - link "查看 self-improving-agent 详情" [ref=e733] [cursor=pointer]:
+                  - /url: /skills/self-improving-agent
+                  - generic [ref=e734]: S
+                  - generic [ref=e735]:
+                    - generic [ref=e736]: self-improving-agent
+                    - generic [ref=e737]:
+                      - generic [ref=e738]: AI增强
+                      - generic [ref=e739]:
+                        - img [ref=e740]
+                        - text: 2.8 千
+                      - generic [ref=e743]:
+                        - img [ref=e744]
+                        - text: 38.2 万
+                - link "查看 Summarize 详情" [ref=e746] [cursor=pointer]:
+                  - /url: /skills/summarize
+                  - generic [ref=e747]: S
+                  - generic [ref=e748]:
+                    - generic [ref=e749]: Summarize
+                    - generic [ref=e750]:
+                      - generic [ref=e751]: 信息处理
+                      - generic [ref=e752]:
+                        - img [ref=e753]
+                        - text: "637"
+                      - generic [ref=e756]:
+                        - img [ref=e757]
+                        - text: 23.7 万
+                - link "查看 ima skills 详情" [ref=e759] [cursor=pointer]:
+                  - /url: /skills/ima-skills
+                  - generic [ref=e760]: I
+                  - generic [ref=e761]:
+                    - generic [ref=e762]: ima skills
+                    - generic [ref=e763]:
+                      - generic [ref=e764]:
+                        - img [ref=e765]
+                        - text: "24"
+                      - generic [ref=e768]:
+                        - img [ref=e769]
+                        - text: 2.0 万
+                - link "查看 腾讯会议 详情" [ref=e771] [cursor=pointer]:
+                  - /url: /skills/tencent-meeting-skill
+                  - generic [ref=e772]: 腾
+                  - generic [ref=e773]:
+                    - generic [ref=e774]: 腾讯会议
+                    - generic [ref=e775]:
+                      - generic [ref=e776]:
+                        - img [ref=e777]
+                        - text: "4"
+                      - generic [ref=e780]:
+                        - img [ref=e781]
+                        - text: 2.0 千
+                - link "查看 Agent Browser 详情" [ref=e783] [cursor=pointer]:
+                  - /url: /skills/agent-browser
+                  - generic [ref=e784]: A
+                  - generic [ref=e785]:
+                    - generic [ref=e786]: Agent Browser
+                    - generic [ref=e787]:
+                      - generic [ref=e788]: 浏览器自动化
+                      - generic [ref=e789]:
+                        - img [ref=e790]
+                        - text: "597"
+                      - generic [ref=e793]:
+                        - img [ref=e794]
+                        - text: 17.1 万
+                - link "查看 Tencent COS 详情" [ref=e796] [cursor=pointer]:
+                  - /url: /skills/tencent-cos-skill
+                  - generic [ref=e797]: T
+                  - generic [ref=e798]:
+                    - generic [ref=e799]: Tencent COS
+                    - generic [ref=e800]:
+                      - generic [ref=e801]:
+                        - img [ref=e802]
+                        - text: "4"
+                      - generic [ref=e805]:
+                        - img [ref=e806]
+                        - text: 4.0 千
+                - link "查看 ontology 详情" [ref=e808] [cursor=pointer]:
+                  - /url: /skills/ontology
+                  - generic [ref=e809]: O
+                  - generic [ref=e810]:
+                    - generic [ref=e811]: ontology
+                    - generic [ref=e812]:
+                      - generic [ref=e813]: 知识管理
+                      - generic [ref=e814]:
+                        - img [ref=e815]
+                        - text: "406"
+                      - generic [ref=e818]:
+                        - img [ref=e819]
+                        - text: 16.0 万
+                - link "查看 Cloudbase 详情" [ref=e821] [cursor=pointer]:
+                  - /url: /skills/cloudbase
+                  - generic [ref=e822]: C
+                  - generic [ref=e823]:
+                    - generic [ref=e824]: Cloudbase
+                    - generic [ref=e825]:
+                      - generic [ref=e826]:
+                        - img [ref=e827]
+                        - text: "0"
+                      - generic [ref=e830]:
+                        - img [ref=e831]
+                        - text: 2.0 千
+                - link "查看 Self-Improving + Proactive Agent 详情" [ref=e833] [cursor=pointer]:
+                  - /url: /skills/self-improving
+                  - generic [ref=e834]: S
+                  - generic [ref=e835]:
+                    - generic [ref=e836]: Self-Improving + Proactive Agent
+                    - generic [ref=e837]:
+                      - generic [ref=e838]:
+                        - img [ref=e839]
+                        - text: "694"
+                      - generic [ref=e842]:
+                        - img [ref=e843]
+                        - text: 15.8 万
+                - link "查看 Skill Vetter 详情" [ref=e845] [cursor=pointer]:
+                  - /url: /skills/skill-vetter
+                  - generic [ref=e846]: S
+                  - generic [ref=e847]:
+                    - generic [ref=e848]: Skill Vetter
+                    - generic [ref=e849]:
+                      - generic [ref=e850]:
+                        - img [ref=e851]
+                        - text: "432"
+                      - generic [ref=e854]:
+                        - img [ref=e855]
+                        - text: 14.0 万
+                - link "查看 Proactive Agent 详情" [ref=e857] [cursor=pointer]:
+                  - /url: /skills/proactive-agent
+                  - generic [ref=e858]: P
+                  - generic [ref=e859]:
+                    - generic [ref=e860]: Proactive Agent
+                    - generic [ref=e861]:
+                      - generic [ref=e862]: AI增强
+                      - generic [ref=e863]:
+                        - img [ref=e864]
+                        - text: "559"
+                      - generic [ref=e867]:
+                        - img [ref=e868]
+                        - text: 12.9 万
+                - link "查看 Weather 详情" [ref=e870] [cursor=pointer]:
+                  - /url: /skills/weather
+                  - generic [ref=e871]: W
+                  - generic [ref=e872]:
+                    - generic [ref=e873]: Weather
+                    - generic [ref=e874]:
+                      - generic [ref=e875]: 垂直场景
+                      - generic [ref=e876]:
+                        - img [ref=e877]
+                        - text: "295"
+                      - generic [ref=e880]:
+                        - img [ref=e881]
+                        - text: 12.6 万
+                - link "查看 Humanizer 详情" [ref=e883] [cursor=pointer]:
+                  - /url: /skills/humanizer
+                  - generic [ref=e884]: H
+                  - generic [ref=e885]:
+                    - generic [ref=e886]: Humanizer
+                    - generic [ref=e887]:
+                      - generic [ref=e888]: AI增强
+                      - generic [ref=e889]:
+                        - img [ref=e890]
+                        - text: "418"
+                      - generic [ref=e893]:
+                        - img [ref=e894]
+                        - text: 8.4 万
+                - link "查看 Baidu Search 详情" [ref=e896] [cursor=pointer]:
+                  - /url: /skills/baidu-search
+                  - generic [ref=e897]: B
+                  - generic [ref=e898]:
+                    - generic [ref=e899]: Baidu Search
+                    - generic [ref=e900]:
+                      - generic [ref=e901]: 搜索研究
+                      - generic [ref=e902]:
+                        - img [ref=e903]
+                        - text: "169"
+                      - generic [ref=e906]:
+                        - img [ref=e907]
+                        - text: 8.1 万
+                - link "查看 Multi Search Engine 详情" [ref=e909] [cursor=pointer]:
+                  - /url: /skills/multi-search-engine
+                  - generic [ref=e910]: M
+                  - generic [ref=e911]:
+                    - generic [ref=e912]: Multi Search Engine
+                    - generic [ref=e913]:
+                      - generic [ref=e914]:
+                        - img [ref=e915]
+                        - text: "299"
+                      - generic [ref=e918]:
+                        - img [ref=e919]
+                        - text: 8.4 万
+                - link "查看 tencent-news 详情" [ref=e921] [cursor=pointer]:
+                  - /url: /skills/tencent-news
+                  - generic [ref=e922]: T
+                  - generic [ref=e923]:
+                    - generic [ref=e924]: tencent-news
+                    - generic [ref=e925]:
+                      - generic [ref=e926]:
+                        - img [ref=e927]
+                        - text: "0"
+                      - generic [ref=e930]:
+                        - img [ref=e931]
+                        - text: "692"
+                - link "查看 微信支付商品券接入skill 详情" [ref=e933] [cursor=pointer]:
+                  - /url: /skills/wechatpay-product-coupon
+                  - generic [ref=e934]: 微
+                  - generic [ref=e935]:
+                    - generic [ref=e936]: 微信支付商品券接入skill
+                    - generic [ref=e937]:
+                      - generic [ref=e938]:
+                        - img [ref=e939]
+                        - text: "1"
+                      - generic [ref=e942]:
+                        - img [ref=e943]
+                        - text: "287"
+                - link "查看 Nano Pdf 详情" [ref=e945] [cursor=pointer]:
+                  - /url: /skills/nano-pdf
+                  - generic [ref=e946]: "N"
+                  - generic [ref=e947]:
+                    - generic [ref=e948]: Nano Pdf
+                    - generic [ref=e949]:
+                      - generic [ref=e950]: 信息处理
+                      - generic [ref=e951]:
+                        - img [ref=e952]
+                        - text: "148"
+                      - generic [ref=e955]:
+                        - img [ref=e956]
+                        - text: 7.2 万
+                - link "查看 QQBrowserSkill 详情" [ref=e958] [cursor=pointer]:
+                  - /url: /skills/qqbrowser-skill
+                  - generic [ref=e959]: Q
+                  - generic [ref=e960]:
+                    - generic [ref=e961]: QQBrowserSkill
+                    - generic [ref=e962]:
+                      - generic [ref=e963]:
+                        - img [ref=e964]
+                        - text: "4"
+                      - generic [ref=e967]:
+                        - img [ref=e968]
+                        - text: "630"
+                - link "查看 Auto-Updater Skill 详情" [ref=e970] [cursor=pointer]:
+                  - /url: /skills/auto-updater
+                  - generic [ref=e971]: A
+                  - generic [ref=e972]:
+                    - generic [ref=e973]: Auto-Updater Skill
+                    - generic [ref=e974]:
+                      - generic [ref=e975]: AI增强
+                      - generic [ref=e976]:
+                        - img [ref=e977]
+                        - text: "282"
+                      - generic [ref=e980]:
+                        - img [ref=e981]
+                        - text: 6.0 万
+                - link "查看 腾讯频道Skill 详情" [ref=e983] [cursor=pointer]:
+                  - /url: /skills/tencent-channel-community
+                  - generic [ref=e984]: 腾
+                  - generic [ref=e985]:
+                    - generic [ref=e986]: 腾讯频道Skill
+                    - generic [ref=e987]:
+                      - generic [ref=e988]:
+                        - img [ref=e989]
+                        - text: "1"
+                      - generic [ref=e992]:
+                        - img [ref=e993]
+                        - text: "364"
+                - link "查看 Openai Whisper 详情" [ref=e995] [cursor=pointer]:
+                  - /url: /skills/openai-whisper
+                  - generic [ref=e996]: O
+                  - generic [ref=e997]:
+                    - generic [ref=e998]: Openai Whisper
+                    - generic [ref=e999]:
+                      - generic [ref=e1000]: 多媒体
+                      - generic [ref=e1001]:
+                        - img [ref=e1002]
+                        - text: "215"
+                      - generic [ref=e1005]:
+                        - img [ref=e1006]
+                        - text: 5.8 万
+                - link "查看 Tencent Cloud Lighthouse 详情" [ref=e1008] [cursor=pointer]:
+                  - /url: /skills/tencentcloud-lighthouse-skill
+                  - generic [ref=e1009]: T
+                  - generic [ref=e1010]:
+                    - generic [ref=e1011]: Tencent Cloud Lighthouse
+                    - generic [ref=e1012]:
+                      - generic [ref=e1013]:
+                        - img [ref=e1014]
+                        - text: "0"
+                      - generic [ref=e1017]:
+                        - img [ref=e1018]
+                        - text: 8.3 千
+                - link "查看 Agent Browser 详情" [ref=e1020] [cursor=pointer]:
+                  - /url: /skills/agent-browser-2
+                  - generic [ref=e1021]: A
+                  - generic [ref=e1022]:
+                    - generic [ref=e1023]: Agent Browser
+                    - generic [ref=e1024]:
+                      - generic [ref=e1025]:
+                        - img [ref=e1026]
+                        - text: "2"
+                      - generic [ref=e1029]:
+                        - img [ref=e1030]
+                        - text: 4.1 千
+                - link "查看 Mcporter 详情" [ref=e1032] [cursor=pointer]:
+                  - /url: /skills/mcporter
+                  - generic [ref=e1033]: M
+                  - generic [ref=e1034]:
+                    - generic [ref=e1035]: Mcporter
+                    - generic [ref=e1036]:
+                      - generic [ref=e1037]: 开发工具
+                      - generic [ref=e1038]:
+                        - img [ref=e1039]
+                        - text: "140"
+                      - generic [ref=e1042]:
+                        - img [ref=e1043]
+                        - text: 5.2 万
+                - link "查看 Skill Creator 详情" [ref=e1045] [cursor=pointer]:
+                  - /url: /skills/skill-creator
+                  - generic [ref=e1046]: S
+                  - generic [ref=e1047]:
+                    - generic [ref=e1048]: Skill Creator
+                    - generic [ref=e1049]:
+                      - generic [ref=e1050]: AI增强
+                      - generic [ref=e1051]:
+                        - img [ref=e1052]
+                        - text: "152"
+                      - generic [ref=e1055]:
+                        - img [ref=e1056]
+                        - text: 5.8 万
+                - link "查看 Automation Workflows 详情" [ref=e1058] [cursor=pointer]:
+                  - /url: /skills/automation-workflows
+                  - generic [ref=e1059]: A
+                  - generic [ref=e1060]:
+                    - generic [ref=e1061]: Automation Workflows
+                    - generic [ref=e1062]:
+                      - generic [ref=e1063]: 自动化
+                      - generic [ref=e1064]:
+                        - img [ref=e1065]
+                        - text: "182"
+                      - generic [ref=e1068]:
+                        - img [ref=e1069]
+                        - text: 5.1 万
+                - link "查看 video-generator-seedance 详情" [ref=e1071] [cursor=pointer]:
+                  - /url: /skills/video-generator-seedance
+                  - generic [ref=e1072]: V
+                  - generic [ref=e1073]:
+                    - generic [ref=e1074]: video-generator-seedance
+                    - generic [ref=e1075]:
+                      - generic [ref=e1076]:
+                        - img [ref=e1077]
+                        - text: "1"
+                      - generic [ref=e1080]:
+                        - img [ref=e1081]
+                        - text: 5.1 万
+                - link "查看 腾讯乐享知识库 Lexiang Knowledge Base 详情" [ref=e1083] [cursor=pointer]:
+                  - /url: /skills/lexiang-mcp-skill
+                  - generic [ref=e1084]: 腾
+                  - generic [ref=e1085]:
+                    - generic [ref=e1086]: 腾讯乐享知识库 Lexiang Knowledge Base
+                    - generic [ref=e1087]:
+                      - generic [ref=e1088]:
+                        - img [ref=e1089]
+                        - text: "0"
+                      - generic [ref=e1092]:
+                        - img [ref=e1093]
+                        - text: "645"
+                - link "查看 Word / DOCX 详情" [ref=e1095] [cursor=pointer]:
+                  - /url: /skills/word-docx
+                  - generic [ref=e1096]: W
+                  - generic [ref=e1097]:
+                    - generic [ref=e1098]: Word / DOCX
+                    - generic [ref=e1099]:
+                      - generic [ref=e1100]:
+                        - img [ref=e1101]
+                        - text: "147"
+                      - generic [ref=e1104]:
+                        - img [ref=e1105]
+                        - text: 5.2 万
+                - link "查看 Tavily Web Search 详情" [ref=e1107] [cursor=pointer]:
+                  - /url: /skills/tavily-search
+                  - generic [ref=e1108]: T
+                  - generic [ref=e1109]:
+                    - generic [ref=e1110]: Tavily Web Search
+                    - generic [ref=e1111]:
+                      - generic [ref=e1112]: 搜索研究
+                      - generic [ref=e1113]:
+                        - img [ref=e1114]
+                        - text: "0"
+                      - generic [ref=e1117]:
+                        - img [ref=e1118]
+                        - text: 5.2 千
+                - link "查看 Desktop Control 详情" [ref=e1120] [cursor=pointer]:
+                  - /url: /skills/desktop-control
+                  - generic [ref=e1121]: D
+                  - generic [ref=e1122]:
+                    - generic [ref=e1123]: Desktop Control
+                    - generic [ref=e1124]:
+                      - generic [ref=e1125]:
+                        - img [ref=e1126]
+                        - text: "215"
+                      - generic [ref=e1129]:
+                        - img [ref=e1130]
+                        - text: 3.8 万
+                - link "查看 Excel / XLSX 详情" [ref=e1132] [cursor=pointer]:
+                  - /url: /skills/excel-xlsx
+                  - generic [ref=e1133]: E
+                  - generic [ref=e1134]:
+                    - generic [ref=e1135]: Excel / XLSX
+                    - generic [ref=e1136]:
+                      - generic [ref=e1137]:
+                        - img [ref=e1138]
+                        - text: "123"
+                      - generic [ref=e1141]:
+                        - img [ref=e1142]
+                        - text: 4.8 万
+                - link "查看 Humanize AI text 详情" [ref=e1144] [cursor=pointer]:
+                  - /url: /skills/humanize-ai-text
+                  - generic [ref=e1145]: H
+                  - generic [ref=e1146]:
+                    - generic [ref=e1147]: Humanize AI text
+                    - generic [ref=e1148]:
+                      - generic [ref=e1149]:
+                        - img [ref=e1150]
+                        - text: "144"
+                      - generic [ref=e1153]:
+                        - img [ref=e1154]
+                        - text: 3.9 万
+                - link "查看 Video Frames 详情" [ref=e1156] [cursor=pointer]:
+                  - /url: /skills/video-frames
+                  - generic [ref=e1157]: V
+                  - generic [ref=e1158]:
+                    - generic [ref=e1159]: Video Frames
+                    - generic [ref=e1160]:
+                      - generic [ref=e1161]: 多媒体
+                      - generic [ref=e1162]:
+                        - img [ref=e1163]
+                        - text: "79"
+                      - generic [ref=e1166]:
+                        - img [ref=e1167]
+                        - text: 3.3 万
+                - link "查看 Github 详情" [ref=e1169] [cursor=pointer]:
+                  - /url: /skills/github
+                  - generic [ref=e1170]: G
+                  - generic [ref=e1171]:
+                    - generic [ref=e1172]: Github
+                    - generic [ref=e1173]:
+                      - generic [ref=e1174]: 开发工具
+                      - generic [ref=e1175]:
+                        - img [ref=e1176]
+                        - text: "376"
+                      - generic [ref=e1179]:
+                        - img [ref=e1180]
+                        - text: 15.6 万
+                - link "查看 Obsidian 详情" [ref=e1182] [cursor=pointer]:
+                  - /url: /skills/obsidian
+                  - generic [ref=e1183]: O
+                  - generic [ref=e1184]:
+                    - generic [ref=e1185]: Obsidian
+                    - generic [ref=e1186]:
+                      - generic [ref=e1187]: 知识管理
+                      - generic [ref=e1188]:
+                        - img [ref=e1189]
+                        - text: "274"
+                      - generic [ref=e1192]:
+                        - img [ref=e1193]
+                        - text: 8.1 万
+                - link "查看 Notion 详情" [ref=e1195] [cursor=pointer]:
+                  - /url: /skills/notion
+                  - generic [ref=e1196]: "N"
+                  - generic [ref=e1197]:
+                    - generic [ref=e1198]: Notion
+                    - generic [ref=e1199]:
+                      - generic [ref=e1200]: 知识管理
+                      - generic [ref=e1201]:
+                        - img [ref=e1202]
+                        - text: "190"
+                      - generic [ref=e1205]:
+                        - img [ref=e1206]
+                        - text: 6.5 万
+                - link "查看 Clawdhub 详情" [ref=e1208] [cursor=pointer]:
+                  - /url: /skills/clawdhub
+                  - generic [ref=e1209]: C
+                  - generic [ref=e1210]:
+                    - generic [ref=e1211]: Clawdhub
+                    - generic [ref=e1212]:
+                      - generic [ref=e1213]:
+                        - img [ref=e1214]
+                        - text: "206"
+                      - generic [ref=e1217]:
+                        - img [ref=e1218]
+                        - text: 3.0 万
+                - link "查看 EdgeOne ClawScan 详情" [ref=e1220] [cursor=pointer]:
+                  - /url: /skills/edgeone-clawscan
+                  - generic [ref=e1221]: E
+                  - generic [ref=e1222]:
+                    - generic [ref=e1223]: EdgeOne ClawScan
+                    - generic [ref=e1224]:
+                      - generic [ref=e1225]:
+                        - img [ref=e1226]
+                        - text: "94"
+                      - generic [ref=e1229]:
+                        - img [ref=e1230]
+                        - text: 1.9 千
+                - link "查看 TencentCloud ASR 详情" [ref=e1232] [cursor=pointer]:
+                  - /url: /skills/tencentcloud-asr
+                  - generic [ref=e1233]: T
+                  - generic [ref=e1234]:
+                    - generic [ref=e1235]: TencentCloud ASR
+                    - generic [ref=e1236]:
+                      - generic [ref=e1237]:
+                        - img [ref=e1238]
+                        - text: "1"
+                      - generic [ref=e1241]:
+                        - img [ref=e1242]
+                        - text: 1.0 千
+                - link "查看 TencentCloud TTS 详情" [ref=e1244] [cursor=pointer]:
+                  - /url: /skills/tencentcloud-tts
+                  - generic [ref=e1245]: T
+                  - generic [ref=e1246]:
+                    - generic [ref=e1247]: TencentCloud TTS
+                    - generic [ref=e1248]:
+                      - generic [ref=e1249]:
+                        - img [ref=e1250]
+                        - text: "1"
+                      - generic [ref=e1253]:
+                        - img [ref=e1254]
+                        - text: "574"
+                - link "查看 wps_office_auto_skill 详情" [ref=e1256] [cursor=pointer]:
+                  - /url: /skills/wps-office-automation-skill
+                  - generic [ref=e1257]: W
+                  - generic [ref=e1258]:
+                    - generic [ref=e1259]: wps_office_auto_skill
+                    - generic [ref=e1260]:
+                      - generic [ref=e1261]:
+                        - img [ref=e1262]
+                        - text: "0"
+                      - generic [ref=e1265]:
+                        - img [ref=e1266]
+                        - text: 3.3 千
+                - link "查看 tencent-ads-assistant 详情" [ref=e1268] [cursor=pointer]:
+                  - /url: /skills/tencent-ads-assistant
+                  - generic [ref=e1269]: T
+                  - generic [ref=e1270]:
+                    - generic [ref=e1271]: tencent-ads-assistant
+                    - generic [ref=e1272]:
+                      - generic [ref=e1273]:
+                        - img [ref=e1274]
+                        - text: "1"
+                      - generic [ref=e1277]:
+                        - img [ref=e1278]
+                        - text: "507"
+                - link "查看 tmap-jsapi-gl-skill 详情" [ref=e1280] [cursor=pointer]:
+                  - /url: /skills/tmap-jsapi-gl-skill
+                  - generic [ref=e1281]: T
+                  - generic [ref=e1282]:
+                    - generic [ref=e1283]: tmap-jsapi-gl-skill
+                    - generic [ref=e1284]:
+                      - generic [ref=e1285]:
+                        - img [ref=e1286]
+                        - text: "0"
+                      - generic [ref=e1289]:
+                        - img [ref=e1290]
+                        - text: "303"
+                - link "查看 Pdf 详情" [ref=e1292] [cursor=pointer]:
+                  - /url: /skills/pdf
+                  - generic [ref=e1293]: P
+                  - generic [ref=e1294]:
+                    - generic [ref=e1295]: Pdf
+                    - generic [ref=e1296]:
+                      - generic [ref=e1297]:
+                        - img [ref=e1298]
+                        - text: "30"
+                      - generic [ref=e1301]:
+                        - img [ref=e1302]
+                        - text: 2.9 万
+                - link "查看 Data Analysis 详情" [ref=e1304] [cursor=pointer]:
+                  - /url: /skills/data-analysis
+                  - generic [ref=e1305]: D
+                  - generic [ref=e1306]:
+                    - generic [ref=e1307]: Data Analysis
+                    - generic [ref=e1308]:
+                      - generic [ref=e1309]:
+                        - img [ref=e1310]
+                        - text: "57"
+                      - generic [ref=e1313]:
+                        - img [ref=e1314]
+                        - text: 2.6 万
+                - link "查看 Powerpoint / PPTX 详情" [ref=e1316] [cursor=pointer]:
+                  - /url: /skills/powerpoint-pptx
+                  - generic [ref=e1317]: P
+                  - generic [ref=e1318]:
+                    - generic [ref=e1319]: Powerpoint / PPTX
+                    - generic [ref=e1320]:
+                      - generic [ref=e1321]:
+                        - img [ref=e1322]
+                        - text: "58"
+                      - generic [ref=e1325]:
+                        - img [ref=e1326]
+                        - text: 2.7 万
+                - link "查看 Agent Reach 详情" [ref=e1328] [cursor=pointer]:
+                  - /url: /skills/agent-reach
+                  - generic [ref=e1329]: A
+                  - generic [ref=e1330]:
+                    - generic [ref=e1331]: Agent Reach
+                    - generic [ref=e1332]:
+                      - generic [ref=e1333]:
+                        - img [ref=e1334]
+                        - text: "1"
+                      - generic [ref=e1337]:
+                        - img [ref=e1338]
+                        - text: 5.7 千
+            - generic [ref=e1340]:
+              - heading "最近上新" [level=3] [ref=e1342]
+              - generic [ref=e1343]:
+                - link "查看 热点雷达 详情" [ref=e1344] [cursor=pointer]:
+                  - /url: /skills/hotspot-radar
+                  - generic [ref=e1345]: 热
+                  - generic [ref=e1346]:
+                    - generic [ref=e1347]: 热点雷达
+                    - generic [ref=e1348]:
+                      - generic [ref=e1349]:
+                        - img [ref=e1350]
+                        - text: "0"
+                      - generic [ref=e1353]:
+                        - img [ref=e1354]
+                        - text: "0"
+                - link "查看 Child Emotion Recognition Analyzer | 儿童情绪识别分析工具 详情" [ref=e1356] [cursor=pointer]:
+                  - /url: /skills/child-emotion-recognition-analysis
+                  - generic [ref=e1357]: C
+                  - generic [ref=e1358]:
+                    - generic [ref=e1359]: Child Emotion Recognition Analyzer | 儿童情绪识别分析工具
+                    - generic [ref=e1360]:
+                      - generic [ref=e1361]:
+                        - img [ref=e1362]
+                        - text: "0"
+                      - generic [ref=e1365]:
+                        - img [ref=e1366]
+                        - text: "0"
+                - link "查看 Child Hazardous Behavior Recognition Tool | 儿童危险行为识别分析工具 详情" [ref=e1368] [cursor=pointer]:
+                  - /url: /skills/child-dangerous-behavior-recognition-analysis
+                  - generic [ref=e1369]: C
+                  - generic [ref=e1370]:
+                    - generic [ref=e1371]: Child Hazardous Behavior Recognition Tool | 儿童危险行为识别分析工具
+                    - generic [ref=e1372]:
+                      - generic [ref=e1373]:
+                        - img [ref=e1374]
+                        - text: "0"
+                      - generic [ref=e1377]:
+                        - img [ref=e1378]
+                        - text: "0"
+                - link "查看 opencli-agent 详情" [ref=e1380] [cursor=pointer]:
+                  - /url: /skills/opencli-agent
+                  - generic [ref=e1381]: O
+                  - generic [ref=e1382]:
+                    - generic [ref=e1383]: opencli-agent
+                    - generic [ref=e1384]:
+                      - generic [ref=e1385]:
+                        - img [ref=e1386]
+                        - text: "0"
+                      - generic [ref=e1389]:
+                        - img [ref=e1390]
+                        - text: "0"
+                - link "查看 商业模式研究报告 详情" [ref=e1392] [cursor=pointer]:
+                  - /url: /skills/business-model-analyzer
+                  - generic [ref=e1393]: 商
+                  - generic [ref=e1394]:
+                    - generic [ref=e1395]: 商业模式研究报告
+                    - generic [ref=e1396]:
+                      - generic [ref=e1397]:
+                        - img [ref=e1398]
+                        - text: "0"
+                      - generic [ref=e1401]:
+                        - img [ref=e1402]
+                        - text: "2"
+                - link "查看 Uni-app 开发专家 详情" [ref=e1404] [cursor=pointer]:
+                  - /url: /skills/uniapp-expert
+                  - generic [ref=e1405]: U
+                  - generic [ref=e1406]:
+                    - generic [ref=e1407]: Uni-app 开发专家
+                    - generic [ref=e1408]:
+                      - generic [ref=e1409]:
+                        - img [ref=e1410]
+                        - text: "0"
+                      - generic [ref=e1413]:
+                        - img [ref=e1414]
+                        - text: "1"
+                - link "查看 商品评论AI自动回复（海外电商） 详情" [ref=e1416] [cursor=pointer]:
+                  - /url: /skills/cross-border-review-skill
+                  - generic [ref=e1417]: 商
+                  - generic [ref=e1418]:
+                    - generic [ref=e1419]: 商品评论AI自动回复（海外电商）
+                    - generic [ref=e1420]:
+                      - generic [ref=e1421]:
+                        - img [ref=e1422]
+                        - text: "0"
+                      - generic [ref=e1425]:
+                        - img [ref=e1426]
+                        - text: "6"
+                - link "查看 黑历史自己 详情" [ref=e1428] [cursor=pointer]:
+                  - /url: /skills/cringe-self
+                  - generic [ref=e1429]: 黑
+                  - generic [ref=e1430]:
+                    - generic [ref=e1431]: 黑历史自己
+                    - generic [ref=e1432]:
+                      - generic [ref=e1433]:
+                        - img [ref=e1434]
+                        - text: "0"
+                      - generic [ref=e1437]:
+                        - img [ref=e1438]
+                        - text: "1"
+                - link "查看 逆向工程融合技能 详情" [ref=e1440] [cursor=pointer]:
+                  - /url: /skills/reverse-engineering-fusion
+                  - generic [ref=e1441]: 逆
+                  - generic [ref=e1442]:
+                    - generic [ref=e1443]: 逆向工程融合技能
+                    - generic [ref=e1444]:
+                      - generic [ref=e1445]:
+                        - img [ref=e1446]
+                        - text: "0"
+                      - generic [ref=e1449]:
+                        - img [ref=e1450]
+                        - text: "4"
+                - link "查看 Comprehensive Knowledge System 详情" [ref=e1452] [cursor=pointer]:
+                  - /url: /skills/comprehensive-knowledge-system
+                  - generic [ref=e1453]: C
+                  - generic [ref=e1454]:
+                    - generic [ref=e1455]: Comprehensive Knowledge System
+                    - generic [ref=e1456]:
+                      - generic [ref=e1457]:
+                        - img [ref=e1458]
+                        - text: "0"
+                      - generic [ref=e1461]:
+                        - img [ref=e1462]
+                        - text: "14"
+                - link "查看 agentscope-builder 详情" [ref=e1464] [cursor=pointer]:
+                  - /url: /skills/agentscope-builder
+                  - generic [ref=e1465]: A
+                  - generic [ref=e1466]:
+                    - generic [ref=e1467]: agentscope-builder
+                    - generic [ref=e1468]:
+                      - generic [ref=e1469]:
+                        - img [ref=e1470]
+                        - text: "0"
+                      - generic [ref=e1473]:
+                        - img [ref=e1474]
+                        - text: "1"
+                - link "查看 跨境电商爆款商品文案生成器 详情" [ref=e1476] [cursor=pointer]:
+                  - /url: /skills/cross-border-copywriter
+                  - generic [ref=e1477]: 跨
+                  - generic [ref=e1478]:
+                    - generic [ref=e1479]: 跨境电商爆款商品文案生成器
+                    - generic [ref=e1480]:
+                      - generic [ref=e1481]:
+                        - img [ref=e1482]
+                        - text: "0"
+                      - generic [ref=e1485]:
+                        - img [ref=e1486]
+                        - text: "14"
+                - link "查看 一键配置飞书 详情" [ref=e1488] [cursor=pointer]:
+                  - /url: /skills/feishu-quick-setup
+                  - generic [ref=e1489]: 一
+                  - generic [ref=e1490]:
+                    - generic [ref=e1491]: 一键配置飞书
+                    - generic [ref=e1492]:
+                      - generic [ref=e1493]:
+                        - img [ref=e1494]
+                        - text: "0"
+                      - generic [ref=e1497]:
+                        - img [ref=e1498]
+                        - text: "7"
+                - link "查看 code-review-hos 详情" [ref=e1500] [cursor=pointer]:
+                  - /url: /skills/code-review-hos
+                  - generic [ref=e1501]: C
+                  - generic [ref=e1502]:
+                    - generic [ref=e1503]: code-review-hos
+                    - generic [ref=e1504]:
+                      - generic [ref=e1505]:
+                        - img [ref=e1506]
+                        - text: "0"
+                      - generic [ref=e1509]:
+                        - img [ref=e1510]
+                        - text: "4"
+                - link "查看 travel-map-mobile 详情" [ref=e1512] [cursor=pointer]:
+                  - /url: /skills/travel-map-mobile
+                  - generic [ref=e1513]: T
+                  - generic [ref=e1514]:
+                    - generic [ref=e1515]: travel-map-mobile
+                    - generic [ref=e1516]:
+                      - generic [ref=e1517]:
+                        - img [ref=e1518]
+                        - text: "0"
+                      - generic [ref=e1521]:
+                        - img [ref=e1522]
+                        - text: "6"
+                - link "查看 一个会自进化的日志分析工具 详情" [ref=e1524] [cursor=pointer]:
+                  - /url: /skills/buddy-log-analyzer
+                  - generic [ref=e1525]: 一
+                  - generic [ref=e1526]:
+                    - generic [ref=e1527]: 一个会自进化的日志分析工具
+                    - generic [ref=e1528]:
+                      - generic [ref=e1529]:
+                        - img [ref=e1530]
+                        - text: "0"
+                      - generic [ref=e1533]:
+                        - img [ref=e1534]
+                        - text: "10"
+                - link "查看 上市公司可比公司寻找工具 详情" [ref=e1536] [cursor=pointer]:
+                  - /url: /skills/similar-company-finder
+                  - generic [ref=e1537]: 上
+                  - generic [ref=e1538]:
+                    - generic [ref=e1539]: 上市公司可比公司寻找工具
+                    - generic [ref=e1540]:
+                      - generic [ref=e1541]:
+                        - img [ref=e1542]
+                        - text: "0"
+                      - generic [ref=e1545]:
+                        - img [ref=e1546]
+                        - text: "13"
+                - link "查看 上市公司财务舞弊识别工具 详情" [ref=e1548] [cursor=pointer]:
+                  - /url: /skills/financial-fraud-detection
+                  - generic [ref=e1549]: 上
+                  - generic [ref=e1550]:
+                    - generic [ref=e1551]: 上市公司财务舞弊识别工具
+                    - generic [ref=e1552]:
+                      - generic [ref=e1553]:
+                        - img [ref=e1554]
+                        - text: "0"
+                      - generic [ref=e1557]:
+                        - img [ref=e1558]
+                        - text: "12"
+                - link "查看 微信公众号写作工具 详情" [ref=e1560] [cursor=pointer]:
+                  - /url: /skills/weixin-article-writer
+                  - generic [ref=e1561]: 微
+                  - generic [ref=e1562]:
+                    - generic [ref=e1563]: 微信公众号写作工具
+                    - generic [ref=e1564]:
+                      - generic [ref=e1565]:
+                        - img [ref=e1566]
+                        - text: "0"
+                      - generic [ref=e1569]:
+                        - img [ref=e1570]
+                        - text: "14"
+                - link "查看 上市公司基本介绍 详情" [ref=e1572] [cursor=pointer]:
+                  - /url: /skills/listed-company-introduction
+                  - generic [ref=e1573]: 上
+                  - generic [ref=e1574]:
+                    - generic [ref=e1575]: 上市公司基本介绍
+                    - generic [ref=e1576]:
+                      - generic [ref=e1577]:
+                        - img [ref=e1578]
+                        - text: "0"
+                      - generic [ref=e1581]:
+                        - img [ref=e1582]
+                        - text: "8"
+                - link "查看 夸克网盘资源搜索 详情" [ref=e1584] [cursor=pointer]:
+                  - /url: /skills/quark-resource-search
+                  - generic [ref=e1585]: 夸
+                  - generic [ref=e1586]:
+                    - generic [ref=e1587]: 夸克网盘资源搜索
+                    - generic [ref=e1588]:
+                      - generic [ref=e1589]:
+                        - img [ref=e1590]
+                        - text: "0"
+                      - generic [ref=e1593]:
+                        - img [ref=e1594]
+                        - text: "11"
+                - link "查看 中港美台股市休市安排 详情" [ref=e1596] [cursor=pointer]:
+                  - /url: /skills/stock-market-holidays
+                  - generic [ref=e1597]: 中
+                  - generic [ref=e1598]:
+                    - generic [ref=e1599]: 中港美台股市休市安排
+                    - generic [ref=e1600]:
+                      - generic [ref=e1601]:
+                        - img [ref=e1602]
+                        - text: "0"
+                      - generic [ref=e1605]:
+                        - img [ref=e1606]
+                        - text: "5"
+                - link "查看 一个会\"学习\"的代码医生 详情" [ref=e1608] [cursor=pointer]:
+                  - /url: /skills/bug-fixer-ultimate
+                  - generic [ref=e1609]: 一
+                  - generic [ref=e1610]:
+                    - generic [ref=e1611]: 一个会"学习"的代码医生
+                    - generic [ref=e1612]:
+                      - generic [ref=e1613]:
+                        - img [ref=e1614]
+                        - text: "0"
+                      - generic [ref=e1617]:
+                        - img [ref=e1618]
+                        - text: "5"
+                - link "查看 闲鱼爆款标题生成器 详情" [ref=e1620] [cursor=pointer]:
+                  - /url: /skills/xianyu-title-generator
+                  - generic [ref=e1621]: 闲
+                  - generic [ref=e1622]:
+                    - generic [ref=e1623]: 闲鱼爆款标题生成器
+                    - generic [ref=e1624]:
+                      - generic [ref=e1625]:
+                        - img [ref=e1626]
+                        - text: "0"
+                      - generic [ref=e1629]:
+                        - img [ref=e1630]
+                        - text: "9"
+                - link "查看 通达信本地获取股票数据 详情" [ref=e1632] [cursor=pointer]:
+                  - /url: /skills/tdxuse
+                  - generic [ref=e1633]: 通
+                  - generic [ref=e1634]:
+                    - generic [ref=e1635]: 通达信本地获取股票数据
+                    - generic [ref=e1636]:
+                      - generic [ref=e1637]:
+                        - img [ref=e1638]
+                        - text: "0"
+                      - generic [ref=e1641]:
+                        - img [ref=e1642]
+                        - text: "23"
+                - link "查看 Universal Agent 详情" [ref=e1644] [cursor=pointer]:
+                  - /url: /skills/universal-agent
+                  - generic [ref=e1645]: U
+                  - generic [ref=e1646]:
+                    - generic [ref=e1647]: Universal Agent
+                    - generic [ref=e1648]:
+                      - generic [ref=e1649]:
+                        - img [ref=e1650]
+                        - text: "0"
+                      - generic [ref=e1653]:
+                        - img [ref=e1654]
+                        - text: "9"
+                - link "查看 高情商回复 详情" [ref=e1656] [cursor=pointer]:
+                  - /url: /skills/self-higheq
+                  - generic [ref=e1657]: 高
+                  - generic [ref=e1658]:
+                    - generic [ref=e1659]: 高情商回复
+                    - generic [ref=e1660]:
+                      - generic [ref=e1661]:
+                        - img [ref=e1662]
+                        - text: "0"
+                      - generic [ref=e1665]:
+                        - img [ref=e1666]
+                        - text: "21"
+                - link "查看 计划模式plan-mode 详情" [ref=e1668] [cursor=pointer]:
+                  - /url: /skills/plan-mode
+                  - generic [ref=e1669]: 计
+                  - generic [ref=e1670]:
+                    - generic [ref=e1671]: 计划模式plan-mode
+                    - generic [ref=e1672]:
+                      - generic [ref=e1673]:
+                        - img [ref=e1674]
+                        - text: "0"
+                      - generic [ref=e1677]:
+                        - img [ref=e1678]
+                        - text: "9"
+                - link "查看 jiuyan-analysis-skill 详情" [ref=e1680] [cursor=pointer]:
+                  - /url: /skills/jiuyan-analysis
+                  - generic [ref=e1681]: J
+                  - generic [ref=e1682]:
+                    - generic [ref=e1683]: jiuyan-analysis-skill
+                    - generic [ref=e1684]:
+                      - generic [ref=e1685]:
+                        - img [ref=e1686]
+                        - text: "0"
+                      - generic [ref=e1689]:
+                        - img [ref=e1690]
+                        - text: "14"
+                - link "查看 security-scaffold 详情" [ref=e1692] [cursor=pointer]:
+                  - /url: /skills/security-scaffold
+                  - generic [ref=e1693]: S
+                  - generic [ref=e1694]:
+                    - generic [ref=e1695]: security-scaffold
+                    - generic [ref=e1696]:
+                      - generic [ref=e1697]:
+                        - img [ref=e1698]
+                        - text: "0"
+                      - generic [ref=e1701]:
+                        - img [ref=e1702]
+                        - text: "6"
+                - link "查看 多语种翻译（支持语音） 详情" [ref=e1704] [cursor=pointer]:
+                  - /url: /skills/all-translate
+                  - generic [ref=e1705]: 多
+                  - generic [ref=e1706]:
+                    - generic [ref=e1707]: 多语种翻译（支持语音）
+                    - generic [ref=e1708]:
+                      - generic [ref=e1709]:
+                        - img [ref=e1710]
+                        - text: "0"
+                      - generic [ref=e1713]:
+                        - img [ref=e1714]
+                        - text: "21"
+                - link "查看 Skill 创建与迭代工具，从零创建 Skill、修改现有 Skill、运行评估测试性能。 详情" [ref=e1716] [cursor=pointer]:
+                  - /url: /skills/buddy-skill-creator
+                  - generic [ref=e1717]: S
+                  - generic [ref=e1718]:
+                    - generic [ref=e1719]: Skill 创建与迭代工具，从零创建 Skill、修改现有 Skill、运行评估测试性能。
+                    - generic [ref=e1720]:
+                      - generic [ref=e1721]:
+                        - img [ref=e1722]
+                        - text: "0"
+                      - generic [ref=e1725]:
+                        - img [ref=e1726]
+                        - text: "13"
+                - link "查看 PRD Generator - 专业产品需求文档生成器 详情" [ref=e1728] [cursor=pointer]:
+                  - /url: /skills/prd-generator
+                  - generic [ref=e1729]: P
+                  - generic [ref=e1730]:
+                    - generic [ref=e1731]: PRD Generator - 专业产品需求文档生成器
+                    - generic [ref=e1732]:
+                      - generic [ref=e1733]:
+                        - img [ref=e1734]
+                        - text: "0"
+                      - generic [ref=e1737]:
+                        - img [ref=e1738]
+                        - text: "14"
+                - link "查看 中文 AI 去痕工具 详情" [ref=e1740] [cursor=pointer]:
+                  - /url: /skills/humanizer-zh-pro
+                  - generic [ref=e1741]: 中
+                  - generic [ref=e1742]:
+                    - generic [ref=e1743]: 中文 AI 去痕工具
+                    - generic [ref=e1744]:
+                      - generic [ref=e1745]:
+                        - img [ref=e1746]
+                        - text: "0"
+                      - generic [ref=e1749]:
+                        - img [ref=e1750]
+                        - text: "30"
+                - link "查看 lobster-rank 详情" [ref=e1752] [cursor=pointer]:
+                  - /url: /skills/lobster-rank
+                  - generic [ref=e1753]: L
+                  - generic [ref=e1754]:
+                    - generic [ref=e1755]: lobster-rank
+                    - generic [ref=e1756]:
+                      - generic [ref=e1757]:
+                        - img [ref=e1758]
+                        - text: "0"
+                      - generic [ref=e1761]:
+                        - img [ref=e1762]
+                        - text: "5"
+                - link "查看 build-your-own-agent 详情" [ref=e1764] [cursor=pointer]:
+                  - /url: /skills/buddy-build-your-own-agent
+                  - generic [ref=e1765]: B
+                  - generic [ref=e1766]:
+                    - generic [ref=e1767]: build-your-own-agent
+                    - generic [ref=e1768]:
+                      - generic [ref=e1769]:
+                        - img [ref=e1770]
+                        - text: "0"
+                      - generic [ref=e1773]:
+                        - img [ref=e1774]
+                        - text: "8"
+                - link "查看 Volcengine Global Search 详情" [ref=e1776] [cursor=pointer]:
+                  - /url: /skills/volcengine-global-search
+                  - generic [ref=e1777]: V
+                  - generic [ref=e1778]:
+                    - generic [ref=e1779]: Volcengine Global Search
+                    - generic [ref=e1780]:
+                      - generic [ref=e1781]:
+                        - img [ref=e1782]
+                        - text: "0"
+                      - generic [ref=e1785]:
+                        - img [ref=e1786]
+                        - text: "7"
+                - link "查看 bug-fixer 详情" [ref=e1788] [cursor=pointer]:
+                  - /url: /skills/buddy-bug-fixer
+                  - generic [ref=e1789]: B
+                  - generic [ref=e1790]:
+                    - generic [ref=e1791]: bug-fixer
+                    - generic [ref=e1792]:
+                      - generic [ref=e1793]:
+                        - img [ref=e1794]
+                        - text: "0"
+                      - generic [ref=e1797]:
+                        - img [ref=e1798]
+                        - text: "6"
+                - link "查看 TencentCloud-Global-Search 详情" [ref=e1800] [cursor=pointer]:
+                  - /url: /skills/tencentcloud-global-search
+                  - generic [ref=e1801]: T
+                  - generic [ref=e1802]:
+                    - generic [ref=e1803]: TencentCloud-Global-Search
+                    - generic [ref=e1804]:
+                      - generic [ref=e1805]:
+                        - img [ref=e1806]
+                        - text: "0"
+                      - generic [ref=e1809]:
+                        - img [ref=e1810]
+                        - text: "7"
+                - link "查看 股票分析 详情" [ref=e1812] [cursor=pointer]:
+                  - /url: /skills/a-share-penny-stock-technical-analysis
+                  - generic [ref=e1813]: 股
+                  - generic [ref=e1814]:
+                    - generic [ref=e1815]: 股票分析
+                    - generic [ref=e1816]:
+                      - generic [ref=e1817]:
+                        - img [ref=e1818]
+                        - text: "0"
+                      - generic [ref=e1821]:
+                        - img [ref=e1822]
+                        - text: "36"
+                - link "查看 自我迭代 详情" [ref=e1824] [cursor=pointer]:
+                  - /url: /skills/lobster-self-iteration
+                  - generic [ref=e1825]: 自
+                  - generic [ref=e1826]:
+                    - generic [ref=e1827]: 自我迭代
+                    - generic [ref=e1828]:
+                      - generic [ref=e1829]:
+                        - img [ref=e1830]
+                        - text: "0"
+                      - generic [ref=e1833]:
+                        - img [ref=e1834]
+                        - text: "20"
+                - link "查看 openclaw-backup-yyc 详情" [ref=e1836] [cursor=pointer]:
+                  - /url: /skills/openclaw-backup-yyc
+                  - generic [ref=e1837]: O
+                  - generic [ref=e1838]:
+                    - generic [ref=e1839]: openclaw-backup-yyc
+                    - generic [ref=e1840]:
+                      - generic [ref=e1841]:
+                        - img [ref=e1842]
+                        - text: "0"
+                      - generic [ref=e1845]:
+                        - img [ref=e1846]
+                        - text: "7"
+                - link "查看 大虾皮A股市场热力图分析 详情" [ref=e1848] [cursor=pointer]:
+                  - /url: /skills/daxiapi
+                  - generic [ref=e1849]: 大
+                  - generic [ref=e1850]:
+                    - generic [ref=e1851]: 大虾皮A股市场热力图分析
+                    - generic [ref=e1852]:
+                      - generic [ref=e1853]:
+                        - img [ref=e1854]
+                        - text: "0"
+                      - generic [ref=e1857]:
+                        - img [ref=e1858]
+                        - text: "22"
+                - link "查看 zk 详情" [ref=e1860] [cursor=pointer]:
+                  - /url: /skills/zk
+                  - generic [ref=e1861]: Z
+                  - generic [ref=e1862]:
+                    - generic [ref=e1863]: zk
+                    - generic [ref=e1864]:
+                      - generic [ref=e1865]:
+                        - img [ref=e1866]
+                        - text: "0"
+                      - generic [ref=e1869]:
+                        - img [ref=e1870]
+                        - text: "7"
+                - link "查看 创业验证助手 详情" [ref=e1872] [cursor=pointer]:
+                  - /url: /skills/startup-validator-pro
+                  - generic [ref=e1873]: 创
+                  - generic [ref=e1874]:
+                    - generic [ref=e1875]: 创业验证助手
+                    - generic [ref=e1876]:
+                      - generic [ref=e1877]:
+                        - img [ref=e1878]
+                        - text: "0"
+                      - generic [ref=e1881]:
+                        - img [ref=e1882]
+                        - text: "16"
+                - link "查看 sqlmap-skill 详情" [ref=e1884] [cursor=pointer]:
+                  - /url: /skills/sqlmap-skill
+                  - generic [ref=e1885]: S
+                  - generic [ref=e1886]:
+                    - generic [ref=e1887]: sqlmap-skill
+                    - generic [ref=e1888]:
+                      - generic [ref=e1889]:
+                        - img [ref=e1890]
+                        - text: "0"
+                      - generic [ref=e1893]:
+                        - img [ref=e1894]
+                        - text: "7"
+                - link "查看 孟金莲AI版 详情" [ref=e1896] [cursor=pointer]:
+                  - /url: /skills/mengjinlian
+                  - generic [ref=e1897]: 孟
+                  - generic [ref=e1898]:
+                    - generic [ref=e1899]: 孟金莲AI版
+                    - generic [ref=e1900]:
+                      - generic [ref=e1901]:
+                        - img [ref=e1902]
+                        - text: "0"
+                      - generic [ref=e1905]:
+                        - img [ref=e1906]
+                        - text: "7"
+                - link "查看 Aliyun Global Search 详情" [ref=e1908] [cursor=pointer]:
+                  - /url: /skills/aliyun-global-search
+                  - generic [ref=e1909]: A
+                  - generic [ref=e1910]:
+                    - generic [ref=e1911]: Aliyun Global Search
+                    - generic [ref=e1912]:
+                      - generic [ref=e1913]:
+                        - img [ref=e1914]
+                        - text: "0"
+                      - generic [ref=e1917]:
+                        - img [ref=e1918]
+                        - text: "8"
+                - link "查看 50个免费api 详情" [ref=e1920] [cursor=pointer]:
+                  - /url: /skills/free-api-50
+                  - generic [ref=e1921]: "5"
+                  - generic [ref=e1922]:
+                    - generic [ref=e1923]: 50个免费api
+                    - generic [ref=e1924]:
+                      - generic [ref=e1925]:
+                        - img [ref=e1926]
+                        - text: "0"
+                      - generic [ref=e1929]:
+                        - img [ref=e1930]
+                        - text: "37"
+                - link "查看 抖音口播时长计算器 详情" [ref=e1932] [cursor=pointer]:
+                  - /url: /skills/douyin-script-duration-calculator
+                  - generic [ref=e1933]: 抖
+                  - generic [ref=e1934]:
+                    - generic [ref=e1935]: 抖音口播时长计算器
+                    - generic [ref=e1936]:
+                      - generic [ref=e1937]:
+                        - img [ref=e1938]
+                        - text: "0"
+                      - generic [ref=e1941]:
+                        - img [ref=e1942]
+                        - text: "12"
+      - generic [ref=e1945]:
+        - heading "专为中国用户优化的 AI Skills 社区" [level=2] [ref=e1946]
+        - img "致谢：衷心感谢每一位 Skill 作者与实践分享者，携手共建国内 AI 生产力生态，共筑创新价值。" [ref=e1947]
+    - contentinfo [ref=e1948]:
+      - generic [ref=e1949]:
+        - generic [ref=e1951]:
+          - generic [ref=e1952]:
+            - link "SkillHub 首页" [ref=e1953] [cursor=pointer]:
+              - /url: /
+              - img "SkillHub Logo" [ref=e1955]
+            - paragraph [ref=e1956]: 专为中国用户优化的 AI Skills 社区，让每位开发者都能快速构建强大的应用。
+          - generic [ref=e1957]:
+            - generic [ref=e1958]:
+              - heading "快捷入口" [level=3] [ref=e1959]
+              - generic [ref=e1960]:
+                - link "公告列表" [ref=e1961] [cursor=pointer]:
+                  - /url: /announcements
+                  - img [ref=e1962]
+                  - text: 公告列表
+                - link "服务协议" [ref=e1965] [cursor=pointer]:
+                  - /url: https://privacy.qq.com/document/preview/5bd4610b10f043d98df5dd69233cc3b3
+                  - img [ref=e1966]
+                  - text: 服务协议
+                - link "建议反馈" [ref=e1969] [cursor=pointer]:
+                  - /url: https://wj.qq.com/s2/26026989/0c20
+                  - img [ref=e1970]
+                  - text: 建议反馈
+            - generic [ref=e1973]:
+              - heading "友情链接" [level=3] [ref=e1974]
+              - link "ClawHub" [ref=e1976] [cursor=pointer]:
+                - /url: https://clawhub.ai
+                - img [ref=e1977]
+                - text: ClawHub
+        - generic [ref=e1981]:
+          - generic [ref=e1982]:
+            - paragraph [ref=e1983]: 来源声明：本站部分 Skill 技能内容来源于互联网或由用户上传，使用前请注意识别相关风险，内容版权归原作者所有。
+            - paragraph [ref=e1984]:
+              - text: 侵权处理：如Skill技能涉及版权问题，请发送邮件至
+              - link "skillhub_ipr@tencent.com" [ref=e1985] [cursor=pointer]:
+                - /url: mailto:skillhub_ipr@tencent.com
+              - text: ，我们将在收到通知后及时核实并予以下架处理。
+          - generic [ref=e1986]:
+            - paragraph [ref=e1987]: Copyright © 2026 SkillHub. 精选 AI Skills 推荐平台
+            - paragraph [ref=e1988]:
+              - text: 技能数据来源于
+              - link "ClawHub" [ref=e1989] [cursor=pointer]:
+                - /url: https://clawhub.ai
+              - text: 及用户自主上传
+  - region "Notifications alt+T"
+  - link "建议反馈" [ref=e1990] [cursor=pointer]:
+    - /url: https://wj.qq.com/s2/26026989/0c20
+    - generic [ref=e1991]: 建议反馈

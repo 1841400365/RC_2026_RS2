@@ -37,7 +37,7 @@ RobStride_Motor::RobStride_Motor(float (*Offset_MotoFunc)(float Motor_Tar) , uin
 	MIT_Type = operationControl;
 }
 /*******************************************************************************
-* @功能     		: uint16_t型转float型浮点数
+* @功能     	    : uint16_t型转float型浮点数
 * @参数1        : 需要转换的值
 * @参数2        : x的最小值
 * @参数3        : x的最大值
@@ -110,9 +110,9 @@ void RobStride_Motor::RobStride_Motor_Analysis(uint8_t *DataFrame,uint32_t ID_Ex
 {
 	if(MIT_Mode)
 	{
-		if((ID_ExtId & 0xFF) == 0XFD)
+		if((ID_ExtId & 0xFF) == 0XFD) //双层判断是否为MIT模式
 		{
-			if(DataFrame[3] == 0x00 && DataFrame[4] == 0x00 && DataFrame[5] == 0x00 && DataFrame[6] == 0x00 && DataFrame[7] == 0x00)
+			if(DataFrame[3] == 0x00 && DataFrame[4] == 0x00 && DataFrame[5] == 0x00 && DataFrame[6] == 0x00 && DataFrame[7] == 0x00)//判断是否是故障反馈帧
 			{
 				uint16_t fault16 = 0;
 				memcpy(&fault16, &DataFrame[1], 2);
@@ -120,7 +120,7 @@ void RobStride_Motor::RobStride_Motor_Analysis(uint8_t *DataFrame,uint32_t ID_Ex
 			}
 			else
 			{
-				Pos_Info.Angle =  uint16_to_float((DataFrame[1]<<8) | (DataFrame[2]),P_MIN,P_MAX,16);
+				Pos_Info.Angle =  uint16_to_float((DataFrame[1]<<8) | (DataFrame[2]),P_MIN,P_MAX,16);	 //数据处理，映射到各个参数上
 				Pos_Info.Speed =  uint16_to_float((DataFrame[3]<<4) | (DataFrame[4]>>4),V_MIN,V_MAX,12);
 				Pos_Info.Torque = uint16_to_float((DataFrame[4]<<8) | (DataFrame[5]),T_MIN,T_MAX,12);
 				Pos_Info.Temp = ((DataFrame[6]<<8) | DataFrame[7])*0.1;
@@ -239,16 +239,16 @@ void RobStride_Motor::RobStride_Motor_move_control(float Torque, float Angle, fl
 	Motor_Set_All.set_speed = Speed;
 	Motor_Set_All.set_Kp = Kp;
 	Motor_Set_All.set_Kd = Kd;
-	if (drw.run_mode.data != 0)
+	if (drw.run_mode.data != 0)//判断现在是否是运控状态
 	{
 		Set_RobStride_Motor_parameter(0X7005, move_control_mode, Set_mode);		//设置电机模式
-		Get_RobStride_Motor_parameter(0x7005);
-		Enable_Motor();
-		Motor_Set_All.set_motor_mode = move_control_mode;
+		Get_RobStride_Motor_parameter(0x7005);                                                     //再读一次运行模式，确认有没有切成功
+		Enable_Motor();																					//使能电机
+		Motor_Set_All.set_motor_mode = move_control_mode;												//更新软件内部记录的运行状态模式
 	}
-	if(Pos_Info.pattern != 2)
+	if(Pos_Info.pattern != 2)					//确认电机时候在运行态
 	{
-		Enable_Motor();
+		Enable_Motor();                         //如果不在就使能电机
 	}
 	TxMessage.IDE = CAN_ID_EXT;
 	TxMessage.RTR = CAN_RTR_DATA;

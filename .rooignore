@@ -1,0 +1,39 @@
+# Roo Code 代码库索引排除规则 
+  
+# 排除 HAL 库和第三方代码  
+Drivers/  
+  
+# 排除 skill 和文档  
+superpowers/  
+skills/  
+docs/  
+  
+# 排除构建产物和 IDE 配置  
+cmake/  
+cmake-build-*/  
+build/  
+out/  
+dist/  
+.idea/  
+.claude/  
+.roo/  
+.codex_backups/  
+  
+# 排除脚本和配置  
+scripts/  
+config/  
+tests/  
+  
+# 排除特定文件类型（保留 CMakeLists.txt）  
+*.ioc  
+*.md  
+*.txt  
+*.json  
+*.yml  
+*.yaml  
+*.ld  
+*.s  
+  
+# 排除其他非业务代码  
+.git/  
+install.ps1 

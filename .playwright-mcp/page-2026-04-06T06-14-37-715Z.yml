@@ -1,0 +1,69 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "SkillHub 首页" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "SkillHub" [ref=e8]
+          - navigation "主导航" [ref=e9]:
+            - link "热榜" [ref=e10] [cursor=pointer]:
+              - /url: /#trending
+            - link "全部技能" [ref=e11] [cursor=pointer]:
+              - /url: /skills
+            - link "关于" [ref=e12] [cursor=pointer]:
+              - /url: /#about
+        - generic [ref=e13]:
+          - button "发布 Skill" [ref=e14] [cursor=pointer]:
+            - img [ref=e15]
+            - generic [ref=e16]: 发布 Skill
+          - button "登录" [ref=e17] [cursor=pointer]
+    - main [ref=e18]:
+      - generic [ref=e20]:
+        - img [ref=e21]:
+          - generic [ref=e26]: "?"
+        - heading "page not found" [level=1] [ref=e27]
+        - paragraph [ref=e28]: 你访问的页面已不存在或已下线～
+        - button "返回首页" [ref=e29] [cursor=pointer]
+    - contentinfo [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - link "SkillHub 首页" [ref=e35] [cursor=pointer]:
+              - /url: /
+              - img "SkillHub Logo" [ref=e37]
+            - paragraph [ref=e38]: 专为中国用户优化的 AI Skills 社区，让每位开发者都能快速构建强大的应用。
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - heading "快捷入口" [level=3] [ref=e41]
+              - generic [ref=e42]:
+                - link "公告列表" [ref=e43] [cursor=pointer]:
+                  - /url: /announcements
+                  - img [ref=e44]
+                  - text: 公告列表
+                - link "服务协议" [ref=e47] [cursor=pointer]:
+                  - /url: https://privacy.qq.com/document/preview/5bd4610b10f043d98df5dd69233cc3b3
+                  - img [ref=e48]
+                  - text: 服务协议
+            - generic [ref=e51]:
+              - heading "友情链接" [level=3] [ref=e52]
+              - link "ClawHub" [ref=e54] [cursor=pointer]:
+                - /url: https://clawhub.ai
+                - img [ref=e55]
+                - text: ClawHub
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - paragraph [ref=e61]: 来源声明：本站部分 Skill 技能内容来源于互联网或由用户上传，使用前请注意识别相关风险，内容版权归原作者所有。
+            - paragraph [ref=e62]:
+              - text: 侵权处理：如Skill技能涉及版权问题，请发送邮件至
+              - link "skillhub_ipr@tencent.com" [ref=e63] [cursor=pointer]:
+                - /url: mailto:skillhub_ipr@tencent.com
+              - text: ，我们将在收到通知后及时核实并予以下架处理。
+          - generic [ref=e64]:
+            - paragraph [ref=e65]: Copyright © 2026 SkillHub. 精选 AI Skills 推荐平台
+            - paragraph [ref=e66]:
+              - text: 技能数据来源于
+              - link "ClawHub" [ref=e67] [cursor=pointer]:
+                - /url: https://clawhub.ai
+              - text: 及用户自主上传
+  - region "Notifications alt+T"

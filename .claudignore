@@ -1,0 +1,22 @@
+﻿# 编译产物
+Debug/
+Release/
+obj/
+bin/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+
+# IDE 配置文件
+.vscode/
+.idea/
+*.uvoptx
+*.uvprojx
+
+# 硬件调试产生的临时文件
+*.jlink
+*.log

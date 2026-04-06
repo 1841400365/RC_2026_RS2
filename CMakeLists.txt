@@ -32,7 +32,7 @@ project(${CMAKE_PROJECT_NAME})
 message("Build type: " ${CMAKE_BUILD_TYPE})
 
 # Enable CMake support for ASM and C languages
-enable_language(C ASM)
+enable_language(C CXX ASM)
 
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
@@ -48,7 +48,12 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-        RS/Robstride01.cpp
+    RS/Robstride01.cpp
+    RC/src/motor_ctrl.cpp
+    RC/src/motor_position.cpp
+    RC/src/position_ctrl.cpp
+    RC/src/ax_sbus_c.c
+    RC/src/debug_uart.c
 
 )
 
@@ -56,6 +61,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
         RS
+        RC/inc
 )
 
 # Add project symbols (macros)

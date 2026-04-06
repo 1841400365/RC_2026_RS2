@@ -1,0 +1,170 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "SkillHub 首页" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "SkillHub" [ref=e8]
+          - navigation "主导航" [ref=e9]:
+            - link "热榜" [ref=e10] [cursor=pointer]:
+              - /url: /#trending
+            - link "全部技能" [ref=e11] [cursor=pointer]:
+              - /url: /skills
+            - link "关于" [ref=e12] [cursor=pointer]:
+              - /url: /#about
+        - generic [ref=e13]:
+          - button "发布 Skill" [ref=e14] [cursor=pointer]:
+            - img [ref=e15]
+            - generic [ref=e16]: 发布 Skill
+          - button "登录" [ref=e17] [cursor=pointer]
+    - main [ref=e18]:
+      - generic [ref=e326]:
+        - navigation [ref=e327]:
+          - link "技能" [ref=e328] [cursor=pointer]:
+            - /url: /skills
+            - img [ref=e329]
+            - generic [ref=e331]: 技能
+          - generic [ref=e332]: /
+          - generic [ref=e333]: summarize
+        - generic [ref=e334]:
+          - generic [ref=e336]: S
+          - generic [ref=e337]:
+            - heading "Summarize" [level=1] [ref=e338]
+            - paragraph [ref=e339]: 使用summarize CLI总结URL或文件（支持网页、PDF、图片、音频、YouTube）。
+            - paragraph [ref=e340]:
+              - text: 该技能数据来源于 ClawHub，作者是 steipete，详情可查看
+              - link "ClawHub" [ref=e341] [cursor=pointer]:
+                - /url: https://clawhub.ai/steipete/summarize
+                - text: ClawHub
+                - img [ref=e342]
+        - generic [ref=e347]:
+          - generic [ref=e351]: 源自 ClawHub
+          - generic [ref=e352]:
+            - img [ref=e355]
+            - generic [ref=e357]: V 1.0.0
+          - generic [ref=e358]:
+            - img [ref=e361]
+            - generic [ref=e363]: 通过安全检测
+          - generic [ref=e364]:
+            - generic [ref=e366]: 23.7 万
+            - generic [ref=e367]: 下载量
+          - generic [ref=e368]:
+            - generic [ref=e370]: "637"
+            - generic [ref=e371]: 收藏
+        - generic [ref=e372]:
+          - generic [ref=e373]:
+            - button "概述" [ref=e374] [cursor=pointer]
+            - button "安装方式" [ref=e375] [cursor=pointer]
+            - button "版本历史" [ref=e376] [cursor=pointer]
+          - generic [ref=e380]:
+            - heading "Summarize" [level=1] [ref=e381]
+            - paragraph [ref=e382]: Fast CLI to summarize URLs, local files, and YouTube links.
+            - heading "Quick start" [level=2] [ref=e383]
+            - code [ref=e385]: summarize "https://example.com" --model google/gemini-3-flash-preview summarize "/path/to/file.pdf" --model google/gemini-3-flash-preview summarize "https://youtu.be/dQw4w9WgXcQ" --youtube auto
+            - heading "Model + keys" [level=2] [ref=e386]
+            - paragraph [ref=e387]: "Set the API key for your chosen provider:"
+            - list [ref=e388]:
+              - listitem [ref=e389]:
+                - text: "OpenAI:"
+                - code [ref=e390]: OPENAI_API_KEY
+              - listitem [ref=e391]:
+                - text: "Anthropic:"
+                - code [ref=e392]: ANTHROPIC_API_KEY
+              - listitem [ref=e393]:
+                - text: "xAI:"
+                - code [ref=e394]: XAI_API_KEY
+              - listitem [ref=e395]:
+                - text: "Google:"
+                - code [ref=e396]: GEMINI_API_KEY
+                - text: "(aliases:"
+                - code [ref=e397]: GOOGLE_GENERATIVE_AI_API_KEY
+                - text: ","
+                - code [ref=e398]: GOOGLE_API_KEY
+                - text: )
+            - paragraph [ref=e399]:
+              - text: Default model is
+              - code [ref=e400]: google/gemini-3-flash-preview
+              - text: if none is set.
+            - heading "Useful flags" [level=2] [ref=e401]
+            - list [ref=e402]:
+              - listitem [ref=e403]:
+                - code [ref=e404]: "--length short|medium|long|xl|xxl|<chars>"
+              - listitem [ref=e405]:
+                - code [ref=e406]: "--max-output-tokens <count>"
+              - listitem [ref=e407]:
+                - code [ref=e408]: "--extract-only"
+                - text: (URLs only)
+              - listitem [ref=e409]:
+                - code [ref=e410]: "--json"
+                - text: (machine readable)
+              - listitem [ref=e411]:
+                - code [ref=e412]: "--firecrawl auto|off|always"
+                - text: (fallback extraction)
+              - listitem [ref=e413]:
+                - code [ref=e414]: "--youtube auto"
+                - text: (Apify fallback if
+                - code [ref=e415]: APIFY_API_TOKEN
+                - text: set)
+            - heading "Config" [level=2] [ref=e416]
+            - paragraph [ref=e417]:
+              - text: "Optional config file:"
+              - code [ref=e418]: ~/.summarize/config.json
+            - code [ref=e420]: "{ \"model\": \"openai/gpt-5.2\" }"
+            - paragraph [ref=e421]: "Optional services:"
+            - list [ref=e422]:
+              - listitem [ref=e423]:
+                - code [ref=e424]: FIRECRAWL_API_KEY
+                - text: for blocked sites
+              - listitem [ref=e425]:
+                - code [ref=e426]: APIFY_API_TOKEN
+                - text: for YouTube fallback
+    - contentinfo [ref=e287]:
+      - generic [ref=e288]:
+        - generic [ref=e290]:
+          - generic [ref=e291]:
+            - link "SkillHub 首页" [ref=e292] [cursor=pointer]:
+              - /url: /
+              - img "SkillHub Logo" [ref=e294]
+            - paragraph [ref=e295]: 专为中国用户优化的 AI Skills 社区，让每位开发者都能快速构建强大的应用。
+          - generic [ref=e296]:
+            - generic [ref=e297]:
+              - heading "快捷入口" [level=3] [ref=e298]
+              - generic [ref=e299]:
+                - link "公告列表" [ref=e300] [cursor=pointer]:
+                  - /url: /announcements
+                  - img [ref=e301]
+                  - text: 公告列表
+                - link "服务协议" [ref=e304] [cursor=pointer]:
+                  - /url: https://privacy.qq.com/document/preview/5bd4610b10f043d98df5dd69233cc3b3
+                  - img [ref=e305]
+                  - text: 服务协议
+                - link "建议反馈" [ref=e427] [cursor=pointer]:
+                  - /url: https://wj.qq.com/s2/26026989/0c20
+                  - img [ref=e428]
+                  - text: 建议反馈
+            - generic [ref=e308]:
+              - heading "友情链接" [level=3] [ref=e309]
+              - link "ClawHub" [ref=e311] [cursor=pointer]:
+                - /url: https://clawhub.ai
+                - img [ref=e312]
+                - text: ClawHub
+        - generic [ref=e316]:
+          - generic [ref=e317]:
+            - paragraph [ref=e318]: 来源声明：本站部分 Skill 技能内容来源于互联网或由用户上传，使用前请注意识别相关风险，内容版权归原作者所有。
+            - paragraph [ref=e319]:
+              - text: 侵权处理：如Skill技能涉及版权问题，请发送邮件至
+              - link "skillhub_ipr@tencent.com" [ref=e320] [cursor=pointer]:
+                - /url: mailto:skillhub_ipr@tencent.com
+              - text: ，我们将在收到通知后及时核实并予以下架处理。
+          - generic [ref=e321]:
+            - paragraph [ref=e322]: Copyright © 2026 SkillHub. 精选 AI Skills 推荐平台
+            - paragraph [ref=e323]:
+              - text: 技能数据来源于
+              - link "ClawHub" [ref=e324] [cursor=pointer]:
+                - /url: https://clawhub.ai
+              - text: 及用户自主上传
+  - region "Notifications alt+T"
+  - link "建议反馈" [ref=e431] [cursor=pointer]:
+    - /url: https://wj.qq.com/s2/26026989/0c20
+    - generic [ref=e432]: 建议反馈

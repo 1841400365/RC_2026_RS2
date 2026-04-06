@@ -56,10 +56,15 @@ function Test-FileMatches {
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $projectRoot = Split-Path -Parent $scriptDir
+$docsRoot = Join-Path $projectRoot "docs"
 
 $todoName = (Join-Name @(39033,30446,24453,21150)) + ".md"
 $planName = (Join-Name @(39033,30446,35268,21010)) + ".md"
 $reportName = (Join-Name @(39033,30446,21551,21160,26816,26597,25253,21578)) + ".md"
+$codexGuideName = Join-Name @(67,111,100,101,120,21327,20316,25552,25928,25351,21335,46,109,100)
+$codexPromptJuniorName = Join-Name @(67,111,100,101,120,26032,25163,25552,38382,27169,26495,46,109,100)
+$codexPromptSeniorName = Join-Name @(67,111,100,101,120,39640,25163,25552,38382,27169,26495,46,109,100)
+$memoryName = Join-Name @(39033,30446,35760,24518,46,109,100)
 
 $projectName = "RC_2026_RS2"
 $iocFileName = "$projectName.ioc"
@@ -67,9 +72,13 @@ $elfPath = Join-Path $projectRoot "build\Debug\$projectName.elf"
 
 $paths = @{
     Agents = Join-Path $projectRoot "AGENTS.md"
+    CodexGuide = Join-Path $docsRoot $codexGuideName
+    CodexPromptJunior = Join-Path $docsRoot $codexPromptJuniorName
+    CodexPromptSenior = Join-Path $docsRoot $codexPromptSeniorName
     Gemini = Join-Path $projectRoot "GEMINI.md"
-    Todo = Join-Path $projectRoot $todoName
-    Plan = Join-Path $projectRoot $planName
+    Todo = Join-Path $docsRoot $todoName
+    Memory = Join-Path $docsRoot $memoryName
+    Plan = Join-Path $docsRoot $planName
     Ioc = Join-Path $projectRoot $iocFileName
     CMake = Join-Path $projectRoot "CMakeLists.txt"
     Presets = Join-Path $projectRoot "CMakePresets.json"
@@ -82,12 +91,16 @@ $paths = @{
     RsSource = Join-Path $projectRoot "RS\Robstride01.cpp"
     Config = Join-Path $projectRoot "config\F4.cfg"
     Workspace = Join-Path $projectRoot ".idea\workspace.xml"
-    Report = Join-Path $projectRoot $reportName
+    Report = Join-Path $docsRoot $reportName
 }
 
 $checks = @(
     @{ Name = "AGENTS.md exists"; Done = Test-Path $paths.Agents },
+    @{ Name = "Codex efficiency guide exists"; Done = Test-Path $paths.CodexGuide },
+    @{ Name = "Codex junior prompt template exists"; Done = Test-Path $paths.CodexPromptJunior },
+    @{ Name = "Codex senior prompt template exists"; Done = Test-Path $paths.CodexPromptSenior },
     @{ Name = "GEMINI.md exists"; Done = Test-Path $paths.Gemini },
+    @{ Name = "Project memory file exists"; Done = Test-Path $paths.Memory },
     @{ Name = "Todo file exists"; Done = Test-Path $paths.Todo },
     @{ Name = "Plan file exists"; Done = Test-Path $paths.Plan },
     @{ Name = "IOC file exists"; Done = Test-Path $paths.Ioc },

@@ -1,0 +1,36 @@
+﻿A  .idea/MarsCodeWorkspaceAppSettings.xml
+A  .idea/RC_2026_RS2.iml
+A  .idea/editor.xml
+A  .idea/encodings.xml
+ M .idea/material_theme_project_new.xml
+A  .idea/misc.xml
+A  .idea/modules.xml
+A  .idea/vcs.xml
+ M .mxproject
+ M AGENTS.md
+ M CMakeLists.txt
+ M Core/Inc/stm32f4xx_hal_conf.h
+ M Core/Inc/stm32f4xx_it.h
+ M Core/Src/gpio.c
+ M Core/Src/main.c
+ M Core/Src/stm32f4xx_it.c
+ M GEMINI.md
+ M RC_2026_RS2.ioc
+ M RS/Robstride01.cpp
+ M cmake/gcc-arm-none-eabi.cmake
+ M cmake/stm32cubemx/CMakeLists.txt
+ M "\351\241\271\347\233\256\345\220\257\345\212\250\346\243\200\346\237\245\346\212\245\345\221\212.md"
+ M "\351\241\271\347\233\256\345\276\205\345\212\236.md"
+?? .claude/
+?? .claudignore
+?? .codex_backups/
+?? CLAUDE.md
+?? Core/Inc/can.h
+?? Core/Src/can.c
+?? RC/
+?? agents/
+?? build/
+?? codex_backup/
+?? install.ps1
+?? motor_manual/
+?? "\351\241\271\347\233\256\346\227\245\345\277\227.md"

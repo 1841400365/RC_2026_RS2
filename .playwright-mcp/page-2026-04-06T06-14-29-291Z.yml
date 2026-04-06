@@ -1,0 +1,293 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "SkillHub 首页" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - img "SkillHub" [ref=e8]
+          - navigation "主导航" [ref=e9]:
+            - link "热榜" [ref=e10] [cursor=pointer]:
+              - /url: /#trending
+            - link "全部技能" [ref=e11] [cursor=pointer]:
+              - /url: /skills
+            - link "关于" [ref=e12] [cursor=pointer]:
+              - /url: /#about
+        - generic [ref=e13]:
+          - button "发布 Skill" [ref=e14] [cursor=pointer]:
+            - img [ref=e15]
+            - generic [ref=e16]: 发布 Skill
+          - button "登录" [ref=e17] [cursor=pointer]
+    - main [ref=e18]:
+      - generic [ref=e20]:
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - heading "全部技能" [level=1] [ref=e24]
+            - paragraph [ref=e25]:
+              - text: 快速发现专家技能，让 AI 从通用走向专用
+              - generic [ref=e26]: · 共 3.3 万 个技能
+          - generic [ref=e28]:
+            - button "全部" [ref=e29] [cursor=pointer]
+            - button "AI 智能" [ref=e30] [cursor=pointer]
+            - button "开发工具" [ref=e31] [cursor=pointer]
+            - button "效率提升" [ref=e32] [cursor=pointer]
+            - button "数据分析" [ref=e33] [cursor=pointer]
+            - button "内容创作" [ref=e34] [cursor=pointer]
+            - button "安全合规" [ref=e35] [cursor=pointer]
+            - button "通讯协作" [ref=e36] [cursor=pointer]
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - img
+            - textbox "搜索 skill 名称、描述、标签..." [ref=e39]
+          - button "源自： 全部" [ref=e41] [cursor=pointer]:
+            - generic [ref=e42]: 源自：
+            - generic [ref=e43]: 全部
+            - img [ref=e44]
+          - button "排序方式" [ref=e47] [cursor=pointer]:
+            - img [ref=e48]
+        - generic [ref=e50]:
+          - link "S self-improving-agent 记录经验教训、错误及修正以实现持续改进。适用场景：（1）命令或操作意外失败，（2）用户纠正Claude... 2.8 千 38.2 万 源自 ClawHub" [ref=e52] [cursor=pointer]:
+            - /url: /skills/self-improving-agent
+            - generic [ref=e53]: S
+            - generic [ref=e54]:
+              - generic [ref=e56]: self-improving-agent
+              - paragraph [ref=e57]: 记录经验教训、错误及修正以实现持续改进。适用场景：（1）命令或操作意外失败，（2）用户纠正Claude...
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - img [ref=e60]
+                - generic [ref=e62]: 2.8 千
+              - generic [ref=e63]:
+                - img [ref=e64]
+                - generic [ref=e67]: 38.2 万
+              - generic [ref=e68]: 源自 ClawHub
+          - link "F Find Skills 当用户询问\"如何做某事\"、\"寻找某技能\"或希望扩展功能时，帮助发现并安装智能体技能。适用于寻找可安装功能的场景。 907 27.7 万 源自 ClawHub" [ref=e71] [cursor=pointer]:
+            - /url: /skills/find-skills
+            - generic [ref=e72]: F
+            - generic [ref=e73]:
+              - generic [ref=e75]: Find Skills
+              - paragraph [ref=e76]: 当用户询问"如何做某事"、"寻找某技能"或希望扩展功能时，帮助发现并安装智能体技能。适用于寻找可安装功能的场景。
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - img [ref=e79]
+                - generic [ref=e81]: "907"
+              - generic [ref=e82]:
+                - img [ref=e83]
+                - generic [ref=e86]: 27.7 万
+              - generic [ref=e87]: 源自 ClawHub
+          - link "S Summarize 使用summarize CLI总结URL或文件（支持网页、PDF、图片、音频、YouTube）。 637 23.7 万 源自 ClawHub" [ref=e90] [cursor=pointer]:
+            - /url: /skills/summarize
+            - generic [ref=e91]: S
+            - generic [ref=e92]:
+              - generic [ref=e94]: Summarize
+              - paragraph [ref=e95]: 使用summarize CLI总结URL或文件（支持网页、PDF、图片、音频、YouTube）。
+            - generic [ref=e96]:
+              - generic [ref=e97]:
+                - img [ref=e98]
+                - generic [ref=e100]: "637"
+              - generic [ref=e101]:
+                - img [ref=e102]
+                - generic [ref=e105]: 23.7 万
+              - generic [ref=e106]: 源自 ClawHub
+          - link "A Agent Browser 基于Rust的快速无头浏览器自动化CLI，支持Node.js回退，允许AI代理通过结构化命令执行页面导航、点击、输入和快照操作。 597 17.1 万 源自 ClawHub" [ref=e109] [cursor=pointer]:
+            - /url: /skills/agent-browser
+            - generic [ref=e110]: A
+            - generic [ref=e111]:
+              - generic [ref=e113]: Agent Browser
+              - paragraph [ref=e114]: 基于Rust的快速无头浏览器自动化CLI，支持Node.js回退，允许AI代理通过结构化命令执行页面导航、点击、输入和快照操作。
+            - generic [ref=e115]:
+              - generic [ref=e116]:
+                - img [ref=e117]
+                - generic [ref=e119]: "597"
+              - generic [ref=e120]:
+                - img [ref=e121]
+                - generic [ref=e124]: 17.1 万
+              - generic [ref=e125]: 源自 ClawHub
+          - link "S Self-Improving + Proactive Agent 自我反思+自我批评+自我学习+自组织记忆。智能体评估自身工作、发现错误并持续改进。 694 15.8 万 源自 ClawHub" [ref=e128] [cursor=pointer]:
+            - /url: /skills/self-improving
+            - generic [ref=e129]: S
+            - generic [ref=e130]:
+              - generic [ref=e132]: Self-Improving + Proactive Agent
+              - paragraph [ref=e133]: 自我反思+自我批评+自我学习+自组织记忆。智能体评估自身工作、发现错误并持续改进。
+            - generic [ref=e134]:
+              - generic [ref=e135]:
+                - img [ref=e136]
+                - generic [ref=e138]: "694"
+              - generic [ref=e139]:
+                - img [ref=e140]
+                - generic [ref=e143]: 15.8 万
+              - generic [ref=e144]: 源自 ClawHub
+          - link "O ontology 类型化知识图谱，用于结构化智能体记忆与可组合技能。支持创建/查询实体（人员、项目、任务、事件、文档）及关联... 406 16.0 万 源自 ClawHub" [ref=e147] [cursor=pointer]:
+            - /url: /skills/ontology
+            - generic [ref=e148]: O
+            - generic [ref=e149]:
+              - generic [ref=e151]: ontology
+              - paragraph [ref=e152]: 类型化知识图谱，用于结构化智能体记忆与可组合技能。支持创建/查询实体（人员、项目、任务、事件、文档）及关联...
+            - generic [ref=e153]:
+              - generic [ref=e154]:
+                - img [ref=e155]
+                - generic [ref=e157]: "406"
+              - generic [ref=e158]:
+                - img [ref=e159]
+                - generic [ref=e162]: 16.0 万
+              - generic [ref=e163]: 源自 ClawHub
+          - 'link "G Github 使用 `gh` CLI 与 GitHub 交互，通过 `gh issue`、`gh pr`、`gh run` 和 `gh api` 管理议题、PR、CI 运行及高级查询。 376 15.6 万 源自 ClawHub" [ref=e166] [cursor=pointer]':
+            - /url: /skills/github
+            - generic [ref=e167]: G
+            - generic [ref=e168]:
+              - generic [ref=e170]: Github
+              - paragraph [ref=e171]: "使用 `gh` CLI 与 GitHub 交互，通过 `gh issue`、`gh pr`、`gh run` 和 `gh api` 管理议题、PR、CI 运行及高级查询。"
+            - generic [ref=e172]:
+              - generic [ref=e173]:
+                - img [ref=e174]
+                - generic [ref=e176]: "376"
+              - generic [ref=e177]:
+                - img [ref=e178]
+                - generic [ref=e181]: 15.6 万
+              - generic [ref=e182]: 源自 ClawHub
+          - link "S Skill Vetter AI智能体技能安全预审工具。安装ClawdHub、GitHub等来源技能前，检查风险信号、权限范围及可疑模式。 432 14.0 万 源自 ClawHub" [ref=e185] [cursor=pointer]:
+            - /url: /skills/skill-vetter
+            - generic [ref=e186]: S
+            - generic [ref=e187]:
+              - generic [ref=e189]: Skill Vetter
+              - paragraph [ref=e190]: AI智能体技能安全预审工具。安装ClawdHub、GitHub等来源技能前，检查风险信号、权限范围及可疑模式。
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - img [ref=e193]
+                - generic [ref=e195]: "432"
+              - generic [ref=e196]:
+                - img [ref=e197]
+                - generic [ref=e200]: 14.0 万
+              - generic [ref=e201]: 源自 ClawHub
+          - link "G Gog Google Workspace 命令行工具，支持 Gmail、日历、云端硬盘、通讯录、表格和文档。 745 12.8 万 源自 ClawHub" [ref=e204] [cursor=pointer]:
+            - /url: /skills/gog
+            - generic [ref=e205]: G
+            - generic [ref=e206]:
+              - generic [ref=e208]: Gog
+              - paragraph [ref=e209]: Google Workspace 命令行工具，支持 Gmail、日历、云端硬盘、通讯录、表格和文档。
+            - generic [ref=e210]:
+              - generic [ref=e211]:
+                - img [ref=e212]
+                - generic [ref=e214]: "745"
+              - generic [ref=e215]:
+                - img [ref=e216]
+                - generic [ref=e219]: 12.8 万
+              - generic [ref=e220]: 源自 ClawHub
+          - link "P Proactive Agent 将AI智能体从任务执行者升级为主动预判需求、持续优化的智能伙伴。集成WAL协议、工作缓冲区、自主定时任务及实战验证模式。Hal Stack核心组件 🦞 559 12.9 万 源自 ClawHub" [ref=e223] [cursor=pointer]:
+            - /url: /skills/proactive-agent
+            - generic [ref=e224]: P
+            - generic [ref=e225]:
+              - generic [ref=e227]: Proactive Agent
+              - paragraph [ref=e228]: 将AI智能体从任务执行者升级为主动预判需求、持续优化的智能伙伴。集成WAL协议、工作缓冲区、自主定时任务及实战验证模式。Hal Stack核心组件 🦞
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - img [ref=e231]
+                - generic [ref=e233]: "559"
+              - generic [ref=e234]:
+                - img [ref=e235]
+                - generic [ref=e238]: 12.9 万
+              - generic [ref=e239]: 源自 ClawHub
+          - link "W Weather 获取当前天气和预报（无需API密钥） 295 12.6 万 源自 ClawHub" [ref=e242] [cursor=pointer]:
+            - /url: /skills/weather
+            - generic [ref=e243]: W
+            - generic [ref=e244]:
+              - generic [ref=e246]: Weather
+              - paragraph [ref=e247]: 获取当前天气和预报（无需API密钥）
+            - generic [ref=e248]:
+              - generic [ref=e249]:
+                - img [ref=e250]
+                - generic [ref=e252]: "295"
+              - generic [ref=e253]:
+                - img [ref=e254]
+                - generic [ref=e257]: 12.6 万
+              - generic [ref=e258]: 源自 ClawHub
+          - link "N Nano Banana Pro 使用 Nano Banana Pro (Gemini 3 Pro Image) 生成或编辑图像。支持文生图、图生图及 1K/2K/4K 分辨率，适用于图像创建、修改及编辑请求，使用 --input-image 指定输入图像。 275 9.2 万 源自 ClawHub" [ref=e261] [cursor=pointer]:
+            - /url: /skills/nano-banana-pro
+            - generic [ref=e262]: "N"
+            - generic [ref=e263]:
+              - generic [ref=e265]: Nano Banana Pro
+              - paragraph [ref=e266]: 使用 Nano Banana Pro (Gemini 3 Pro Image) 生成或编辑图像。支持文生图、图生图及 1K/2K/4K 分辨率，适用于图像创建、修改及编辑请求，使用 --input-image 指定输入图像。
+            - generic [ref=e267]:
+              - generic [ref=e268]:
+                - img [ref=e269]
+                - generic [ref=e271]: "275"
+              - generic [ref=e272]:
+                - img [ref=e273]
+                - generic [ref=e276]: 9.2 万
+              - generic [ref=e277]: 源自 ClawHub
+          - link "H Humanizer 消除AI写作痕迹，使文本更自然真实。基于维基百科\"AI写作特征\"指南，识别并修正夸张象征、宣传用语、肤浅-ing分析、模糊归因、破折号滥用、三项排比、AI词汇、负面平行结构及冗长连接词等模式。 418 8.4 万 源自 ClawHub" [ref=e280] [cursor=pointer]:
+            - /url: /skills/humanizer
+            - generic [ref=e281]: H
+            - generic [ref=e282]:
+              - generic [ref=e284]: Humanizer
+              - paragraph [ref=e285]: 消除AI写作痕迹，使文本更自然真实。基于维基百科"AI写作特征"指南，识别并修正夸张象征、宣传用语、肤浅-ing分析、模糊归因、破折号滥用、三项排比、AI词汇、负面平行结构及冗长连接词等模式。
+            - generic [ref=e286]:
+              - generic [ref=e287]:
+                - img [ref=e288]
+                - generic [ref=e290]: "418"
+              - generic [ref=e291]:
+                - img [ref=e292]
+                - generic [ref=e295]: 8.4 万
+              - generic [ref=e296]: 源自 ClawHub
+          - link "M Multi Search Engine 集成17个搜索引擎（8国内+9国际），支持高级搜索语法、时间筛选、站内搜索、隐私引擎及WolframAlpha知识查询，无需API密钥。 299 8.4 万 源自 ClawHub" [ref=e299] [cursor=pointer]:
+            - /url: /skills/multi-search-engine
+            - generic [ref=e300]: M
+            - generic [ref=e301]:
+              - generic [ref=e303]: Multi Search Engine
+              - paragraph [ref=e304]: 集成17个搜索引擎（8国内+9国际），支持高级搜索语法、时间筛选、站内搜索、隐私引擎及WolframAlpha知识查询，无需API密钥。
+            - generic [ref=e305]:
+              - generic [ref=e306]:
+                - img [ref=e307]
+                - generic [ref=e309]: "299"
+              - generic [ref=e310]:
+                - img [ref=e311]
+                - generic [ref=e314]: 8.4 万
+              - generic [ref=e315]: 源自 ClawHub
+    - contentinfo [ref=e316]:
+      - generic [ref=e317]:
+        - generic [ref=e319]:
+          - generic [ref=e320]:
+            - link "SkillHub 首页" [ref=e321] [cursor=pointer]:
+              - /url: /
+              - img "SkillHub Logo" [ref=e323]
+            - paragraph [ref=e324]: 专为中国用户优化的 AI Skills 社区，让每位开发者都能快速构建强大的应用。
+          - generic [ref=e325]:
+            - generic [ref=e326]:
+              - heading "快捷入口" [level=3] [ref=e327]
+              - generic [ref=e328]:
+                - link "公告列表" [ref=e329] [cursor=pointer]:
+                  - /url: /announcements
+                  - img [ref=e330]
+                  - text: 公告列表
+                - link "服务协议" [ref=e333] [cursor=pointer]:
+                  - /url: https://privacy.qq.com/document/preview/5bd4610b10f043d98df5dd69233cc3b3
+                  - img [ref=e334]
+                  - text: 服务协议
+                - link "建议反馈" [ref=e337] [cursor=pointer]:
+                  - /url: https://wj.qq.com/s2/26026989/0c20
+                  - img [ref=e338]
+                  - text: 建议反馈
+            - generic [ref=e341]:
+              - heading "友情链接" [level=3] [ref=e342]
+              - link "ClawHub" [ref=e344] [cursor=pointer]:
+                - /url: https://clawhub.ai
+                - img [ref=e345]
+                - text: ClawHub
+        - generic [ref=e349]:
+          - generic [ref=e350]:
+            - paragraph [ref=e351]: 来源声明：本站部分 Skill 技能内容来源于互联网或由用户上传，使用前请注意识别相关风险，内容版权归原作者所有。
+            - paragraph [ref=e352]:
+              - text: 侵权处理：如Skill技能涉及版权问题，请发送邮件至
+              - link "skillhub_ipr@tencent.com" [ref=e353] [cursor=pointer]:
+                - /url: mailto:skillhub_ipr@tencent.com
+              - text: ，我们将在收到通知后及时核实并予以下架处理。
+          - generic [ref=e354]:
+            - paragraph [ref=e355]: Copyright © 2026 SkillHub. 精选 AI Skills 推荐平台
+            - paragraph [ref=e356]:
+              - text: 技能数据来源于
+              - link "ClawHub" [ref=e357] [cursor=pointer]:
+                - /url: https://clawhub.ai
+              - text: 及用户自主上传
+  - region "Notifications alt+T"
+  - link "建议反馈" [ref=e358] [cursor=pointer]:
+    - /url: https://wj.qq.com/s2/26026989/0c20
+    - generic [ref=e359]: 建议反馈

@@ -1,0 +1,8 @@
+[    3327ms] [LOG] 集群标示：cloud-node-prod-2 @ https://skillhub.tencent.com/:101
+[    3845ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api.skillhub.tencent.com/api/v1/auth/me:0
+[    5557ms] [ERROR] Access to fetch at 'https://dnspod.cloud.tencent.com/ajax/rainbow?action=getRainbowConfig' from origin 'https://skillhub.tencent.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://skillhub.tencent.com/:0
+[    5557ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://dnspod.cloud.tencent.com/ajax/rainbow?action=getRainbowConfig:0
+[   15199ms] [WARNING] trackClickDom error TypeError: Cannot read properties of undefined (reading '0')
+    at trackClickDom (https://cloudcache.tencent-cloud.com/qcloud/tea/app/skillhub/assets/skill-hub.d20p69wy.js?max_age=31536000?max_age=31536000:365:14804)
+    at r (https://cloudcache.tencent-cloud.com/qcloud/tea/app/skillhub/assets/skill-hub.d20p69wy.js?max_age=31536000?max_age=31536000:371:12822)
+    at e.value (https://cloudcache.tencent-cloud.com/qcloud/tea/app/skillhub/assets/skill-hub.d20p69wy.js?max_age=31536000?max_age=31536000:371:13155) @ https://cloudcache.tencent-cloud.com/qcloud/tea/app/skillhub/assets/skill-hub.d20p69wy.js?max_age=31536000?max_age=31536000:359

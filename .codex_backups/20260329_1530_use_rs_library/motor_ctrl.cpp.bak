@@ -1,0 +1,409 @@
+#include "motor_ctrl.h"
+
+#include "Robstride.h"
+#include "can.h"
+
+#include <string.h>
+
+namespace {
+constexpr uint8_t kMotorCanId = 0x01U;
+constexpr uint8_t kMasterCanId = 0xFDU;
+
+constexpr uint16_t kIndexRunMode = 0x7005U;
+constexpr uint16_t kIndexTargetSpeed = 0x700AU;
+constexpr uint16_t kIndexCurrentLimit = 0x7018U;
+constexpr uint16_t kIndexAccelerationLimit = 0x7022U;
+
+constexpr uint8_t kSpeedMode = 2U;
+constexpr uint32_t kPowerOnDelayMs = 500U;
+constexpr uint32_t kInterFrameDelayMs = 20U;
+constexpr uint32_t kEnableSettleDelayMs = 100U;
+constexpr uint32_t kKeepAlivePeriodMs = 200U;
+constexpr uint32_t kControlPeriodMs = 20U;
+constexpr uint32_t kTxSlotTimeoutMs = 20U;
+constexpr uint32_t kTxStallThresholdMs = 100U;
+constexpr uint32_t kDefaultRunHoldMs = 2000U;
+constexpr uint32_t kDefaultStopHoldMs = 1000U;
+constexpr float kDefaultAccelerationLimit = 10.0f;
+constexpr float kDefaultCurrentLimitA = 2.0f;
+constexpr float kDefaultTestSpeedRadPerSec = 2.0f;
+constexpr float kStopSpeedRadPerSec = 0.0f;
+constexpr float kMaxSpeedRadPerSec = 20.0f;
+constexpr float kMaxCurrentLimitA = 6.0f;
+constexpr float kStatusSpeedMinRadPerSec = -44.0f;
+constexpr float kStatusSpeedMaxRadPerSec = 44.0f;
+
+enum SpeedTestPhase {
+    SPEED_TEST_FORWARD = 0,
+    SPEED_TEST_STOP_AFTER_FORWARD,
+    SPEED_TEST_REVERSE,
+    SPEED_TEST_STOP_AFTER_REVERSE
+};
+
+static float motor_ctrl_clamp(float value, float min_value, float max_value)
+{
+    if (value < min_value) {
+        return min_value;
+    }
+
+    if (value > max_value) {
+        return max_value;
+    }
+
+    return value;
+}
+
+static float motor_ctrl_absf(float value)
+{
+    return (value >= 0.0f) ? value : -value;
+}
+
+static float motor_ctrl_uint16_to_float(
+    uint16_t value, float min_value, float max_value, uint16_t bits)
+{
+    uint32_t span = (1UL << bits) - 1UL;
+    return ((max_value - min_value) * (float)(value & span) / (float)span) + min_value;
+}
+} // namespace
+
+static RobStride_Motor motor1(kMotorCanId, false);
+
+volatile HAL_StatusTypeDef g_can_tx_status = HAL_OK;
+volatile HAL_StatusTypeDef g_motor_last_tx_status = HAL_OK;
+volatile uint8_t g_motor_rx_seen = 0U;
+volatile uint32_t g_motor_last_rx_id = 0U;
+volatile uint32_t g_motor_last_rx_tick = 0U;
+volatile uint32_t g_motor_last_tx_tick = 0U;
+volatile uint32_t g_can_error_flags = HAL_CAN_ERROR_NONE;
+volatile uint32_t g_can_tx_pending_mask = 0U;
+volatile uint32_t g_can_tx_free_level = 3U;
+volatile uint8_t g_can_tx_stalled = 0U;
+volatile uint8_t g_motor_setup_done = 0U;
+volatile float g_motor_feedback_speed_rad_per_sec = 0.0f;
+
+static uint32_t s_last_keepalive_tick = 0U;
+static uint32_t s_last_control_tick = 0U;
+static uint32_t s_speed_phase_start_tick = 0U;
+static SpeedTestPhase s_speed_test_phase = SPEED_TEST_FORWARD;
+static uint8_t s_speed_test_enabled = 0U;
+static float s_test_speed_abs_rad_per_sec = kDefaultTestSpeedRadPerSec;
+static float s_test_current_limit_a = kDefaultCurrentLimitA;
+static uint32_t s_test_run_hold_ms = kDefaultRunHoldMs;
+static uint32_t s_test_stop_hold_ms = kDefaultStopHoldMs;
+static float s_manual_speed_rad_per_sec = 0.0f;
+static uint8_t s_limit_update_pending = 0U;
+
+static void motor_ctrl_refresh_can_diag(void)
+{
+    uint32_t now = HAL_GetTick();
+    uint32_t pending_mask = HAL_CAN_IsTxMessagePending(
+        &hcan1,
+        CAN_TX_MAILBOX0 | CAN_TX_MAILBOX1 | CAN_TX_MAILBOX2);
+
+    g_can_error_flags = HAL_CAN_GetError(&hcan1);
+    g_can_tx_free_level = HAL_CAN_GetTxMailboxesFreeLevel(&hcan1);
+    g_can_tx_pending_mask = pending_mask;
+    g_can_tx_stalled =
+        (pending_mask != 0U) && (g_can_tx_free_level == 0U) &&
+        ((now - g_motor_last_tx_tick) > kTxStallThresholdMs);
+}
+
+static HAL_StatusTypeDef motor_ctrl_wait_tx_slot(uint32_t timeout_ms)
+{
+    uint32_t start_tick = HAL_GetTick();
+
+    while (HAL_CAN_GetTxMailboxesFreeLevel(&hcan1) == 0U) {
+        if ((HAL_GetTick() - start_tick) >= timeout_ms) {
+            g_can_tx_status = HAL_TIMEOUT;
+            g_motor_last_tx_status = g_can_tx_status;
+            motor_ctrl_refresh_can_diag();
+            return g_can_tx_status;
+        }
+    }
+
+    return HAL_OK;
+}
+
+static HAL_StatusTypeDef motor_ctrl_send_ext_frame(uint32_t ext_id, const uint8_t *tx_data)
+{
+    CAN_TxHeaderTypeDef tx_header{};
+    uint32_t mailbox = 0U;
+
+    if (motor_ctrl_wait_tx_slot(kTxSlotTimeoutMs) != HAL_OK) {
+        return g_can_tx_status;
+    }
+
+    tx_header.IDE = CAN_ID_EXT;
+    tx_header.RTR = CAN_RTR_DATA;
+    tx_header.DLC = 8;
+    tx_header.ExtId = ext_id;
+    tx_header.TransmitGlobalTime = DISABLE;
+
+    g_can_tx_status =
+        HAL_CAN_AddTxMessage(&hcan1, &tx_header, const_cast<uint8_t *>(tx_data), &mailbox);
+    g_motor_last_tx_status = g_can_tx_status;
+
+    if (g_can_tx_status == HAL_OK) {
+        g_motor_last_tx_tick = HAL_GetTick();
+    }
+
+    motor_ctrl_refresh_can_diag();
+    return g_can_tx_status;
+}
+
+static HAL_StatusTypeDef motor_ctrl_send_enable(void)
+{
+    uint8_t tx_data[8] = {0};
+    uint32_t ext_id = (0x03UL << 24) | ((uint32_t)kMasterCanId << 8) | kMotorCanId;
+    return motor_ctrl_send_ext_frame(ext_id, tx_data);
+}
+
+static HAL_StatusTypeDef motor_ctrl_send_stop(uint8_t clear_error)
+{
+    uint8_t tx_data[8] = {0};
+    uint32_t ext_id = (0x04UL << 24) | ((uint32_t)kMasterCanId << 8) | kMotorCanId;
+
+    tx_data[0] = clear_error;
+    return motor_ctrl_send_ext_frame(ext_id, tx_data);
+}
+
+static HAL_StatusTypeDef motor_ctrl_write_mode_param(uint16_t index, uint8_t value)
+{
+    uint8_t tx_data[8] = {0};
+    uint32_t ext_id = (0x12UL << 24) | ((uint32_t)kMasterCanId << 8) | kMotorCanId;
+
+    tx_data[0] = (uint8_t)(index & 0x00FFU);
+    tx_data[1] = (uint8_t)(index >> 8);
+    tx_data[4] = value;
+    return motor_ctrl_send_ext_frame(ext_id, tx_data);
+}
+
+static HAL_StatusTypeDef motor_ctrl_write_float_param(uint16_t index, float value)
+{
+    uint8_t tx_data[8] = {0};
+    uint32_t ext_id = (0x12UL << 24) | ((uint32_t)kMasterCanId << 8) | kMotorCanId;
+
+    tx_data[0] = (uint8_t)(index & 0x00FFU);
+    tx_data[1] = (uint8_t)(index >> 8);
+    memcpy(&tx_data[4], &value, sizeof(value));
+    return motor_ctrl_send_ext_frame(ext_id, tx_data);
+}
+
+static void motor_ctrl_apply_setup(float current_limit)
+{
+    HAL_StatusTypeDef status = HAL_OK;
+
+    g_motor_setup_done = 0U;
+
+    /* 最小初始化顺序：
+       1. 清故障
+       2. 切速度模式
+       3. 写限流和加速度
+       4. 使能电机
+       每步之间都留一点时间，避免一上电就把 3 个邮箱占满。 */
+    status = motor_ctrl_send_stop(1U);
+    HAL_Delay(kInterFrameDelayMs);
+
+    if (status == HAL_OK) {
+        status = motor_ctrl_write_mode_param(kIndexRunMode, kSpeedMode);
+        HAL_Delay(kInterFrameDelayMs);
+    }
+
+    if (status == HAL_OK) {
+        status = motor_ctrl_write_float_param(kIndexCurrentLimit, current_limit);
+        HAL_Delay(kInterFrameDelayMs);
+    }
+
+    if (status == HAL_OK) {
+        status = motor_ctrl_write_float_param(kIndexAccelerationLimit, kDefaultAccelerationLimit);
+        HAL_Delay(kInterFrameDelayMs);
+    }
+
+    if (status == HAL_OK) {
+        status = motor_ctrl_send_enable();
+        HAL_Delay(kEnableSettleDelayMs);
+    }
+
+    if (status == HAL_OK) {
+        g_motor_setup_done = 1U;
+    }
+}
+
+static float motor_ctrl_get_test_speed_command(void)
+{
+    uint32_t elapsed_ms = HAL_GetTick() - s_speed_phase_start_tick;
+    float positive_speed = motor_ctrl_absf(s_test_speed_abs_rad_per_sec);
+
+    switch (s_speed_test_phase) {
+    case SPEED_TEST_FORWARD:
+        if (elapsed_ms >= s_test_run_hold_ms) {
+            s_speed_test_phase = SPEED_TEST_STOP_AFTER_FORWARD;
+            s_speed_phase_start_tick = HAL_GetTick();
+        }
+        return positive_speed;
+
+    case SPEED_TEST_STOP_AFTER_FORWARD:
+        if (elapsed_ms >= s_test_stop_hold_ms) {
+            s_speed_test_phase = SPEED_TEST_REVERSE;
+            s_speed_phase_start_tick = HAL_GetTick();
+        }
+        return kStopSpeedRadPerSec;
+
+    case SPEED_TEST_REVERSE:
+        if (elapsed_ms >= s_test_run_hold_ms) {
+            s_speed_test_phase = SPEED_TEST_STOP_AFTER_REVERSE;
+            s_speed_phase_start_tick = HAL_GetTick();
+        }
+        return -positive_speed;
+
+    case SPEED_TEST_STOP_AFTER_REVERSE:
+    default:
+        if (elapsed_ms >= s_test_stop_hold_ms) {
+            s_speed_test_phase = SPEED_TEST_FORWARD;
+            s_speed_phase_start_tick = HAL_GetTick();
+        }
+        return kStopSpeedRadPerSec;
+    }
+}
+
+extern "C" void motor_ctrl_init(void)
+{
+    HAL_Delay(kPowerOnDelayMs);
+
+    g_motor_rx_seen = 0U;
+    g_motor_last_rx_id = 0U;
+    g_motor_last_rx_tick = 0U;
+    g_motor_last_tx_tick = HAL_GetTick();
+    g_motor_feedback_speed_rad_per_sec = 0.0f;
+    s_last_keepalive_tick = HAL_GetTick();
+    s_last_control_tick = HAL_GetTick();
+    s_speed_phase_start_tick = HAL_GetTick();
+    s_speed_test_phase = SPEED_TEST_FORWARD;
+    s_speed_test_enabled = 0U;
+    s_test_speed_abs_rad_per_sec = kDefaultTestSpeedRadPerSec;
+    s_test_current_limit_a = kDefaultCurrentLimitA;
+    s_test_run_hold_ms = kDefaultRunHoldMs;
+    s_test_stop_hold_ms = kDefaultStopHoldMs;
+    s_manual_speed_rad_per_sec = 0.0f;
+    s_limit_update_pending = 0U;
+    g_can_tx_status = HAL_OK;
+    g_motor_last_tx_status = HAL_OK;
+    motor_ctrl_refresh_can_diag();
+
+    motor_ctrl_apply_setup(s_test_current_limit_a);
+}
+
+extern "C" void motor_ctrl_set_speed(float speed, float limit_cur)
+{
+    float limited_speed =
+        motor_ctrl_clamp(speed, -kMaxSpeedRadPerSec, kMaxSpeedRadPerSec);
+    float limited_current =
+        motor_ctrl_clamp(limit_cur, 0.0f, kMaxCurrentLimitA);
+
+    if (limited_current <= 0.0f) {
+        limited_current = kDefaultCurrentLimitA;
+    }
+
+    s_speed_test_enabled = 0U;
+    s_manual_speed_rad_per_sec = limited_speed;
+
+    if (s_test_current_limit_a != limited_current) {
+        s_test_current_limit_a = limited_current;
+        s_limit_update_pending = 1U;
+    }
+}
+
+extern "C" void motor_ctrl_start_speed_test(float test_speed_rad_per_sec,
+                                            float limit_cur,
+                                            uint32_t run_hold_ms,
+                                            uint32_t stop_hold_ms)
+{
+    s_test_speed_abs_rad_per_sec =
+        motor_ctrl_absf(motor_ctrl_clamp(
+            test_speed_rad_per_sec, -kMaxSpeedRadPerSec, kMaxSpeedRadPerSec));
+    s_test_current_limit_a = motor_ctrl_clamp(limit_cur, 0.0f, kMaxCurrentLimitA);
+
+    if (s_test_current_limit_a <= 0.0f) {
+        s_test_current_limit_a = kDefaultCurrentLimitA;
+    }
+
+    s_test_run_hold_ms = (run_hold_ms > 0U) ? run_hold_ms : kDefaultRunHoldMs;
+    s_test_stop_hold_ms = (stop_hold_ms > 0U) ? stop_hold_ms : kDefaultStopHoldMs;
+    s_speed_phase_start_tick = HAL_GetTick();
+    s_speed_test_phase = SPEED_TEST_FORWARD;
+    s_speed_test_enabled = 1U;
+    s_limit_update_pending = 1U;
+}
+
+extern "C" void motor_ctrl_stop_speed_test(void)
+{
+    s_speed_test_enabled = 0U;
+    s_manual_speed_rad_per_sec = kStopSpeedRadPerSec;
+}
+
+extern "C" void motor_ctrl_task(void)
+{
+    uint32_t now = HAL_GetTick();
+
+    motor_ctrl_refresh_can_diag();
+
+    if (g_motor_setup_done == 0U) {
+        return;
+    }
+
+    if ((now - s_last_keepalive_tick) >= kKeepAlivePeriodMs) {
+        s_last_keepalive_tick = now;
+        (void)motor_ctrl_send_enable();
+        return;
+    }
+
+    if (s_limit_update_pending != 0U) {
+        s_limit_update_pending = 0U;
+        (void)motor_ctrl_write_float_param(kIndexCurrentLimit, s_test_current_limit_a);
+        return;
+    }
+
+    if ((now - s_last_control_tick) >= kControlPeriodMs) {
+        float target_speed =
+            (s_speed_test_enabled != 0U) ? motor_ctrl_get_test_speed_command()
+                                         : s_manual_speed_rad_per_sec;
+        s_last_control_tick = now;
+        (void)motor_ctrl_write_float_param(kIndexTargetSpeed, target_speed);
+    }
+}
+
+extern "C" void motor_ctrl_on_can_rx(CAN_HandleTypeDef *hcan)
+{
+    CAN_RxHeaderTypeDef rx_header{};
+    uint8_t rx_data[8] = {0};
+    uint32_t rx_id = 0U;
+    uint32_t frame_type = 0U;
+
+    if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_data) != HAL_OK) {
+        return;
+    }
+
+    rx_id = (rx_header.IDE == CAN_ID_EXT) ? rx_header.ExtId : rx_header.StdId;
+    frame_type = (rx_id >> 24) & 0x3FUL;
+
+    g_motor_last_rx_id = rx_id;
+    g_motor_last_rx_tick = HAL_GetTick();
+    g_motor_rx_seen = 1U;
+
+    motor1.RobStride_Motor_Analysis(rx_data, rx_id);
+
+    if (frame_type == 17U) {
+        g_motor_feedback_speed_rad_per_sec = motor1.drw.mechVel.data;
+    } else if ((frame_type == 2U) || (frame_type == 24U)) {
+        g_motor_feedback_speed_rad_per_sec = motor_ctrl_uint16_to_float(
+            (uint16_t)((rx_data[2] << 8) | rx_data[3]),
+            kStatusSpeedMinRadPerSec,
+            kStatusSpeedMaxRadPerSec,
+            16U);
+    }
+}
+
+extern "C" HAL_StatusTypeDef motor_ctrl_tx_test(void)
+{
+    return motor_ctrl_send_enable();
+}

@@ -1,0 +1,44 @@
+#include "Robstride.h"
+#include "main.h"
+#include "motor_ctrl.h"
+
+namespace {
+constexpr uint8_t kMotorCanId = 0x01U;
+}
+
+static RobStride_Motor motor1(kMotorCanId, false);
+
+/* 发送结果诊断: HAL_OK 表示帧已进邮箱。 */
+volatile HAL_StatusTypeDef g_can_tx_status = HAL_OK;
+
+extern "C" void motor_ctrl_init(void)
+{
+    /* 等电机和 CAN 节点上电稳定。 */
+    HAL_Delay(500);
+    /* 清故障 + 使能，尽量提升“上电就能动”的成功率。 */
+    motor1.Disenable_Motor(1U);
+    HAL_Delay(20);
+    motor1.Enable_Motor();
+    HAL_Delay(100);
+}
+
+extern "C" void motor_ctrl_set_speed(float speed, float limit_cur)
+{
+    motor1.RobStride_Motor_Speed_control(speed, limit_cur);
+}
+
+extern "C" HAL_StatusTypeDef motor_ctrl_tx_test(void)
+{
+    CAN_TxHeaderTypeDef tx_header;
+    uint8_t tx_data[8] = {0};
+    uint32_t mailbox;
+
+    tx_header.IDE = CAN_ID_EXT;
+    tx_header.RTR = CAN_RTR_DATA;
+    tx_header.DLC = 8;
+    tx_header.ExtId = (0x03UL << 24) | (0xFDUL << 8) | kMotorCanId;
+    tx_header.TransmitGlobalTime = DISABLE;
+
+    g_can_tx_status = HAL_CAN_AddTxMessage(&hcan1, &tx_header, tx_data, &mailbox);
+    return g_can_tx_status;
+}
