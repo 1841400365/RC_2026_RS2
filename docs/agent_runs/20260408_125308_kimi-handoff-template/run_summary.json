@@ -1,0 +1,20 @@
+{
+    "handoffFile":  "E:\\project\\stm32\\TWO\\RC_2026_RS2\\docs\\kimi_handoff_template.md",
+    "workspaceRoot":  "E:\\project\\stm32\\TWO\\RC_2026_RS2",
+    "runDir":  "E:\\project\\stm32\\TWO\\RC_2026_RS2\\docs\\agent_runs\\20260408_125308_kimi-handoff-template",
+    "dryRun":  true,
+    "kimiCommand":  "",
+    "kimiArgs":  [
+
+                 ],
+    "kimiExitCode":  0,
+    "generatedAt":  "2026-04-08 12:53:11",
+    "backupFiles":  [
+                        "HEAD.txt",
+                        "status.txt",
+                        "working.diff",
+                        "handoff.md",
+                        "prompt.txt",
+                        "kimi_stdout.txt"
+                    ]
+}

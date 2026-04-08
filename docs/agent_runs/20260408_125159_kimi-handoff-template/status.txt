@@ -1,0 +1,13 @@
+## master
+ M docs/README.md
+ M "docs/\351\241\271\347\233\256\345\220\257\345\212\250\346\243\200\346\237\245\346\212\245\345\221\212.md"
+ M "docs/\351\241\271\347\233\256\345\276\205\345\212\236.md"
+?? .codex_backups/codex_kimi_orchestrator_20260408_124448/
+?? "docs/Codex-Kimi\350\207\252\345\212\250\350\201\224\345\212\250\346\214\207\345\215\227.md"
+?? docs/agent_runs/
+?? docs/kimi_handoff_template.md
+?? docs/superpowers/plans/2026-04-08-codex-kimi-orchestration.md
+?? docs/superpowers/specs/
+?? scripts/codex_kimi_handoff.ps1
+?? scripts/lib/
+?? scripts/tests/

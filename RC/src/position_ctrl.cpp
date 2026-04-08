@@ -14,6 +14,7 @@
 /* Private defines -----------------------------------------------------------*/
 #define POSITION_CTRL_DT        0.001f      /*!< 控制周期 1ms */
 #define POSITION_CTRL_DT_MS     1U          /*!< 控制周期毫秒数 */
+#define POSITION_CTRL_KI_EPSILON 1e-6f      /*!< 判定Ki是否为0的最小阈值 */
 
 /* 默认PID参数 */
 #define DEFAULT_KP              3.0f
@@ -220,7 +221,10 @@ float position_ctrl_run(PositionController_t *p_ctrl)
      */
     
     /* 临时累加本次误差到积分 */
-    float integral_new = p_ctrl->integral + p_ctrl->error * POSITION_CTRL_DT;
+    float integral_new = 0.0f;
+    if (p_ctrl->config.ki > POSITION_CTRL_KI_EPSILON) {
+        integral_new = p_ctrl->integral + p_ctrl->error * POSITION_CTRL_DT;
+    }
     
     /* 计算完整的 PID 输出（使用新积分值） */
     float output_raw = output_pd + p_ctrl->config.ki * integral_new;
@@ -231,7 +235,8 @@ float position_ctrl_run(PositionController_t *p_ctrl)
                                    p_ctrl->config.output_max);
     
     /* 反算补偿：如果发生饱和，从积分中扣除超限部分 */
-    if (output_raw != output_clamped) {
+    if (p_ctrl->config.ki > POSITION_CTRL_KI_EPSILON &&
+        output_raw != output_clamped) {
         /* 计算超限值（原始输出与限幅输出的差） */
         float excess = output_raw - output_clamped;
         
@@ -243,9 +248,13 @@ float position_ctrl_run(PositionController_t *p_ctrl)
     }
     
     /* 对积分值本身限幅（安全保护，防止极端情况） */
-    p_ctrl->integral = clampf(integral_new,
-                              -p_ctrl->config.integral_max,
-                               p_ctrl->config.integral_max);
+    if (p_ctrl->config.ki > POSITION_CTRL_KI_EPSILON) {
+        p_ctrl->integral = clampf(integral_new,
+                                  -p_ctrl->config.integral_max,
+                                   p_ctrl->config.integral_max);
+    } else {
+        p_ctrl->integral = 0.0f;
+    }
     
     /* 5. 重新计算 PID 输出（使用修正后的积分） */
     output = output_pd + p_ctrl->config.ki * p_ctrl->integral;

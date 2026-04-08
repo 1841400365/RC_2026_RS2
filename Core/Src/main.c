@@ -53,6 +53,10 @@ MotorPosition_Unwrap g_motor_pos_unwrap;
 /* 目标位置（多圈累计值） */
 float g_target_position_rad = 0.0f;
 
+/* 控制准入状态 */
+uint8_t g_has_motor_feedback = 0U;   /* 是否已经拿到过电机反馈 */
+uint8_t g_control_armed = 0U;        /* 是否允许进入位置闭环控制 */
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -116,7 +120,7 @@ int main(void) {
   /* 初始化位置控制器 (PID) */
   position_ctrl_init(&g_position_ctrl);
   /* 设置PID参数: Kp=3.0, Ki=0.0, Kd=0.2, 积分上限=5.0, 输出上限=5.0 */
-  position_ctrl_set_pid(&g_position_ctrl, 3.5f, 0.0f, 0.2f, 5.0f, 5.0f);
+  position_ctrl_set_pid(&g_position_ctrl, 4.0f, 0.3f, 0.0f, 5.0f, 5.0f);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Position Ctrl Init OK\n", 22, 100);
   
   /* 初始化电机控制 */
@@ -140,28 +144,50 @@ int main(void) {
      * ========================================================== */
     if (now - last_control_tick >= 1) {
       last_control_tick = now;
-      
-      /* 1.1 读取遥控器并更新目标位置 */
-      if (AX_SBUS_GetRxData(rc_channels)) {
-        Update_Target_Position_From_Remote(rc_channels[0]);
+
+      /* 1.1 只有确认收到电机反馈后，才更新主循环内的解卷绕状态 */
+      if (motor_ctrl_is_comm_ok(0)) {
+        uint16_t raw_encoder = motor_ctrl_get_raw_encoder(0);  /* 获取电机0的编码器值 */
+
+        if (g_has_motor_feedback == 0U) {
+          motor_position_reset(&g_motor_pos_unwrap);
+          g_has_motor_feedback = 1U;
+        }
+
+        motor_position_update(&g_motor_pos_unwrap, raw_encoder);
+
+        /* 1.2 获取解卷绕后的位置（弧度） */
+        float actual_position = motor_position_get_rad(&g_motor_pos_unwrap);
+
+        /* 1.3 始终先更新反馈，让调试输出看到当前位置 */
+        position_ctrl_update_feedback(&g_position_ctrl, actual_position);
+
+        /* 1.4 电机未就绪前，不允许遥控器驱动闭环 */
+        if (g_control_armed == 0U) {
+          g_target_position_rad = actual_position;
+          position_ctrl_set_target(&g_position_ctrl, g_target_position_rad);
+          g_position_ctrl.output_vel = 0.0f;
+
+          if (motor_ctrl_is_motor_ready(0)) {
+            g_control_armed = 1U;
+          }
+        } else {
+          /* 1.5 电机就绪后，才允许遥控器更新目标位置 */
+          if (AX_SBUS_GetRxData(rc_channels)) {
+            Update_Target_Position_From_Remote(rc_channels[0]);
+          }
+
+          position_ctrl_set_target(&g_position_ctrl, g_target_position_rad);
+
+          /* 1.6 运行位置控制 (输出速度指令) */
+          float cmd_speed = position_ctrl_run(&g_position_ctrl);
+
+          /* 1.7 发送速度指令到电机 */
+          motor_ctrl_set_speed(cmd_speed, 2.0f);
+        }
+      } else {
+        g_position_ctrl.output_vel = 0.0f;
       }
-      
-      /* 1.2 获取原始编码器值并更新解卷绕 */
-      uint16_t raw_encoder = motor_ctrl_get_raw_encoder(0);  /* 获取电机0的编码器值 */
-      motor_position_update(&g_motor_pos_unwrap, raw_encoder);
-      
-      /* 1.3 获取解卷绕后的位置（弧度） */
-      float actual_position = motor_position_get_rad(&g_motor_pos_unwrap);
-      
-      /* 1.4 更新位置控制器反馈 */
-      position_ctrl_update_feedback(&g_position_ctrl, actual_position);
-      position_ctrl_set_target(&g_position_ctrl, g_target_position_rad);
-      
-      /* 1.5 运行位置控制 (输出速度指令) */
-      float cmd_speed = position_ctrl_run(&g_position_ctrl);
-      
-      /* 1.6 发送速度指令到电机 */
-      motor_ctrl_set_speed(cmd_speed, 2.0f);
     }
     
     /* ==========================================================
@@ -195,7 +221,6 @@ int main(void) {
       /* 诊断信息：检查电机初始化状态和CAN通信 */
       extern volatile uint8_t g_motor_setup_done;
       extern volatile uint8_t g_motor_rx_seen;
-      extern volatile uint32_t g_motor_last_rx_tick;
       extern volatile uint8_t g_can_tx_stalled;
       
       /* VOFA+ FireWater协议: 目标位置,实际位置,误差,输出速度,初始化状态,收到反馈,CAN卡住\n */
@@ -278,6 +303,7 @@ static void Update_Target_Position_From_Remote(uint16_t sbus_ch0)
     /* 应用到目标位置 */
     g_target_position_rad += delta;
 }
+
 /* USER CODE END 4 */
 
 /**

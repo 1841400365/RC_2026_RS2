@@ -20,12 +20,17 @@
 - `Codex新手提问模板.md`
 - `Codex高手提问模板.md`
 - `Codex协作提效指南.md`
+- `Codex-Kimi自动联动指南.md`
+- `kimi_handoff_template.md`
 - `agents/`
+- `agent_runs/`
 - `motor_manual/`
 
 ## 目录说明
 
 - `docs/agents/`
   - 根目录原有的项目角色卡，属于项目文档，不参与工具自动发现
+- `docs/agent_runs/`
+  - 保存每次 Codex -> Kimi 自动联动的运行记录，便于备份、复盘和复审
 - `docs/motor_manual/`
   - 电机、开发板、原理图和上位机相关 PDF 资料

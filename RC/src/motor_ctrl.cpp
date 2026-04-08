@@ -48,17 +48,19 @@ constexpr uint32_t kEmergencyResetDelayMs = 1000U;      /*!< 急停复位后等�
 
 /* 寄存器地址 */
 constexpr uint16_t kRunModeIndex = 0x7005U;             /*!< 运行模式寄存器 */
+constexpr uint16_t kSpeedRefIndex = 0x700AU;            /*!< 速度参考寄存器 */
 constexpr uint16_t kCurrentLimitIndex = 0x7018U;        /*!< 电流限制寄存器 */
 constexpr uint16_t kAccelLimitIndex = 0x7022U;          /*!< 加速度限制寄存器 */
 
 /* 初始化步骤枚举 - 每帧只执行一步，避免CAN邮箱溢出 */
 enum class SetupStep {
     SET_SPEED_MODE = 0,         /*!< 设置速度模式 */
+    QUERY_RUN_MODE,             /*!< 查询运行模式确认 */
     ENABLE_REPORT,              /*!< 使能主动上报 */
     SET_CURRENT_LIMIT,          /*!< 设置电流限制 */
     SET_ACCEL_LIMIT,            /*!< 设置加速度限制 */
+    SET_SPEED_ZERO,             /*!< 先写入零速度，避免使能瞬间乱跑 */
     ENABLE_MOTOR,               /*!< 使能电机 */
-    QUERY_RUN_MODE,             /*!< 查询运行模式确认 */
     SETUP_COMPLETE              /*!< 初始化完成 */
 };
 
@@ -384,7 +386,16 @@ static void motor_ctrl_send_next_setup_frame(uint8_t motor_idx)
     case SetupStep::SET_SPEED_MODE:
         /* 切到速度模式 */
         motor->Set_RobStride_Motor_parameter(kRunModeIndex, Speed_control_mode, Set_mode);
-        s_setup_step[motor_idx] = SetupStep::ENABLE_REPORT;
+        s_setup_step[motor_idx] = SetupStep::QUERY_RUN_MODE;
+        break;
+
+    case SetupStep::QUERY_RUN_MODE:
+        /* 查询运行模式确认 */
+        motor->Get_RobStride_Motor_parameter(kRunModeIndex);
+        /* 检查是否进入速度模式 */
+        if (motor->drw.run_mode.data == Speed_control_mode) {
+            s_setup_step[motor_idx] = SetupStep::ENABLE_REPORT;
+        }
         break;
 
     case SetupStep::ENABLE_REPORT:
@@ -406,23 +417,21 @@ static void motor_ctrl_send_next_setup_frame(uint8_t motor_idx)
         motor->Set_RobStride_Motor_parameter(kAccelLimitIndex, 
                                               kDefaultAccelerationRadPerSec2, 
                                               Set_parameter);
+        s_setup_step[motor_idx] = SetupStep::SET_SPEED_ZERO;
+        break;
+
+    case SetupStep::SET_SPEED_ZERO:
+        /* 使能前先明确写入零速度，避免沿用上电前残留指令 */
+        motor->Set_RobStride_Motor_parameter(kSpeedRefIndex, 0.0f, Set_parameter);
+        g_motor_states[motor_idx].target_speed_rad_per_sec = 0.0f;
         s_setup_step[motor_idx] = SetupStep::ENABLE_MOTOR;
         break;
 
     case SetupStep::ENABLE_MOTOR:
-        /* 使能电机 */
+        /* 确认速度模式和零速度后，再使能电机 */
         motor->Enable_Motor();
-        s_setup_step[motor_idx] = SetupStep::QUERY_RUN_MODE;
-        break;
-
-    case SetupStep::QUERY_RUN_MODE:
-        /* 查询运行模式确认 */
-        motor->Get_RobStride_Motor_parameter(kRunModeIndex);
-        /* 检查是否进入速度模式 */
-        if (motor->drw.run_mode.data == Speed_control_mode) {
-            g_motor_states[motor_idx].setup_done = 1U;
-            s_setup_step[motor_idx] = SetupStep::SETUP_COMPLETE;
-        }
+        g_motor_states[motor_idx].setup_done = 1U;
+        s_setup_step[motor_idx] = SetupStep::SETUP_COMPLETE;
         break;
 
     case SetupStep::SETUP_COMPLETE:
@@ -567,8 +576,16 @@ extern "C" void motor_ctrl_on_can_rx(CAN_HandleTypeDef *hcan)
     uint32_t now = get_tick();
 
     /* 根据CAN ID找到对应的电机索引 */
-    /* 假设电机返回的ID = 主机ID | 0x100（RoboStride协议） */
-    uint8_t motor_can_id = rx_id & 0xFF;
+    uint8_t motor_can_id = 0U;
+
+    if (rx_header.IDE == CAN_ID_EXT) {
+        /* RoboStride 私有协议扩展帧回包中，电机ID位于 ExtId[15:8] */
+        motor_can_id = (uint8_t)((rx_id >> 8) & 0xFFU);
+    } else {
+        /* 标准帧（如MIT模式）仍按低8位处理 */
+        motor_can_id = (uint8_t)(rx_id & 0xFFU);
+    }
+
     uint8_t motor_idx = motor_can_id - MOTOR_CTRL_ID_BASE;
 
     /* 检查索引有效性 */
@@ -598,11 +615,6 @@ extern "C" void motor_ctrl_on_can_rx(CAN_HandleTypeDef *hcan)
     /* 用多圈位置覆盖单圈位置 */
     g_motor_states[motor_idx].feedback_position_rad = 
         motor_position_get_rad(&g_motor_states[motor_idx].position_unwrap);
-
-    /* 检查运行模式 */
-    if (s_motor_objects[motor_idx]->drw.run_mode.data == Speed_control_mode) {
-        g_motor_states[motor_idx].setup_done = 1U;
-    }
 
     /* 更新向后兼容变量（使用第一个电机） */
     if (motor_idx == 0) {
