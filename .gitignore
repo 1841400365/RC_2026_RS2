@@ -1,0 +1,11 @@
+# Local MCP and IDE config
+.claude/mcp*.json
+.roo/mcp.json
+.idea/mcpServer.xml
+
+# Local build output
+build/
+cmake-build-debug/
+
+# Local scratch and backups
+tmp/

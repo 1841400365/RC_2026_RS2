@@ -48,12 +48,14 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
-    RS/Robstride01.cpp
-    RC/src/motor_ctrl.cpp
-    RC/src/motor_position.cpp
-    RC/src/position_ctrl.cpp
-    RC/src/ax_sbus_c.c
-    RC/src/debug_uart.c
+        RS/Robstride01.cpp
+        RC/src/motor_ctrl.cpp
+        RC/src/motor_position.cpp
+        RC/src/position_ctrl.cpp
+        RC/src/ax_sbus_c.c
+        RC/src/debug_uart.c
+        RC/src/BMI088driver.c
+        RC/src/BMI088Middleware.c
 
 )
 

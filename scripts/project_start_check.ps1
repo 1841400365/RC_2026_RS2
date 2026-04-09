@@ -54,6 +54,17 @@ function Test-FileMatches {
     return $content -match $Pattern
 }
 
+function Test-MainCallsCanInit {
+    param([string]$Path)
+
+    if (-not (Test-Path $Path)) {
+        return $false
+    }
+
+    $content = Read-Utf8File -Path $Path
+    return $content.Contains("MX_CAN1_Init();") -or $content.Contains("MX_CAN_Init();")
+}
+
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $projectRoot = Split-Path -Parent $scriptDir
 $docsRoot = Join-Path $projectRoot "docs"
@@ -116,7 +127,7 @@ $checks = @(
     @{ Name = "can.h exists"; Done = Test-Path $paths.CanH },
     @{ Name = "can.c exists"; Done = Test-Path $paths.CanC },
     @{ Name = "HAL CAN enabled"; Done = Test-FileContains -Path $paths.HalConf -Pattern "#define HAL_CAN_MODULE_ENABLED" },
-    @{ Name = "main.c calls MX_CAN_Init"; Done = Test-FileContains -Path $paths.MainC -Pattern "MX_CAN_Init();" }
+    @{ Name = "main.c calls CAN init entry"; Done = Test-MainCallsCanInit -Path $paths.MainC }
 )
 
 $skillA = Join-Path $projectRoot "skills\clion-cubemx-stlink-stm32\references\commands.json"
@@ -165,7 +176,7 @@ if (Test-Path $paths.Todo) {
             $done = $null
 
             if (($taskText -like "*$projectName.ioc*") -and ($taskText -like "*CAN*")) {
-                $done = (Test-Path $paths.Ioc) -and (Test-Path $paths.CanH) -and (Test-Path $paths.CanC) -and (Test-FileContains -Path $paths.MainC -Pattern "MX_CAN_Init();")
+                $done = (Test-Path $paths.Ioc) -and (Test-Path $paths.CanH) -and (Test-Path $paths.CanC) -and (Test-MainCallsCanInit -Path $paths.MainC)
             }
             elseif (($taskText -like "*RS*") -and ($taskText -like "*头文件*")) {
                 $done = (Test-Path $paths.RsHeader) -and (Test-Path $paths.RsSource) -and (Test-FileContains -Path $paths.CMake -Pattern "RS/Robstride01.cpp")
@@ -177,7 +188,7 @@ if (Test-Path $paths.Todo) {
                 $done = Test-FileContains -Path $paths.HalConf -Pattern "#define HAL_CAN_MODULE_ENABLED"
             }
             elseif ($taskText -like "*MX_CAN_Init()*") {
-                $done = Test-FileContains -Path $paths.MainC -Pattern "MX_CAN_Init();"
+                $done = Test-MainCallsCanInit -Path $paths.MainC
             }
             elseif (($taskText -like "*C++/C*") -or ($taskText -like "*Robstride01.cpp*")) {
                 $done = ((Test-FileContains -Path $paths.CMake -Pattern "enable_language(C CXX ASM)") -or (Test-FileMatches -Path $paths.CMake -Pattern '(?m)^\s*project\s*\([^)]*\)\s*$') -or (Test-FileMatches -Path $paths.CMake -Pattern '(?m)^\s*set\s*\(\s*CMAKE_CXX_STANDARD\s+\d+')) -and (Test-FileContains -Path $paths.CMake -Pattern "RS/Robstride01.cpp")
