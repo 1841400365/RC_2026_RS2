@@ -46,6 +46,7 @@
 - [C板用户手册.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\C板用户手册.pdf)
 - [C板软件文档.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\C板软件文档.pdf)
 - [RoBoMaster 开发板 C 型原理图.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\RoBoMaster 开发板 C 型原理图.pdf)
+- [RS02使用说明书260112.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\RS02使用说明书260112.pdf)
 
 ### 2.3 当前软件现状
 
@@ -54,7 +55,17 @@
 - 第一阶段控制输出仍以位置主导为主
 - 当前项目自检已确认 `main.c` 调用了 `CAN` 初始化入口，该项不再作为当前阻塞问题
 
-### 2.4 坐标系、镜像与方向约定
+### 2.4 RS02 电机使用约束
+
+第一阶段实现必须同时服从 [RS02使用说明书260112.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\RS02使用说明书260112.pdf) 中已确认的约束：
+
+- 运行中不得直接切换控制方式；如需切换模式，必须先发送“停止运行”命令
+- 私有协议下速度模式链路固定为：`run_mode=2 -> enable -> limit_cur -> acc_rad -> spd_ref`
+- 电机主动上报默认关闭；启用后默认上报周期为 `10ms`，并可通过 `EPScan_time` 调整
+- `canTimeout` 为电机侧可配置参数，第一阶段必须把它纳入系统级超时策略设计
+- 故障反馈至少应覆盖欠压、过温、堵转过载、编码器未标定等说明书已定义故障位
+
+### 2.5 坐标系、镜像与方向约定
 
 第一阶段必须先写死统一坐标与符号约定，否则 `IMU`、姿态补偿、`IK`、电机方向表会各自按不同理解实现：
 
@@ -117,6 +128,11 @@
   - `motor_ctrl_task()` 周期固定为 `20ms`
   - 每个下发周期读取 `rc_joint_servo` 最新目标速度缓存并发送
   - 该周期与当前代码实现保持一致，作为第一阶段约束
+- `RS02` 主动反馈与新鲜度合同
+  - 第一阶段必须显式开启电机主动上报，不能默认依赖“手册默认关闭”的状态
+  - 若沿用说明书默认配置，则主动上报基线周期按 `10ms` 理解；若后续调整 `EPScan_time`，必须同步更新新鲜度阈值
+  - 必须在 `rc_config` 中明确至少以下参数：`motor_feedback_stale_ms`、`imu_stale_ms`、`control_send_jitter_budget_ms`、`scheduler_overrun_budget_ms`
+  - 任一关键输入超过新鲜度阈值时，必须有确定的拒绝动作或停机处理，而不是继续按旧数据运行
 
 后续如果切换到 `MIT` 或更高频的私有协议位置/力控制，允许单独调整“命令下发周期”，但第一阶段不得提前改动这条基线。
 
@@ -213,7 +229,11 @@
   - 第一阶段不接管底层电机物理 enable 权限
   - 底层电机 `setup / enable / keepalive` 仍由现有 `motor_ctrl_task()` 负责
   - 捕获当前实际关节位置与当前姿态
-  - 从当前实际状态平滑建立 `CROUCH` 目标
+  - 接管前必须先校验当前实际姿态所属 `IK` 分支与奇异裕量
+  - 仅当当前实际姿态可归属到目标名义支路、且奇异裕量满足接管阈值时，才允许进入 `CROUCH`
+  - 第一阶段 `ARMING_SYNC -> CROUCH` 的接管插值固定在关节空间完成，不允许通过足端空间重规划跨分支接管
+  - 从当前实际状态平滑建立同分支 `CROUCH` 目标
+  - 若当前实际姿态不满足接管条件，则拒绝接管并返回失能/等待人工调整
   - 只负责“目标接管/参考值同步”，不负责直接发使能
 - `CROUCH`
   - 低姿态趴下保持
@@ -433,6 +453,23 @@
 - 关节限位命中后，不允许默认转成“单关节裁剪后继续执行”
 - 应优先回退到最近一次有效足端目标，或直接拒绝本次目标
 - 若越界持续出现，应交由安全模块升级处理
+
+### 9.1.1 故障与停机判据参数化要求
+
+第一阶段所有“拒绝动作 / HOLD_LOCK / HARD_STOP”判据，都不得只停留在描述层，必须在 `rc_config` 中落成明确的数值门限。至少包括：
+
+- `ik_invalid_hold_ms`
+- `attitude_limit_deg`
+- `attitude_limit_hold_ms`
+- `cmd_jump_pos_threshold`
+- `cmd_jump_vel_threshold`
+- `motor_feedback_stale_ms`
+- `imu_stale_ms`
+- `control_send_jitter_budget_ms`
+- `scheduler_overrun_budget_ms`
+- `arming_takeover_branch_margin_min`
+
+实现与联调时必须能从日志中直接看出“哪一个门限被触发、持续了多久、触发后进入了哪条安全路径”。
 
 ### 9.2 必做软启动
 
