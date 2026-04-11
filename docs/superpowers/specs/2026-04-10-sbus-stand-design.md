@@ -41,6 +41,31 @@
 - 开发板提供 `CAN1`、`CAN2`
 - 开发板提供 `UART1`、`UART6`
 
+当前已经在 `.ioc` 中落地并需要视为第一阶段固定基线的映射为：
+
+- `SBUS / DBUS` 链路
+  - `USART3_RX = PC11`
+  - `USART3_TX = PC10`
+  - `USART3` 配置基线为 `100000 / 9bit / even parity / 2 stop bits / RX`
+  - `PC11` 必须保持 `GPIO_PULLUP`，不能留成悬空 `NOPULL`
+  - `USART3_IRQn` 必须开启
+  - `USART3_IRQHandler()` 中必须先调用 `AX_SBUS_IRQHandler()`，再调用 `HAL_UART_IRQHandler(&huart3)`，否则现有 `ax_sbus_c` 收帧链会失效
+- `BMI088 + IST8310` 链路
+  - `SPI1_SCK = PB3`
+  - `SPI1_MISO = PB4`
+  - `SPI1_MOSI = PA7`
+  - `SPI1` 当前基线分频为 `Prescaler = 16`，约 `5.25 Mbit/s`
+  - `CS1_ACCEL = PA4`
+  - `CS1_GYRO = PB0`
+  - `I2C3_SCL = PA8`
+  - `I2C3_SDA = PC9`
+  - `INT1_ACCEL = PC4 -> EXTI4`
+  - `INT1_GYRO = PC5 -> EXTI9_5`
+  - `DRDY_IST8310 = PG3 -> EXTI3`
+  - `RSTN_IST8310 = PG6`
+
+上面这些不是“建议接法”，而是当前项目第一阶段应直接服从的真实板级约束。
+
 该约束来自项目内板卡资料：
 
 - [C板用户手册.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\C板用户手册.pdf)
@@ -54,6 +79,9 @@
 - 当前仓库已具备电机位置/速度反馈链路基础，但完整 `8` 电机关节闭环仍需专项联调验证
 - 第一阶段控制输出仍以位置主导为主
 - 当前项目自检已确认 `main.c` 调用了 `CAN` 初始化入口，该项不再作为当前阻塞问题
+- 当前仓库已经接入现成的 `BMI088driver + BMI088Middleware` 低层库，并且 `CubeMX` 生成的 [main.h](E:\project\stm32\TWO\RC_2026_RS2\Core\Inc\main.h) 已提供 `CS1_ACCEL / CS1_GYRO / INT1_ACCEL / INT1_GYRO / DRDY_IST8310 / RSTN_IST8310` 这些真实引脚标签
+- 第一阶段 `rc_board_imu` 应当站在这套现有 IMU 底层之上做封装，而不是重新发明一套新的 `SPI/I2C/GPIO/EXTI` 直接访问层
+- 当前生成代码侧的初始化链已经包含 `MX_I2C3_Init()`、`MX_SPI1_Init()`、`MX_USART3_UART_Init()`；`AX_SBUS_EnableRxIT()` 必须严格放在 `MX_USART3_UART_Init()` 之后调用
 
 ### 2.4 RS02 电机使用约束
 
@@ -108,11 +136,15 @@
   - 提供统一时间基准
 - `SBUS` 接收
   - `UART3` 中断事件驱动
+  - 中断处理顺序固定为“先 `AX_SBUS_IRQHandler()`，后 `HAL_UART_IRQHandler(&huart3)`”
+  - `PC11` 作为 `USART3_RX` 必须保持上拉，避免 `DBUS` 反相链路空闲时输入漂浮
   - 上层命令快照按“收到新帧即更新”原则更新
   - 遥控失联超时按 `30ms` 级别判定
 - `IMU` 原始数据采样与姿态更新
   - 目标周期 `1ms`
   - 若当前实现受限于驱动阶段，可在实现中退化到 `2ms`
+  - 当前底层硬件链路固定为 `SPI1 + I2C3 + EXTI3/4/9_5`
+  - 第一阶段允许先用 `BMI088` 加速度计解 `roll/pitch`，但不得因此移除 `IST8310` 相关的 `I2C3 / DRDY / RSTN` 资源占用
 - 机器人统一状态更新
   - 周期 `1ms`
 - `8` 个关节位置环计算
@@ -169,7 +201,7 @@
 - `rc_board_sbus.h`
   - `SBUS` 帧接收、通道归一化、开关判定
 - `rc_board_imu.h`
-  - 板载 `BMI088 + IST8310` 姿态读取接口
+  - 板载 `BMI088 + IST8310` 姿态读取接口，第一阶段封装应复用现有 `BMI088driver / BMI088Middleware`
 - `rc_motor_iface.h`
   - 电机反馈读取与速度命令下发接口
 - `rc_robot_state.h`
