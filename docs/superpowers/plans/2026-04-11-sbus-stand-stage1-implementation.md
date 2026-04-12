@@ -164,8 +164,8 @@ typedef enum {
 } rc_leg_id_t;
 
 typedef enum {
-    RC_JOINT_HIP = 0,
-    RC_JOINT_KNEE = 1,
+    RC_JOINT_DRIVE_A = 0,
+    RC_JOINT_DRIVE_B = 1,
     RC_JOINT_PER_LEG = 2,
     RC_JOINT_COUNT = 8
 } rc_joint_axis_t;
@@ -611,7 +611,40 @@ Expected: `Task 2` 结束时，RS02 底层链路、主动上报、新鲜度和�
 - Create: `E:\project\stm32\TWO\RC_2026_RS2\RC\inc\rc_stand_planner.h`
 - Create: `E:\project\stm32\TWO\RC_2026_RS2\RC\src\rc_stand_planner.c`
 
+Task 3 执行前必须先固定以下单腿几何前提，不允许边写边猜：
+
+- 当前单腿模型固定按 [狗_v2.pdf](E:\project\stm32\TWO\RC_2026_RS2\docs\motor_manual\狗_v2.pdf) 第 `12` 页同类“同轴型并联闭链腿”处理
+- 左右对应连杆等长
+- 上侧主动连杆长度：`主动轴 -> 中间转轴 = 0.150 m`
+- 下侧连杆长度：`中间转轴 -> 闭链底点 = 0.230 m`
+- 主动轴中心距：`0.000 m`
+- 真实足端定义固定为“脚掌接地点”，不是“闭链底点”
+- 闭链底点到脚掌接地点偏置固定为：`x = 0.000 m`、`z = 0.040 m`
+- 上述长度默认按“转轴中心到转轴中心”定义
+- `FK / IK / branch / singular / Jacobian` 都必须基于闭链模型，不允许偷换成普通串联二连杆近似
+- 单腿关节命名固定使用 `drive_a / drive_b`，其中 `drive_a` 表示左侧驱动，`drive_b` 表示右侧驱动
+- 当前实物 bring-up 归一化方向基线固定为：`q_drive_a_rad = -raw_a_rad`、`q_drive_b_rad = +raw_b_rad`
+- 前后腿在机身 `body-x` 语义上的镜像由腿坐标到机身坐标的变换处理；不允许靠“后腿单独改一套驱动正负号”去补
+- 若后续重新确认几何、足端偏置或驱动方向基线与当前真值不一致，必须先补进 `rc_config` 和计划，再进入实现；不能实现一半后靠局部魔数补偿
+
 - [ ] **Step 1: 固化单腿接口，先把“分支 / 奇异 / 工作区”做成显式返回值**
+
+先把单腿几何参数写入 `rc_config.h`，作为 `FK/IK` 唯一真相源：
+
+```c
+#define RC_LEG_COAXIAL_PARALLEL_MODEL            1
+#define RC_LEG_LINK_LENGTH_CENTER_TO_CENTER      1
+#define RC_LEG_UPPER_LINK_LEFT_M                 0.150f
+#define RC_LEG_UPPER_LINK_RIGHT_M                0.150f
+#define RC_LEG_LOWER_LINK_LEFT_M                 0.230f
+#define RC_LEG_LOWER_LINK_RIGHT_M                0.230f
+#define RC_LEG_ACTIVE_AXIS_CENTER_DISTANCE_M     0.000f
+#define RC_LEG_FOOT_POINT_IS_CONTACT_POINT       1
+#define RC_LEG_FOOT_CONTACT_OFFSET_X_M           0.000f   /* 闭链底点 -> 真实脚掌接地点 */
+#define RC_LEG_FOOT_CONTACT_OFFSET_Z_M           0.040f   /* 接地点在闭链底点更下方 */
+#define RC_LEG_DRIVE_A_SIGN                      (-1.0f)
+#define RC_LEG_DRIVE_B_SIGN                      (+1.0f)
+```
 
 ```c
 typedef enum {
@@ -627,8 +660,8 @@ typedef struct {
 } rc_leg_point_t;
 
 typedef struct {
-    float q_hip_rad;
-    float q_knee_rad;
+    float q_drive_a_rad;
+    float q_drive_b_rad;
     uint8_t branch_id;
 } rc_leg_joint_target_t;
 
@@ -688,6 +721,7 @@ uint8_t rc_stand_planner_init_nominal_pack(void)
 {
     rc_leg_joint_target_t temp_joint = {0};
 
+    /* 名义站姿初始化前提：FK/IK 已经绑定到 0.15m / 0.23m、足端 z 偏置 0.04m 的对称同轴并联腿参数。 */
     for (uint8_t leg = 0; leg < RC_LEG_COUNT; ++leg) {
         if (rc_leg_ik((rc_leg_id_t)leg,
                       &k_nominal_pack.crouch_foot[leg],
@@ -816,6 +850,8 @@ Bring-up check:
 2. selfcheck 能给出每条腿的欧氏位置误差、分支一致性、奇异裕量是否达标。
 3. 若故意把目标点推到工作区外，IK 返回 OUT_OF_WORKSPACE，而不是给出乱值。
 4. 若目标靠近死点，IK 返回 NEAR_SINGULAR。
+5. 日志或调试输出中必须能直接确认当前 `FK/IK` 采用的单腿几何参数就是 `0.15 m / 0.23 m + 足端 z 偏置 0.04 m`，而不是其他默认值。
+6. Task 3 的实现不得把单腿模型退化成普通串联二连杆；若实现者这么做，视为不通过本任务验收。
 ```
 
 Expected: `Task 3` 结束时，名义站姿参数包已经成为必须交付物，后续状态机只消费这一包。
@@ -887,8 +923,8 @@ uint8_t rc_motion_fsm_can_arm(
             return 0U;
         }
 
-        actual_joint[leg].q_hip_rad = state->joint_feedback[leg * 2U].pos_rad;
-        actual_joint[leg].q_knee_rad = state->joint_feedback[leg * 2U + 1U].pos_rad;
+        actual_joint[leg].q_drive_a_rad = state->joint_feedback[leg * 2U].pos_rad;
+        actual_joint[leg].q_drive_b_rad = state->joint_feedback[leg * 2U + 1U].pos_rad;
 
         if (!rc_leg_identify_branch((rc_leg_id_t)leg, &actual_joint[leg], &actual_branch)) {
             return 0U;
@@ -916,8 +952,8 @@ void rc_joint_cmd_capture_actual_with_branch(
     uint8_t branch = 0U;
 
     for (uint8_t leg = 0; leg < RC_LEG_COUNT; ++leg) {
-        out_joint[leg].q_hip_rad = state->joint_feedback[leg * 2U].pos_rad;
-        out_joint[leg].q_knee_rad = state->joint_feedback[leg * 2U + 1U].pos_rad;
+        out_joint[leg].q_drive_a_rad = state->joint_feedback[leg * 2U].pos_rad;
+        out_joint[leg].q_drive_b_rad = state->joint_feedback[leg * 2U + 1U].pos_rad;
         if (!rc_leg_identify_branch((rc_leg_id_t)leg, &out_joint[leg], &branch)) {
             out_joint[leg].branch_id = 0xFFU;
         } else {
@@ -988,8 +1024,8 @@ void rc_joint_cmd_interp(
     rc_leg_joint_target_t out[RC_LEG_COUNT])
 {
     for (uint8_t leg = 0; leg < RC_LEG_COUNT; ++leg) {
-        out[leg].q_hip_rad = from[leg].q_hip_rad + alpha * (to[leg].q_hip_rad - from[leg].q_hip_rad);
-        out[leg].q_knee_rad = from[leg].q_knee_rad + alpha * (to[leg].q_knee_rad - from[leg].q_knee_rad);
+        out[leg].q_drive_a_rad = from[leg].q_drive_a_rad + alpha * (to[leg].q_drive_a_rad - from[leg].q_drive_a_rad);
+        out[leg].q_drive_b_rad = from[leg].q_drive_b_rad + alpha * (to[leg].q_drive_b_rad - from[leg].q_drive_b_rad);
         out[leg].branch_id = to[leg].branch_id;
     }
 }
