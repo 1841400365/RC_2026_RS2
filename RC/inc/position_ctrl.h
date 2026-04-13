@@ -121,6 +121,24 @@ float position_ctrl_get_target(const PositionController_t *p_ctrl);
  */
 float position_ctrl_get_actual(const PositionController_t *p_ctrl);
 
+/**
+ * @brief  根据站立参考位计算一个安全可回的目标角度
+ * @param  current_rad 当前电机角度，单位 rad
+ * @param  stand_ref_rad 站立时记录的参考角度，单位 rad
+ * @param  out_target_rad 输出：选中的最近等效目标角度，单位 rad
+ * @param  out_delta_rad 输出：当前角度到目标角度的位移量，单位 rad，可为NULL
+ * @retval 1: 可以安全回位  0: 最近目标也超过安全阈值，不允许直接回位
+ *
+ * @note
+ * 同一机械姿态按 2π 周期重复，因此这里会在 stand_ref_rad + k * 2π
+ * 中选择离 current_rad 最近的那个等效目标；如果最近目标仍然需要移动
+ * 超过 π rad，则返回 0，避免上电后为了回参考位而绕大圈。
+ */
+uint8_t position_ctrl_calc_nearest_stand_target(float current_rad,
+                                                float stand_ref_rad,
+                                                float *out_target_rad,
+                                                float *out_delta_rad);
+
 #ifdef __cplusplus
 }
 #endif

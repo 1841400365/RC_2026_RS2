@@ -7,6 +7,8 @@
 - 每次进入本项目开始新任务前，先阅读本文件。
 - 每次进入本项目开始新任务前，先阅读 [GEMINI.md](E:\project\stm32\TWO\RC_2026_RS2\GEMINI.md)，了解其中记录的规划与任务思路。
 - 每次进入本项目开始新任务前，先检查 [项目待办.md](E:\project\stm32\TWO\RC_2026_RS2\docs\项目待办.md)。
+- 若 [current_execution_lock.md](E:\project\stm32\TWO\RC_2026_RS2\docs\superpowers\current_execution_lock.md) 存在，每次进入本项目开始新任务前，必须先阅读它，并将其视为“当前阶段直接执行约束”。
+- `current_execution_lock.md` 用于保存当前阶段执行锁、直接基线、阶段性禁令与最小必要偏差裁决；除非用户明确要求切换阶段，否则实施时必须同时服从 `AGENTS.md + current_execution_lock.md + 当前 spec + 当前 implementation plan`。
 - 每次进入本项目开始新任务前，优先执行 [project_start_check.ps1](E:\project\stm32\TWO\RC_2026_RS2\scripts\project_start_check.ps1) 或 [project_start_check.cmd](E:\project\stm32\TWO\RC_2026_RS2\scripts\project_start_check.cmd) 做自动检查。
 - 检查待办项时，应结合当前代码、`.ioc`、构建配置、调试配置和目录结构判断哪些任务已经完成，哪些尚未完成。
 - 已完成任务标记为 `[x]`，未完成任务保持 `[ ]`。

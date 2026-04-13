@@ -10,6 +10,7 @@
  */
 
 #include "position_ctrl.h"
+#include <math.h>
 
 /* Private defines -----------------------------------------------------------*/
 #define POSITION_CTRL_DT        0.001f      /*!< 控制周期 1ms */
@@ -22,6 +23,9 @@
 #define DEFAULT_KD              0.2f
 #define DEFAULT_INTEGRAL_MAX    5.0f
 #define DEFAULT_OUTPUT_MAX      5.0f
+#define POSITION_CTRL_PI_F      3.1415926f
+#define POSITION_CTRL_TWO_PI_F  6.2831853f
+#define POSITION_CTRL_STAND_RETURN_MAX_RAD POSITION_CTRL_PI_F
 
 /* Private function prototypes -----------------------------------------------*/
 static inline float clampf(float value, float min, float max);
@@ -298,6 +302,52 @@ float position_ctrl_get_actual(const PositionController_t *p_ctrl)
     }
     
     return p_ctrl->actual_pos;
-} /* extern "C */
+}
+
+/**
+ * @brief  根据站立参考位计算一个安全可回的目标角度
+ * @param  current_rad 当前电机角度，单位 rad
+ * @param  stand_ref_rad 站立时记录的参考角度，单位 rad
+ * @param  out_target_rad 输出：选中的最近等效目标角度，单位 rad
+ * @param  out_delta_rad 输出：当前角度到目标角度的位移量，单位 rad，可为NULL
+ * @retval 1: 可以安全回位  0: 最近目标也超过 π rad，不允许直接回位
+ */
+uint8_t position_ctrl_calc_nearest_stand_target(float current_rad,
+                                                float stand_ref_rad,
+                                                float *out_target_rad,
+                                                float *out_delta_rad)
+{
+    int32_t k = 0;
+    float best_target_rad = stand_ref_rad;
+    float best_delta_rad = stand_ref_rad - current_rad;
+    float best_abs_delta_rad = fabsf(best_delta_rad);
+
+    if (out_target_rad == nullptr) {
+        return 0U;
+    }
+
+    for (k = -2; k <= 2; ++k) {
+        float candidate_target_rad = stand_ref_rad + ((float)k * POSITION_CTRL_TWO_PI_F);
+        float candidate_delta_rad = candidate_target_rad - current_rad;
+        float candidate_abs_delta_rad = fabsf(candidate_delta_rad);
+
+        if (candidate_abs_delta_rad < best_abs_delta_rad) {
+            best_target_rad = candidate_target_rad;
+            best_delta_rad = candidate_delta_rad;
+            best_abs_delta_rad = candidate_abs_delta_rad;
+        }
+    }
+
+    if (out_delta_rad != nullptr) {
+        *out_delta_rad = best_delta_rad;
+    }
+
+    if (best_abs_delta_rad > POSITION_CTRL_STAND_RETURN_MAX_RAD) {
+        return 0U;
+    }
+
+    *out_target_rad = best_target_rad;
+    return 1U;
+}
 
 } /* extern "C" */

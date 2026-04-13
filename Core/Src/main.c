@@ -2,12 +2,12 @@
 /**
   ******************************************************************************
   * @file           : main.c
-  * @brief          : 位置闭环控制主程序 - 使用完整PID+解卷绕算法
-  * 
-  * 控制逻辑:
-  * 1. 使用 motor_position 模块处理编码器解卷绕（多圈累计）
-  * 2. 使用 position_ctrl 模块进行位置环PID控制
-  * 3. 遥控器CH0: 增量式控制目标位置
+  * @brief          : 浣嶇疆闂幆鎺у埗涓荤▼搴?- 浣跨敤瀹屾暣PID+瑙ｅ嵎缁曠畻娉?
+  *
+  * 鎺у埗閫昏緫:
+  * 1. 浣跨敤 motor_position 妯″潡澶勭悊缂栫爜鍣ㄨВ鍗风粫锛堝鍦堢疮璁★級
+  * 2. 浣跨敤 position_ctrl 妯″潡杩涜浣嶇疆鐜疨ID鎺у埗
+  * 3. 閬ユ帶鍣–H0: 澧為噺寮忔帶鍒剁洰鏍囦綅缃?
   ******************************************************************************
   */
 /* USER CODE END Header */
@@ -24,8 +24,8 @@
 /* USER CODE BEGIN Includes */
 #include "ax_sbus_c.h"
 #include "motor_ctrl.h"
-#include "motor_position.h"    /* 解卷绕算法 */
-#include "position_ctrl.h"     /* 位置环PID */
+#include "motor_position.h"    /* 瑙ｅ嵎缁曠畻娉?*/
+#include "position_ctrl.h"     /* 浣嶇疆鐜疨ID */
 #include <stdio.h>
 /* USER CODE END Includes */
 
@@ -35,8 +35,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define POS_CTRL_DEADZONE       120     /* 摇杆死区：中位±120范围内不响应 */
-#define POS_CTRL_SENSITIVITY    0.02f   /* 位置增量灵敏度：越小越慢，推满2秒约转1圈 */
+#define POS_CTRL_DEADZONE       120     /* 鎽囨潌姝诲尯锛氫腑浣嵚?20鑼冨洿鍐呬笉鍝嶅簲 */
+#define POS_CTRL_SENSITIVITY    0.02f   /* 浣嶇疆澧為噺鐏垫晱搴︼細瓒婂皬瓒婃參锛屾帹婊?绉掔害杞?鍦?*/
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -46,18 +46,18 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-/* 位置控制器实例 */
+/* 浣嶇疆鎺у埗鍣ㄥ疄渚?*/
 PositionController_t g_position_ctrl;
 
-/* 解卷绕实例 */
+/* 瑙ｅ嵎缁曞疄渚?*/
 MotorPosition_Unwrap g_motor_pos_unwrap;
 
-/* 目标位置（多圈累计值） */
+/* 鐩爣浣嶇疆锛堝鍦堢疮璁″€硷級 */
 float g_target_position_rad = 0.0f;
 
-/* 控制准入状态 */
-uint8_t g_has_motor_feedback = 0U;   /* 是否已经拿到过电机反馈 */
-uint8_t g_control_armed = 0U;        /* 是否允许进入位置闭环控制 */
+/* 鎺у埗鍑嗗叆鐘舵€?*/
+uint8_t g_has_motor_feedback = 0U;   /* 鏄惁宸茬粡鎷垮埌杩囩數鏈哄弽棣?*/
+uint8_t g_control_armed = 0U;        /* 鏄惁鍏佽杩涘叆浣嶇疆闂幆鎺у埗 */
 
 /* USER CODE END PV */
 
@@ -78,11 +78,11 @@ static void Update_Target_Position_From_Remote(uint16_t sbus_ch0);
 int main(void) {
   /* USER CODE BEGIN 1 */
   uint16_t rc_channels[16];
-  
-  /* 定时器 */
-  uint32_t last_control_tick = 0;   /* 位置控制周期 (1ms) */
-  uint32_t last_motor_tick = 0;     /* 电机通信周期 (20ms) */
-  uint32_t last_print_tick = 0;     /* 调试打印周期 (100ms) */
+
+  /* 瀹氭椂鍣?*/
+  uint32_t last_control_tick = 0;   /* 浣嶇疆鎺у埗鍛ㄦ湡 (1ms) */
+  uint32_t last_motor_tick = 0;     /* 鐢垫満閫氫俊鍛ㄦ湡 (20ms) */
+  uint32_t last_print_tick = 0;     /* 璋冭瘯鎵撳嵃鍛ㄦ湡 (100ms) */
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -110,27 +110,27 @@ int main(void) {
   MX_SPI1_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-  /* 初始化串口调试 */
-  HAL_UART_Transmit(&huart1, (uint8_t*)"\n=== 位置闭环+解卷绕控制 ===\n", 35, 100);
-  
-  /* 启动SBUS接收 */
+  /* 鍒濆鍖栦覆鍙ｈ皟璇?*/
+  HAL_UART_Transmit(&huart1, (uint8_t*)"\n=== 浣嶇疆闂幆+瑙ｅ嵎缁曟帶鍒?===\n", 35, 100);
+
+  /* 鍚姩SBUS鎺ユ敹 */
   AX_SBUS_EnableRxIT();
   HAL_UART_Transmit(&huart1, (uint8_t*)"SBUS Ready\n", 11, 100);
-  
-  /* 初始化解卷绕算法 */
+
+  /* 鍒濆鍖栬В鍗风粫绠楁硶 */
   motor_position_init(&g_motor_pos_unwrap);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Motor Position Init OK\n", 23, 100);
-  
-  /* 初始化位置控制器 (PID) */
+
+  /* 鍒濆鍖栦綅缃帶鍒跺櫒 (PID) */
   position_ctrl_init(&g_position_ctrl);
-  /* 设置PID参数: Kp=3.0, Ki=0.0, Kd=0.2, 积分上限=5.0, 输出上限=5.0 */
+  /* 璁剧疆PID鍙傛暟: Kp=3.0, Ki=0.0, Kd=0.2, 绉垎涓婇檺=5.0, 杈撳嚭涓婇檺=5.0 */
   position_ctrl_set_pid(&g_position_ctrl, 4.0f, 0.3f, 0.0f, 5.0f, 5.0f);
   HAL_UART_Transmit(&huart1, (uint8_t*)"Position Ctrl Init OK\n", 22, 100);
-  
-  /* 初始化电机控制 */
+
+  /* 鍒濆鍖栫數鏈烘帶鍒?*/
   motor_ctrl_init();
   HAL_UART_Transmit(&huart1, (uint8_t*)"Motor Init OK\n", 14, 100);
-  
+
   HAL_UART_Transmit(&huart1, (uint8_t*)"System Ready!\n\n", 15, 100);
   /* USER CODE END 2 */
 
@@ -141,16 +141,16 @@ int main(void) {
 
     /* USER CODE BEGIN 3 */
     uint32_t now = HAL_GetTick();
-    
+
     /* ==========================================================
-     * 1. 位置控制循环 (1ms周期)
+     * 1. 浣嶇疆鎺у埗寰幆 (1ms鍛ㄦ湡)
      * ========================================================== */
     if (now - last_control_tick >= 1) {
       last_control_tick = now;
 
-      /* 1.1 只有确认收到电机反馈后，才更新主循环内的解卷绕状态 */
+      /* 1.1 鍙湁纭鏀跺埌鐢垫満鍙嶉鍚庯紝鎵嶆洿鏂颁富寰幆鍐呯殑瑙ｅ嵎缁曠姸鎬?*/
       if (motor_ctrl_is_comm_ok(0)) {
-        uint16_t raw_encoder = motor_ctrl_get_raw_encoder(0);  /* 获取电机0的编码器值 */
+        uint16_t raw_encoder = motor_ctrl_get_raw_encoder(0);  /* 鑾峰彇鐢垫満0鐨勭紪鐮佸櫒鍊?*/
 
         if (g_has_motor_feedback == 0U) {
           motor_position_reset(&g_motor_pos_unwrap);
@@ -159,13 +159,13 @@ int main(void) {
 
         motor_position_update(&g_motor_pos_unwrap, raw_encoder);
 
-        /* 1.2 获取解卷绕后的位置（弧度） */
+        /* 1.2 鑾峰彇瑙ｅ嵎缁曞悗鐨勪綅缃紙寮у害锛?*/
         float actual_position = motor_position_get_rad(&g_motor_pos_unwrap);
 
-        /* 1.3 始终先更新反馈，让调试输出看到当前位置 */
+        /* 1.3 濮嬬粓鍏堟洿鏂板弽棣堬紝璁╄皟璇曡緭鍑虹湅鍒板綋鍓嶄綅缃?*/
         position_ctrl_update_feedback(&g_position_ctrl, actual_position);
 
-        /* 1.4 电机未就绪前，不允许遥控器驱动闭环 */
+        /* 1.4 鐢垫満鏈氨缁墠锛屼笉鍏佽閬ユ帶鍣ㄩ┍鍔ㄩ棴鐜?*/
         if (g_control_armed == 0U) {
           g_target_position_rad = actual_position;
           position_ctrl_set_target(&g_position_ctrl, g_target_position_rad);
@@ -175,17 +175,17 @@ int main(void) {
             g_control_armed = 1U;
           }
         } else {
-          /* 1.5 电机就绪后，才允许遥控器更新目标位置 */
+          /* 1.5 鐢垫満灏辩华鍚庯紝鎵嶅厑璁搁仴鎺у櫒鏇存柊鐩爣浣嶇疆 */
           if (AX_SBUS_GetRxData(rc_channels)) {
             Update_Target_Position_From_Remote(rc_channels[0]);
           }
 
           position_ctrl_set_target(&g_position_ctrl, g_target_position_rad);
 
-          /* 1.6 运行位置控制 (输出速度指令) */
+          /* 1.6 杩愯浣嶇疆鎺у埗 (杈撳嚭閫熷害鎸囦护) */
           float cmd_speed = position_ctrl_run(&g_position_ctrl);
 
-          /* 1.7 发送速度指令到电机 */
+          /* 1.7 鍙戦€侀€熷害鎸囦护鍒扮數鏈?*/
           motor_ctrl_set_speed(cmd_speed, 2.0f);
         }
       } else {
@@ -194,52 +194,55 @@ int main(void) {
     }
 
     /* ==========================================================
-     * 2. 电机通信任务 (20ms周期)
+     * 2. 鐢垫満閫氫俊浠诲姟 (20ms鍛ㄦ湡)
      * ========================================================== */
     if (now - last_motor_tick >= 20) {
       last_motor_tick = now;
       motor_ctrl_task();
     }
-    
+
     /* ==========================================================
-     * 3. 失控保护检查
+     * 3. 澶辨帶淇濇姢妫€鏌?
      * ========================================================== */
     uint8_t failsafe, frame_lost;
     AX_SBUS_GetFlags(&failsafe, &frame_lost);
     if (failsafe) {
-      /* 失控保护: 目标位置设为当前位置，电机停止 */
+      /* 澶辨帶淇濇姢: 鐩爣浣嶇疆璁句负褰撳墠浣嶇疆锛岀數鏈哄仠姝?*/
       g_target_position_rad = motor_position_get_rad(&g_motor_pos_unwrap);
     }
-    
+
     /* ==========================================================
-     * 4. 调试输出 (100ms周期, VOFA+格式)
+     * 4. 璋冭瘯杈撳嚭 (100ms鍛ㄦ湡, VOFA+鏍煎紡)
      * ========================================================== */
     if (now - last_print_tick >= 100) {
       last_print_tick = now;
-      
+
       float target_rad = position_ctrl_get_target(&g_position_ctrl);
       float actual_rad = position_ctrl_get_actual(&g_position_ctrl);
       float error_rad = target_rad - actual_rad;
-      
-      /* 诊断信息：检查电机初始化状态和CAN通信 */
+
+      /* 璇婃柇淇℃伅锛氭鏌ョ數鏈哄垵濮嬪寲鐘舵€佸拰CAN閫氫俊 */
       extern volatile uint8_t g_motor_setup_done;
       extern volatile uint8_t g_motor_rx_seen;
       extern volatile uint8_t g_can_tx_stalled;
-      
-      /* VOFA+ FireWater协议: 目标位置,实际位置,误差,输出速度,初始化状态,收到反馈,CAN卡住\n */
+
+      /* VOFA+ FireWater鍗忚: 鐩爣浣嶇疆,瀹為檯浣嶇疆,璇樊,杈撳嚭閫熷害,鍒濆鍖栫姸鎬?鏀跺埌鍙嶉,CAN鍗′綇,鍘熷缂栫爜鍣ㄥ€糪n */
       char buf[120];
+      uint16_t raw_encoder = motor_ctrl_get_raw_encoder(0);
+      int32_t raw_signed = (int32_t)raw_encoder - 32768;
       int len = snprintf(buf, sizeof(buf),
-                        "%d,%d,%d,%d,%d,%d,%d\n",
+                        "%d,%d,%d,%d,%d,%d,%d,%ld\n",
                         (int)(target_rad * 1000),
                         (int)(actual_rad * 1000),
                         (int)(error_rad * 1000),
                         (int)(g_position_ctrl.output_vel * 1000),
                         (int)g_motor_setup_done,
                         (int)g_motor_rx_seen,
-                        (int)g_can_tx_stalled);
+                        (int)g_can_tx_stalled,
+                        (long)raw_signed);
       HAL_UART_Transmit(&huart1, (uint8_t*)buf, len, 50);
     }
-    
+
     /* USER CODE END 3 */
   }
 }
@@ -290,20 +293,20 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 static void Update_Target_Position_From_Remote(uint16_t sbus_ch0)
-  {
-    float stick = (float)sbus_ch0 - 992.0f;  /* -512 ~ +512 */
+{
+  float stick = (float)sbus_ch0 - 992.0f;  /* -512 ~ +512 */
 
-    /* 死区检查 */
-    if (stick > -POS_CTRL_DEADZONE && stick < POS_CTRL_DEADZONE) {
-      return;  /* 中位: 不改变目标位置 */
-    }
+  /* 姝诲尯妫€鏌?*/
+  if (stick > -POS_CTRL_DEADZONE && stick < POS_CTRL_DEADZONE) {
+    return;  /* 涓綅: 涓嶆敼鍙樼洰鏍囦綅缃?*/
+  }
 
-    /* 计算位置增量 */
-    float stick_norm = stick / 500.0f;  /* 归一化到约 ±1.0 */
-    float delta = stick_norm * POS_CTRL_SENSITIVITY;  /* 增量 (rad) */
+  /* 璁＄畻浣嶇疆澧為噺 */
+  float stick_norm = stick / 500.0f;  /* 褰掍竴鍖栧埌绾?卤1.0 */
+  float delta = stick_norm * POS_CTRL_SENSITIVITY;  /* 澧為噺 (rad) */
 
-    /* 应用到目标位置 */
-    g_target_position_rad += delta;
+  /* 搴旂敤鍒扮洰鏍囦綅缃?*/
+  g_target_position_rad += delta;
 }
 
 /* USER CODE END 4 */
