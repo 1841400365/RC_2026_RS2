@@ -9,3 +9,4 @@ cmake-build-debug/
 
 # Local scratch and backups
 tmp/
+.worktrees/
