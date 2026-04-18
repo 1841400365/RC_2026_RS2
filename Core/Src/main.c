@@ -17,7 +17,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "app/rc_app.h"
+#include "motor_control.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -79,18 +79,19 @@ int main(void)
   MX_USART3_UART_Init();
 
   /* USER CODE BEGIN 2 */
-  rc_app_init();
+  rs_motor_driver_init();
+  motor_enable_chk(0);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    rc_app_run();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    /* 应用层调度由 rc_app_run() 统一负责。 */
+
+
     /* USER CODE END 3 */
   }
 }

@@ -1,5 +1,4 @@
 #include "debug_uart.h"
-#include "comm/rc_host_cmd.h"
 #include <stdarg.h>
 #include <string.h>
 #include <stdbool.h>
@@ -113,7 +112,6 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 {
     if (huart == &huart1) {
-        rc_host_cmd_process_uart_error(huart);
         tx_error_count++;
         HAL_UART_DMAStop(&huart1);
         tx_dma_busy = false;

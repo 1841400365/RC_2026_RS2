@@ -23,7 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ax_sbus_c.h"
-#include "motor_ctrl.h"
+#include "motor_control.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -241,8 +241,7 @@ void CAN1_RX0_IRQHandler(void)
   /* USER CODE END CAN1_RX0_IRQn 0 */
   HAL_CAN_IRQHandler(&hcan1);
   /* USER CODE BEGIN CAN1_RX0_IRQn 1 */
-  /* 电机控制 CAN 接收处理 */
-  motor_ctrl_on_can_rx(&hcan1);
+  motor_on_can_rx(&hcan1);
   /* USER CODE END CAN1_RX0_IRQn 1 */
 }
 

@@ -49,19 +49,12 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
         RS/Robstride01.cpp
-        RC/src/motor_ctrl.cpp
-        RC/src/motor_position.cpp
-        RC/src/position_ctrl.cpp
         RC/src/ax_sbus_c.c
         RC/src/debug_uart.c
-        RC/src/app/rc_app.c
-        RC/src/app/rc_zero_test.c
-        RC/src/comm/rc_host_cmd.c
-        RC/src/config/rc_zero_ref_store.c
-        RC/src/input/rc_remote.c
-        RC/src/debug/rc_telemetry.c
         RC/src/BMI088driver.c
         RC/src/BMI088Middleware.c
+        RC/src/pid.c
+        RC/src/motor_control.cpp
 
 )
 

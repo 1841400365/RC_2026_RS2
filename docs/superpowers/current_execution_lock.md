@@ -3,26 +3,37 @@
 本文件用于固化“当前阶段”的直接执行约束。  
 它不是长期规则总表，而是当前会话和后续同阶段会话必须优先服从的执行锁。
 
+> [阶段切换说明 | 2026-04-15]
+> 用户已明确要求切换为“边走边计划”模式。  
+> 从本次会话开始，本文件内所有“严格按固定 `spec + implementation plan` 直接落地”的强制条款，统一降级为历史参考，不再作为当前硬约束。
+
 当前阶段定义：
-- 进入“执行落地计划”阶段
-- 不再继续审阅和修订计划文档
-- 不回到 `brainstorming / writing-plans`
-- 当前任务是：严格按已有 `spec + implementation plan` 真正落地代码，而不是重新设计方案
+- 进入“边走边计划”阶段
+- 允许根据代码现状、上板反馈和即时任务滚动修订短计划
+- 保留历史 `spec / implementation plan` 作为背景参考，不作为当前硬执行基线
+- 当前任务是：优先按用户最新指令推进可验证的最小闭环改动
 
 当前唯一执行基线：
+- `AGENTS.md`
+- `GEMINI.md`
+- `docs/项目待办.md`
+- 用户当前回合明确指令
+<!-- 已暂停硬基线（按 2026-04-15 用户指令注释）：
 - 设计规格书：
   `E:/project/stm32/TWO/RC_2026_RS2/docs/superpowers/specs/2026-04-10-sbus-stand-design.md`
 - 落地计划：
   `E:/project/stm32/TWO/RC_2026_RS2/docs/superpowers/plans/2026-04-11-sbus-stand-stage1-implementation.md`
+-->
 
-若使用仓库内 skill，执行主线固定为：
-- `using-git-worktrees -> executing-plans -> verification-before-completion`
+若使用仓库内 skill，执行主线改为按任务选择：
+- `using-git-worktrees`（按需）
+- `brainstorming`（需要新增设计/改行为时）
+- `verification-before-completion`
 
 除本文件另有明确细化外，其余规则继续完整继承：
 - `AGENTS.md`
 - `GEMINI.md`
-- 当前 `spec`
-- 当前 `implementation plan`
+- `docs/项目待办.md`
 
 ## 1. 启动检查
 

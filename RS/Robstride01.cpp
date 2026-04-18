@@ -11,8 +11,6 @@
  #define T_MIN -17.0f
  #define T_MAX 17.0f
 
-uint32_t Mailbox; // 定义邮箱变量
-
 /*******************************************************************************
 * @功能     		: RobStride电机实例化的构造函数
 * @参数         : CAN ID
@@ -21,6 +19,7 @@ uint32_t Mailbox; // 定义邮箱变量
 *******************************************************************************/
 RobStride_Motor::RobStride_Motor(uint8_t CAN_Id, bool MIT_mode)
 {
+	mailbox = 0;
 	CAN_ID = CAN_Id;	
 	Master_CAN_ID = 0xFD;	
 	Motor_Set_All.set_motor_mode = move_control_mode;
@@ -29,6 +28,7 @@ RobStride_Motor::RobStride_Motor(uint8_t CAN_Id, bool MIT_mode)
 }
 RobStride_Motor::RobStride_Motor(float (*Offset_MotoFunc)(float Motor_Tar) , uint8_t CAN_Id, bool MIT_mode)
 {
+	mailbox = 0;
 	CAN_ID = CAN_Id;	
 	Master_CAN_ID = 0xFD;	
 	Motor_Set_All.set_motor_mode = move_control_mode;
@@ -218,7 +218,7 @@ void RobStride_Motor::RobStride_Get_CAN_ID()
 		TxMessage.RTR = CAN_RTR_DATA;
 		TxMessage.DLC = 8;
 		TxMessage.ExtId = Communication_Type_Get_ID<<24|Master_CAN_ID <<8|CAN_ID;
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 /*******************************************************************************
 * @功能     		: RobStride电机运控模式  （通信类型1）
@@ -262,7 +262,7 @@ void RobStride_Motor::RobStride_Motor_move_control(float Torque, float Angle, fl
 	txdata[5] = float_to_uint(Motor_Set_All.set_Kp,KP_MIN, KP_MAX, 16); 
 	txdata[6] = float_to_uint(Motor_Set_All.set_Kd,KD_MIN, KD_MAX, 16)>>8; 
 	txdata[7] = float_to_uint(Motor_Set_All.set_Kd,KD_MIN, KD_MAX, 16); 
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 //MIT模式使能
 void RobStride_Motor::RobStride_Motor_MIT_Enable()
@@ -280,7 +280,7 @@ void RobStride_Motor::RobStride_Motor_MIT_Enable()
 	txdata[5] = 0xFF;
 	txdata[6] = 0xFF;
 	txdata[7] = 0xFC;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox);
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox);
 }
 
 //MIT模式失能
@@ -299,7 +299,7 @@ void RobStride_Motor::RobStride_Motor_MIT_Disable()
 	txdata[5] = 0xFF;
 	txdata[6] = 0xFF;
 	txdata[7] = 0xFD;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox);
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox);
 }
 
 //MIT模式清除或检查错误
@@ -319,7 +319,7 @@ void RobStride_Motor::RobStride_Motor_MIT_ClearOrCheckError(uint8_t F_CMD)
 	txdata[5] = 0xFF;
 	txdata[6] = F_CMD;
 	txdata[7] = 0xFB;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 
 //MIT设置电机运行模式
@@ -339,7 +339,7 @@ void RobStride_Motor::RobStride_Motor_MIT_SetMotorType(uint8_t F_CMD)
 	txdata[5] = 0xFF;
 	txdata[6] = F_CMD;
 	txdata[7] = 0xFC;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 
 //MIT设置电机ID
@@ -359,7 +359,7 @@ void RobStride_Motor::RobStride_Motor_MIT_SetMotorId(uint8_t F_CMD)
 	txdata[5] = 0xFF;
 	txdata[6] = F_CMD;
 	txdata[7] = 0x01;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 
 
@@ -381,7 +381,7 @@ void RobStride_Motor::RobStride_Motor_MIT_Control(float Angle, float Speed, floa
 	txdata[5] = float_to_uint(Kd, KD_MIN, KD_MAX, 12)>>4;
 	txdata[6] = float_to_uint(Kd, KD_MIN, KD_MAX, 12)<<4 | float_to_uint(Torque, T_MIN, T_MAX, 12)>>8;
 	txdata[7] = float_to_uint(Torque, T_MIN, T_MAX, 12);
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 
 //MIT位置模式
@@ -395,7 +395,7 @@ void RobStride_Motor::RobStride_Motor_MIT_PositionControl(float position_rad, fl
 	txMsg.DLC = 8; 	//设置数据长度
 	memcpy(&txdata[0], &position_rad, 4); 	//将位置数据复制到发送数据数组中
 	memcpy(&txdata[4], &speed_rad_per_s, 4); 	//将速度数据复制到发送数据数组中
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 // MIT模式速度控制实现
 void RobStride_Motor::RobStride_Motor_MIT_SpeedControl(float speed_rad_per_s, float current_limit)
@@ -408,7 +408,7 @@ void RobStride_Motor::RobStride_Motor_MIT_SpeedControl(float speed_rad_per_s, fl
 	txMsg.DLC = 8; 	//设置数据长度
 	memcpy(&txdata[0], &speed_rad_per_s, 4);
 	memcpy(&txdata[4], &current_limit, 4);
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox);
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox);
 }
 
 //MIT零点设置模式
@@ -428,7 +428,7 @@ void RobStride_Motor::RobStride_Motor_MIT_SetZeroPos()
 	txdata[5] = 0xFF;
 	txdata[6] = 0xFF;
 	txdata[7] = 0xFE;
-	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &Mailbox); 	//发送CAN消息
+	HAL_CAN_AddTxMessage(&hcan, &txMsg, txdata, &mailbox); 	//发送CAN消息
 }
 
 /*******************************************************************************
@@ -559,7 +559,7 @@ void RobStride_Motor::Enable_Motor()
 		TxMessage.RTR = CAN_RTR_DATA;
 		TxMessage.DLC = 8;
 		TxMessage.ExtId = Communication_Type_MotorEnable<<24|Master_CAN_ID<<8|CAN_ID;
-		HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+		HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 	}
 }
 /*******************************************************************************
@@ -584,7 +584,7 @@ void RobStride_Motor::Disenable_Motor(uint8_t clear_error)
 		TxMessage.RTR = CAN_RTR_DATA;
 		TxMessage.DLC = 8;
 		TxMessage.ExtId = Communication_Type_MotorStop<<24|Master_CAN_ID<<8|CAN_ID;
-		HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+		HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 		Set_RobStride_Motor_parameter(0X7005, move_control_mode, Set_mode);
 	}
 
@@ -621,7 +621,7 @@ void RobStride_Motor::Set_RobStride_Motor_parameter(uint16_t Index, float Value,
 		txdata[6] = 0x00;	
 		txdata[7] = 0x00;	
 	}
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 /*******************************************************************************
 * @功能     		: RobStride电机单个参数读取 （通信类型17）
@@ -639,7 +639,7 @@ void RobStride_Motor::Get_RobStride_Motor_parameter(uint16_t Index)
 	TxMessage.RTR = CAN_RTR_DATA;
 	TxMessage.DLC = 8;
 	TxMessage.ExtId = Communication_Type_GetSingleParameter<<24|Master_CAN_ID<<8|CAN_ID;
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 /*******************************************************************************
 * @功能     		: RobStride电机设置CAN_ID （通信类型7）
@@ -656,7 +656,7 @@ void RobStride_Motor::Set_CAN_ID(uint8_t Set_CAN_ID)
 	TxMessage.RTR = CAN_RTR_DATA;
 	TxMessage.DLC = 8;
 	TxMessage.ExtId = Communication_Type_Can_ID<<24|Set_CAN_ID<<16|Master_CAN_ID<<8|CAN_ID;
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 /*******************************************************************************
 * @功能     		: RobStride电机设置机械零点 （通信类型6）
@@ -674,7 +674,7 @@ void RobStride_Motor::Set_ZeroPos()
 	TxMessage.DLC = 8;
 	TxMessage.ExtId = Communication_Type_SetPosZero<<24|Master_CAN_ID<<8|CAN_ID;
 	txdata[0] = 1;
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 	Enable_Motor();
 }
 
@@ -700,7 +700,7 @@ void RobStride_Motor::RobStride_Motor_MotorDataSave()
 	txdata[5] = 0x06;
 	txdata[6] = 0x07;
 	txdata[7] = 0x08;
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 
 /*******************************************************************************
@@ -728,7 +728,7 @@ void RobStride_Motor::RobStride_Motor_BaudRateChange(uint8_t F_CMD)
 	txdata[5] = 0x06;
 	txdata[6] = F_CMD;
 	txdata[7] = 0x08;	//这一字节无所谓，填什么都可以，这里写的是0x08
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 
 /*******************************************************************************
@@ -754,7 +754,7 @@ void RobStride_Motor::RobStride_Motor_ProactiveEscalationSet(uint8_t F_CMD)
 	txdata[5] = 0x06;
 	txdata[6] = F_CMD;
 	txdata[7] = 0x08;	//这一字节无所谓，填什么都可以，这里写的是0x08
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 
 /*******************************************************************************
@@ -781,7 +781,7 @@ void RobStride_Motor::RobStride_Motor_MIT_MotorModeSet(uint8_t F_CMD)
 	txdata[5] = 0xFF;
 	txdata[6] = F_CMD;
 	txdata[7] = 0xFD;	//这一字节无所谓，填什么都可以，这里写的是0x08
-  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
 }
 
 
@@ -826,5 +826,11 @@ void RobStride_Motor::RobStride_Motor_MotorModeSet(uint8_t F_CMD)
 	txdata[5] = 0x06;
 	txdata[6] = F_CMD;
 	txdata[7] = 0x08;	//这个一位随便填，此处填0x08
-  	HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &Mailbox); // 发送CAN消息
+  	HAL_CAN_AddTxMessage(&hcan, &TxMessage, txdata, &mailbox); // 发送CAN消息
+}
+
+//琚海峰
+uint32_t RobStride_Motor::get_tx_mailbox(void) const
+{
+	return mailbox;  // 只读，不修改，符合 const
 }

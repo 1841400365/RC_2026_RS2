@@ -105,7 +105,8 @@ enum MIT_TYPE
 //RobStride_Motor电机
 class RobStride_Motor
 {
-private:		
+private:
+	uint32_t mailbox;       //琚海峰：获取发送返回
 	uint8_t CAN_ID;						//CAN ID   (默认127(0x7f) 可以通过上位机和通信类型1查看)
 	uint64_t Unique_ID;					//64位MCU唯一标识符
 	uint16_t Master_CAN_ID;		//主机ID  （会在初始化函数中设定为0x1F）
@@ -159,6 +160,10 @@ public:
 	void RobStride_Motor_BaudRateChange(uint8_t F_CMD);
 	void RobStride_Motor_ProactiveEscalationSet(uint8_t F_CMD);
 	void RobStride_Motor_MIT_MotorModeSet(uint8_t F_CMD);
+
+	//琚海峰
+	uint32_t get_tx_mailbox(void) const;
+
 };
 
 

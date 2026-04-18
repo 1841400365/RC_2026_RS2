@@ -3,7 +3,10 @@
   <component name="Encoding">
     <file url="file://D:/桌面/Desktop/Corgi_for_ROBOCON-main/Corgi_for_ROBOCON-main/corgi/My/action.c" charset="GBK" />
     <file url="file://D:/桌面/Desktop/Corgi_for_ROBOCON-main/Corgi_for_ROBOCON-main/corgi/My/fsm.c" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/RC/inc/pid.h" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/RC/src/pid.c" charset="GBK" />
     <file url="file://$PROJECT_DIR$/RS/Robstride.h" charset="GBK" />
     <file url="file://$PROJECT_DIR$/RS/Robstride01.cpp" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/codex_backup/speed_diag2_20260329_004710/Robstride01.cpp" charset="GBK" />
   </component>
 </project>
