@@ -17,6 +17,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "fl_link_test.h"
 #include "motor_control.h"
 /* USER CODE END Includes */
 
@@ -35,6 +36,10 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+/* g_1ms_ms: 最近一次 1ms 调度时刻。 */
+static uint32_t g_1ms_ms = 0U;
+/* g_10ms_ms: 最近一次 10ms 调度时刻。 */
+static uint32_t g_10ms_ms = 0U;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -50,8 +55,7 @@ void SystemClock_Config(void);
   * @brief  The application entry point.
   * @retval int
   */
-int main(void)
-{
+int main(void) {
   /* USER CODE BEGIN 1 */
   /* USER CODE END 1 */
 
@@ -79,8 +83,11 @@ int main(void)
   MX_USART3_UART_Init();
 
   /* USER CODE BEGIN 2 */
-  rs_motor_driver_init();
-  motor_enable_chk(0);
+  motor_control_init();
+  fl_link_test_init();
+  fl_gait_test_init();
+  g_1ms_ms = HAL_GetTick();
+  g_10ms_ms = HAL_GetTick();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -90,7 +97,20 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    /* now_ms: 当前系统 tick。 */
+    uint32_t now_ms = HAL_GetTick();
 
+    if ((now_ms - g_1ms_ms) >= 1U) {
+      g_1ms_ms = now_ms;
+      motor_control_step_1ms(now_ms);
+    }
+
+    if ((now_ms - g_10ms_ms) >= 10U) {
+      g_10ms_ms = now_ms;
+      motor_control_step_10ms(now_ms);
+    }
+
+    fl_gait_test_step();
 
     /* USER CODE END 3 */
   }

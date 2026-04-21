@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(cmake --build --preset Debug)",
-      "WebSearch"
+      "WebSearch",
+      "Skill(update-config)"
     ]
   }
 }

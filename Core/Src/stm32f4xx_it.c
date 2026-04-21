@@ -23,7 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ax_sbus_c.h"
-#include "motor_control.h"
+#include "can_receive.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -241,7 +241,6 @@ void CAN1_RX0_IRQHandler(void)
   /* USER CODE END CAN1_RX0_IRQn 0 */
   HAL_CAN_IRQHandler(&hcan1);
   /* USER CODE BEGIN CAN1_RX0_IRQn 1 */
-  motor_on_can_rx(&hcan1);
   /* USER CODE END CAN1_RX0_IRQn 1 */
 }
 
@@ -304,5 +303,15 @@ void DMA2_Stream7_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+  /*
+   * 这里改成走 HAL 的 FIFO0 回调。
+   * 作用是让接收调度层挂在 HAL 约定的收包入口上，
+   * 后面继续维护时更容易看清“中断入口”和“业务分发入口”的边界。
+   */
+  can_receive_on_irq(hcan);
+}
 
 /* USER CODE END 1 */
