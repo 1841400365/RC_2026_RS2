@@ -2,73 +2,104 @@
 // Created by MECHREVO on 2026/4/20.
 //
 
-
-
 #include "motion_calculation.h"
 #include <math.h>
 
 /*
- * FL 单腿几何参数
+ * 当前工程四条腿共用同一套几何长度。
  * l1：主动轴 -> 中间转轴
  * l2：中间转轴 -> 闭链底点
  * 单位：m
  */
-static const float FL_L1_M = 0.150f;
-static const float FL_L2_M = 0.245f;
+static const float LEG_L1_M = 0.150f;
+static const float LEG_L2_M = 0.245f;
 
 /*
- * FL 电机方向参数
- * 作用：
- * - 把电机原始角统一映射到项目定义的软件关节角
- * - 当前约定：a 为负方向，b 为正方向
+ * 四条腿的静态标定配置表。
+ * 这是 raw/q/th 映射的唯一真相源。
  */
-static const float FL_DIR_A = -1.0f;
-static const float FL_DIR_B = 1.0f;
-
-/*
- * FL 软件零位对应的原始角
- * 含义：
- * - 当 raw_a = FL_RAW_ZERO_A_RAD 时，q_a = 0
- * - 当 raw_b = FL_RAW_ZERO_B_RAD 时，q_b = 0
- * 单位：rad
- */
-static const float FL_RAW_ZERO_A_RAD = 0.7363f;
-static const float FL_RAW_ZERO_B_RAD = 0.7697f;
-
-/*
- * FL 软件关节零位
- * 当前约定：
- * - 软件零位直接定义成 0 rad
- * - 后续若需要改成其他参考值，也只改这里
- */
-static const float FL_Q_ZERO_A_RAD = 0.0f;
-static const float FL_Q_ZERO_B_RAD = 0.0f;
-
-/*
- * FL 软件零位对应的固定几何偏角
- * 基准方向：
- * - 单腿局部坐标的 z+，也就是竖直向下
- * 符号约定：
- * - 朝头偏为正
- * - 朝尾偏为负
- *
- * 当前实测：
- * - a 在软件零位时偏尾 49.2°
- * - b 在软件零位时偏头 49.2°
- *
- * 49.2° = 0.8587 rad
- */
-static const float FL_TH_A0_RAD = -0.8587f;
-static const float FL_TH_B0_RAD = 0.8587f;
+static const leg_cfg_t g_leg_cfgs[] = {
+    {
+        LEG_ID_FL,
+        4U,
+        3U,
+        -1.0f,
+        1.0f,
+        0.7363f,
+        0.7697f,
+        0.0f,
+        0.0f,
+        -0.8587f,
+        0.8587f,
+        LEG_BRANCH_POS
+    },
+    {
+        LEG_ID_FR,
+        2U,
+        1U,
+        -1.0f,
+        1.0f,
+        0.6761f,
+        0.6439f,
+        0.0f,
+        0.0f,
+        -0.8587f,
+        0.8587f,
+        LEG_BRANCH_POS
+    },
+    {
+        LEG_ID_RL,
+        5U,
+        6U,
+        -1.0f,
+        1.0f,
+        0.7164f,
+        0.4156f,
+        0.0f,
+        0.0f,
+        -0.8587f,
+        0.8587f,
+        LEG_BRANCH_POS
+    },
+    {
+        LEG_ID_RR,
+        7U,
+        8U,
+        -1.0f,
+        1.0f,
+        0.8441f,
+        0.4962f,
+        0.0f,
+        0.0f,
+        -0.8587f,
+        0.8587f,
+        LEG_BRANCH_POS
+    }
+};
 
 /*
  * 常用数学常量
  * PI / 2PI：给角度归一化用
  * EPS：给浮点比较和边界容差用
  */
-static const float FL_PI = 3.1415926f;
-static const float FL_2PI = 6.2831852f;
-static const float FL_EPS = 1e-6f;
+static const float LEG_PI = 3.1415926f;
+static const float LEG_2PI = 6.2831852f;
+static const float LEG_EPS = 1e-6f;
+
+const leg_cfg_t *leg_get_cfg(leg_id_t leg_id)
+{
+    uint32_t i = 0U;   /* 配置表下标 */
+
+    for (i = 0U; i < (sizeof(g_leg_cfgs) / sizeof(g_leg_cfgs[0])); i++)
+    {
+        if (g_leg_cfgs[i].leg_id == leg_id)
+        {
+            return &g_leg_cfgs[i];
+        }
+    }
+
+    return 0;
+}
 
 /*
  * 求平方
@@ -76,7 +107,7 @@ static const float FL_EPS = 1e-6f;
  * - 少写重复乘法
  * - 保持公式更直观
  */
-static float fl_sq(float v)
+static float leg_sq(float v)
 {
     return v * v;
 }
@@ -87,16 +118,16 @@ static float fl_sq(float v)
  * - 避免两个角度明明很接近，
  *   但因为跨过 pi 边界而被误判成差很大
  */
-static float fl_norm_ang(float ang_rad)
+static float leg_norm_ang(float ang_rad)
 {
-    while (ang_rad > FL_PI)
+    while (ang_rad > LEG_PI)
     {
-        ang_rad -= FL_2PI;
+        ang_rad -= LEG_2PI;
     }
 
-    while (ang_rad < -FL_PI)
+    while (ang_rad < -LEG_PI)
     {
-        ang_rad += FL_2PI;
+        ang_rad += LEG_2PI;
     }
 
     return ang_rad;
@@ -107,11 +138,11 @@ static float fl_norm_ang(float ang_rad)
  * 作用：
  * - 给 IK 选 a/b 对应膝点时做“哪个更接近参考方向”的判断
  */
-static float fl_ang_err(float a_rad, float b_rad)
+static float leg_ang_err(float a_rad, float b_rad)
 {
     float d_rad;    /* 角度差，先做归一化再取绝对值 */
 
-    d_rad = fl_norm_ang(a_rad - b_rad);
+    d_rad = leg_norm_ang(a_rad - b_rad);
     return fabsf(d_rad);
 }
 
@@ -127,10 +158,10 @@ static float fl_ang_err(float a_rad, float b_rad)
  * - 这是 FK 的基础步骤
  * - 先由连杆角求出两个膝点，再由两个膝点求足端
  */
-static void fl_mid_from_th(float th_rad, float *out_x_m, float *out_z_m)
+static void leg_mid_from_th(float th_rad, float *out_x_m, float *out_z_m)
 {
-    *out_x_m = FL_L1_M * sinf(th_rad);
-    *out_z_m = FL_L1_M * cosf(th_rad);
+    *out_x_m = LEG_L1_M * sinf(th_rad);
+    *out_z_m = LEG_L1_M * cosf(th_rad);
 }
 
 /*
@@ -139,7 +170,7 @@ static void fl_mid_from_th(float th_rad, float *out_x_m, float *out_z_m)
  * 原因：
  * - 当前角度基准不是 x 轴，而是 z+ 方向
  */
-static float fl_th_from_mid(float x_m, float z_m)
+static float leg_th_from_mid(float x_m, float z_m)
 {
     return atan2f(x_m, z_m);
 }
@@ -159,12 +190,12 @@ static float fl_th_from_mid(float x_m, float z_m)
  * - POS 固定选 z 更大的那个交点
  * 因为当前 z+ 朝下，所以这就是“膝下工作分支”
  */
-static bool fl_pick_pos_foot(float ax_m,
-                             float az_m,
-                             float bx_m,
-                             float bz_m,
-                             float *out_x_m,
-                             float *out_z_m)
+static bool leg_pick_pos_foot(float ax_m,
+                              float az_m,
+                              float bx_m,
+                              float bz_m,
+                              float *out_x_m,
+                              float *out_z_m)
 {
     float dx_m;     /* 两个膝点在 x 方向的差值 */
     float dz_m;     /* 两个膝点在 z 方向的差值 */
@@ -183,15 +214,15 @@ static bool fl_pick_pos_foot(float ax_m,
 
     dx_m = bx_m - ax_m;
     dz_m = bz_m - az_m;
-    d2_m = fl_sq(dx_m) + fl_sq(dz_m);
+    d2_m = leg_sq(dx_m) + leg_sq(dz_m);
 
-    if (d2_m <= FL_EPS)
+    if (d2_m <= LEG_EPS)
     {
         return false;
     }
 
     d_m = sqrtf(d2_m);
-    if (d_m > (2.0f * FL_L2_M))
+    if (d_m > (2.0f * LEG_L2_M))
     {
         return false;
     }
@@ -199,10 +230,10 @@ static bool fl_pick_pos_foot(float ax_m,
     mx_m = 0.5f * (ax_m + bx_m);
     mz_m = 0.5f * (az_m + bz_m);
 
-    h2_m = fl_sq(FL_L2_M) - fl_sq(0.5f * d_m);
+    h2_m = leg_sq(LEG_L2_M) - leg_sq(0.5f * d_m);
     if (h2_m < 0.0f)
     {
-        if (h2_m > -FL_EPS)
+        if (h2_m > -LEG_EPS)
         {
             h2_m = 0.0f;
         }
@@ -249,12 +280,12 @@ static bool fl_pick_pos_foot(float ax_m,
  * - 一个更接近 b 的零位方向
  * 后面再用参考方向把它们分给 a / b
  */
-static bool fl_get_mid_pair(float foot_x_m,
-                            float foot_z_m,
-                            float *out_x0_m,
-                            float *out_z0_m,
-                            float *out_x1_m,
-                            float *out_z1_m)
+static bool leg_get_mid_pair(float foot_x_m,
+                             float foot_z_m,
+                             float *out_x0_m,
+                             float *out_z0_m,
+                             float *out_x1_m,
+                             float *out_z1_m)
 {
     float d2_m;     /* 足端点到原点距离的平方 */
     float d_m;      /* 足端点到原点距离 */
@@ -266,30 +297,30 @@ static bool fl_get_mid_pair(float foot_x_m,
     float nx_m;     /* 垂直于 foot 向量的单位法向 x 分量 */
     float nz_m;     /* 垂直于 foot 向量的单位法向 z 分量 */
 
-    d2_m = fl_sq(foot_x_m) + fl_sq(foot_z_m);
-    if (d2_m <= FL_EPS)
+    d2_m = leg_sq(foot_x_m) + leg_sq(foot_z_m);
+    if (d2_m <= LEG_EPS)
     {
         return false;
     }
 
     d_m = sqrtf(d2_m);
 
-    if (d_m > (FL_L1_M + FL_L2_M))
+    if (d_m > (LEG_L1_M + LEG_L2_M))
     {
         return false;
     }
 
-    if (d_m < fabsf(FL_L1_M - FL_L2_M))
+    if (d_m < fabsf(LEG_L1_M - LEG_L2_M))
     {
         return false;
     }
 
-    a_m = (fl_sq(FL_L1_M) - fl_sq(FL_L2_M) + d2_m) / (2.0f * d_m);
+    a_m = (leg_sq(LEG_L1_M) - leg_sq(LEG_L2_M) + d2_m) / (2.0f * d_m);
 
-    h2_m = fl_sq(FL_L1_M) - fl_sq(a_m);
+    h2_m = leg_sq(LEG_L1_M) - leg_sq(a_m);
     if (h2_m < 0.0f)
     {
-        if (h2_m > -FL_EPS)
+        if (h2_m > -LEG_EPS)
         {
             h2_m = 0.0f;
         }
@@ -325,15 +356,16 @@ static bool fl_get_mid_pair(float foot_x_m,
  * - 更稳妥的做法是：看哪个候选膝点更接近 a 的零位方向
  *
  * 当前规则：
- * - 更接近 FL_TH_A0_RAD 的点 -> 分给 a
+ * - 更接近 cfg->th_a0_rad 的点 -> 分给 a
  * - 剩下那个点 -> 分给 b
  */
-static bool fl_pick_mid_pair(float foot_x_m,
-                             float foot_z_m,
-                             float *out_ax_m,
-                             float *out_az_m,
-                             float *out_bx_m,
-                             float *out_bz_m)
+static bool leg_pick_mid_pair(const leg_cfg_t *cfg,
+                              float foot_x_m,
+                              float foot_z_m,
+                              float *out_ax_m,
+                              float *out_az_m,
+                              float *out_bx_m,
+                              float *out_bz_m)
 {
     float x0_m;         /* 候选膝点 0 的 x */
     float z0_m;         /* 候选膝点 0 的 z */
@@ -344,21 +376,22 @@ static bool fl_pick_mid_pair(float foot_x_m,
     float err_a_0_rad;  /* 候选膝点 0 与 a 参考方向的角度误差 */
     float err_a_1_rad;  /* 候选膝点 1 与 a 参考方向的角度误差 */
 
-    if (!fl_get_mid_pair(foot_x_m,
-                         foot_z_m,
-                         &x0_m,
-                         &z0_m,
-                         &x1_m,
-                         &z1_m))
+    if ((cfg == 0) ||
+        !leg_get_mid_pair(foot_x_m,
+                          foot_z_m,
+                          &x0_m,
+                          &z0_m,
+                          &x1_m,
+                          &z1_m))
     {
         return false;
     }
 
-    th0_rad = fl_th_from_mid(x0_m, z0_m);
-    th1_rad = fl_th_from_mid(x1_m, z1_m);
+    th0_rad = leg_th_from_mid(x0_m, z0_m);
+    th1_rad = leg_th_from_mid(x1_m, z1_m);
 
-    err_a_0_rad = fl_ang_err(th0_rad, FL_TH_A0_RAD);
-    err_a_1_rad = fl_ang_err(th1_rad, FL_TH_A0_RAD);
+    err_a_0_rad = leg_ang_err(th0_rad, cfg->th_a0_rad);
+    err_a_1_rad = leg_ang_err(th1_rad, cfg->th_a0_rad);
 
     if (err_a_0_rad <= err_a_1_rad)
     {
@@ -379,46 +412,46 @@ static bool fl_pick_mid_pair(float foot_x_m,
 }
 
 /*
- * FL 原始角 -> 软件关节角
+ * 通用原始角 -> 软件关节角
  * 这是整条链路最前面的一层
  * 后面的 FK/IK 全都基于 q 角工作
  */
-bool fl_raw_to_q(const FlRaw *raw, FlQ *out_q)
+bool leg_raw_to_q(const leg_cfg_t *cfg, const leg_raw_t *raw, leg_q_t *out_q)
 {
-    if ((raw == 0) || (out_q == 0))
+    if ((cfg == 0) || (raw == 0) || (out_q == 0))
     {
         return false;
     }
 
-    out_q->a_rad = FL_DIR_A * (raw->a_rad - FL_RAW_ZERO_A_RAD) + FL_Q_ZERO_A_RAD;
-    out_q->b_rad = FL_DIR_B * (raw->b_rad - FL_RAW_ZERO_B_RAD) + FL_Q_ZERO_B_RAD;
+    out_q->a_rad = cfg->dir_a * (raw->a_rad - cfg->raw_zero_a_rad) + cfg->q_zero_a_rad;
+    out_q->b_rad = cfg->dir_b * (raw->b_rad - cfg->raw_zero_b_rad) + cfg->q_zero_b_rad;
 
     return true;
 }
 
 /*
- * FL 软件关节角 -> 原始角
+ * 通用软件关节角 -> 原始角
  * 这是整条链路最后准备下发电机前的一层
  */
-bool fl_q_to_raw(const FlQ *q, FlRaw *out_raw)
+bool leg_q_to_raw(const leg_cfg_t *cfg, const leg_q_t *q, leg_raw_t *out_raw)
 {
-    if ((q == 0) || (out_raw == 0))
+    if ((cfg == 0) || (q == 0) || (out_raw == 0))
     {
         return false;
     }
 
-    out_raw->a_rad = FL_RAW_ZERO_A_RAD + (q->a_rad - FL_Q_ZERO_A_RAD) / FL_DIR_A;
-    out_raw->b_rad = FL_RAW_ZERO_B_RAD + (q->b_rad - FL_Q_ZERO_B_RAD) / FL_DIR_B;
+    out_raw->a_rad = cfg->raw_zero_a_rad + (q->a_rad - cfg->q_zero_a_rad) / cfg->dir_a;
+    out_raw->b_rad = cfg->raw_zero_b_rad + (q->b_rad - cfg->q_zero_b_rad) / cfg->dir_b;
 
     return true;
 }
 
 /*
- * FL 正运动学
+ * 通用正运动学
  * 链路：
  * q -> 几何角 th -> 两个膝点 -> POS 分支足端点
  */
-bool fl_fk(const FlQ *q, FlPos *out_pos)
+bool leg_fk(const leg_cfg_t *cfg, const leg_q_t *q, leg_pos_t *out_pos)
 {
     float th_a_rad;  /* a 连杆的真实几何角 */
     float th_b_rad;  /* b 连杆的真实几何角 */
@@ -427,7 +460,12 @@ bool fl_fk(const FlQ *q, FlPos *out_pos)
     float bx_m;      /* b 连杆末端膝点的 x */
     float bz_m;      /* b 连杆末端膝点的 z */
 
-    if ((q == 0) || (out_pos == 0))
+    if ((cfg == 0) || (q == 0) || (out_pos == 0))
+    {
+        return false;
+    }
+
+    if (cfg->branch != LEG_BRANCH_POS)
     {
         return false;
     }
@@ -438,26 +476,26 @@ bool fl_fk(const FlQ *q, FlPos *out_pos)
      * - 当前软件零位不是“几何上竖直朝下”
      * - 所以必须加上固定偏角，才能得到真实连杆方向
      */
-    th_a_rad = q->a_rad + FL_TH_A0_RAD;
-    th_b_rad = q->b_rad + FL_TH_B0_RAD;
+    th_a_rad = q->a_rad + cfg->th_a0_rad;
+    th_b_rad = q->b_rad + cfg->th_b0_rad;
 
-    fl_mid_from_th(th_a_rad, &ax_m, &az_m);
-    fl_mid_from_th(th_b_rad, &bx_m, &bz_m);
+    leg_mid_from_th(th_a_rad, &ax_m, &az_m);
+    leg_mid_from_th(th_b_rad, &bx_m, &bz_m);
 
-    return fl_pick_pos_foot(ax_m,
-                            az_m,
-                            bx_m,
-                            bz_m,
-                            &out_pos->x_m,
-                            &out_pos->z_m);
+    return leg_pick_pos_foot(ax_m,
+                             az_m,
+                             bx_m,
+                             bz_m,
+                             &out_pos->x_m,
+                             &out_pos->z_m);
 }
 
 /*
- * FL 逆运动学
+ * 通用逆运动学
  * 链路：
  * 足端点 -> 选 a/b 对应膝点 -> 求几何角 th -> 回软件角 q
  */
-bool fl_ik(const FlPos *pos, FlQ *out_q)
+bool leg_ik(const leg_cfg_t *cfg, const leg_pos_t *pos, leg_q_t *out_q)
 {
     float ax_m;      /* a 连杆对应膝点的 x */
     float az_m;      /* a 连杆对应膝点的 z */
@@ -466,65 +504,100 @@ bool fl_ik(const FlPos *pos, FlQ *out_q)
     float th_a_rad;  /* a 连杆的真实几何角 */
     float th_b_rad;  /* b 连杆的真实几何角 */
 
-    if ((pos == 0) || (out_q == 0))
+    if ((cfg == 0) || (pos == 0) || (out_q == 0))
     {
         return false;
     }
 
-    if (!fl_pick_mid_pair(pos->x_m,
-                          pos->z_m,
-                          &ax_m,
-                          &az_m,
-                          &bx_m,
-                          &bz_m))
+    if (cfg->branch != LEG_BRANCH_POS)
     {
         return false;
     }
 
-    th_a_rad = fl_th_from_mid(ax_m, az_m);
-    th_b_rad = fl_th_from_mid(bx_m, bz_m);
+    if (!leg_pick_mid_pair(cfg,
+                           pos->x_m,
+                           pos->z_m,
+                           &ax_m,
+                           &az_m,
+                           &bx_m,
+                           &bz_m))
+    {
+        return false;
+    }
+
+    th_a_rad = leg_th_from_mid(ax_m, az_m);
+    th_b_rad = leg_th_from_mid(bx_m, bz_m);
 
     /*
      * IK 先得到真实几何角
      * 再减去固定零位偏角，回到软件角
      */
-    out_q->a_rad = th_a_rad - FL_TH_A0_RAD;
-    out_q->b_rad = th_b_rad - FL_TH_B0_RAD;
+    out_q->a_rad = th_a_rad - cfg->th_a0_rad;
+    out_q->b_rad = th_b_rad - cfg->th_b0_rad;
 
     return true;
 }
 
 /*
- * 原始角直接做 FK
+ * 通用原始角直接做 FK
  * 链路：
  * raw -> q -> FK
  */
-bool fl_raw_fk(const FlRaw *raw, FlPos *out_pos)
+bool leg_raw_fk(const leg_cfg_t *cfg, const leg_raw_t *raw, leg_pos_t *out_pos)
 {
-    FlQ q;   /* 由原始角换算得到的软件关节角 */
+    leg_q_t q;   /* 由原始角换算得到的软件关节角 */
 
-    if (!fl_raw_to_q(raw, &q))
+    if (!leg_raw_to_q(cfg, raw, &q))
     {
         return false;
     }
 
-    return fl_fk(&q, out_pos);
+    return leg_fk(cfg, &q, out_pos);
 }
 
 /*
- * 足端目标直接反解到原始角
+ * 通用足端目标直接反解到原始角
  * 链路：
  * xz -> IK -> q -> raw
  */
-bool fl_ik_to_raw(const FlPos *pos, FlRaw *out_raw)
+bool leg_ik_to_raw(const leg_cfg_t *cfg, const leg_pos_t *pos, leg_raw_t *out_raw)
 {
-    FlQ q;   /* IK 得到的软件关节角，再换算成原始角 */
+    leg_q_t q;   /* IK 得到的软件关节角，再换算成原始角 */
 
-    if (!fl_ik(pos, &q))
+    if (!leg_ik(cfg, pos, &q))
     {
         return false;
     }
 
-    return fl_q_to_raw(&q, out_raw);
+    return leg_q_to_raw(cfg, &q, out_raw);
 }
 
+bool fl_raw_to_q(const FlRaw *raw, FlQ *out_q)
+{
+    return leg_raw_to_q(leg_get_cfg(LEG_ID_FL), raw, out_q);
+}
+
+bool fl_q_to_raw(const FlQ *q, FlRaw *out_raw)
+{
+    return leg_q_to_raw(leg_get_cfg(LEG_ID_FL), q, out_raw);
+}
+
+bool fl_fk(const FlQ *q, FlPos *out_pos)
+{
+    return leg_fk(leg_get_cfg(LEG_ID_FL), q, out_pos);
+}
+
+bool fl_ik(const FlPos *pos, FlQ *out_q)
+{
+    return leg_ik(leg_get_cfg(LEG_ID_FL), pos, out_q);
+}
+
+bool fl_raw_fk(const FlRaw *raw, FlPos *out_pos)
+{
+    return leg_raw_fk(leg_get_cfg(LEG_ID_FL), raw, out_pos);
+}
+
+bool fl_ik_to_raw(const FlPos *pos, FlRaw *out_raw)
+{
+    return leg_ik_to_raw(leg_get_cfg(LEG_ID_FL), pos, out_raw);
+}

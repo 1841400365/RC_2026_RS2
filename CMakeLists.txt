@@ -58,7 +58,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         RC/src/motion_calculation.cpp
         RC/src/can_receive.cpp
         RC/src/sbus_test.c
-        RC/src/fl_link_test.c
+        RC/src/diag_fl_rr_gait.c
+        RC/src/diag_gait_test.c
 
 )
 

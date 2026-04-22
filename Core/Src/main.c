@@ -17,7 +17,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "fl_link_test.h"
+#include "diag_gait_test.h"
 #include "motor_control.h"
 /* USER CODE END Includes */
 
@@ -84,8 +84,7 @@ int main(void) {
 
   /* USER CODE BEGIN 2 */
   motor_control_init();
-  fl_link_test_init();
-  fl_gait_test_init();
+  diag_gait_test_init();
   g_1ms_ms = HAL_GetTick();
   g_10ms_ms = HAL_GetTick();
   /* USER CODE END 2 */
@@ -110,7 +109,7 @@ int main(void) {
       motor_control_step_10ms(now_ms);
     }
 
-    fl_gait_test_step();
+    diag_gait_test_step();
 
     /* USER CODE END 3 */
   }

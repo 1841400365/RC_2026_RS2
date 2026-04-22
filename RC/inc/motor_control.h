@@ -24,6 +24,19 @@ typedef enum
 } motor_st_t;
 
 /*
+ * WAIT_FB 子步骤。
+ * 作用：
+ * 1. 先尝试打开主动上报，再使能，再查询模式
+ * 2. 避免一个 10ms 周期里对同一台电机连续塞多帧
+ */
+typedef enum
+{
+    MOTOR_WAIT_FB_ST_PROACTIVE = 0, /* 先开主动上报 */
+    MOTOR_WAIT_FB_ST_EN = 1,        /* 再发使能帧 */
+    MOTOR_WAIT_FB_ST_QRY = 2        /* 最后查 0x7005 run_mode */
+} motor_wait_fb_st_t;
+
+/*
  * 位置控制 bring-up 小状态机。
  * 作用：
  * 1. 把 CSP 切模过程拆成多个小步
@@ -49,7 +62,7 @@ typedef struct
 {
     uint8_t id;         /* 电机 CAN ID */
     uint8_t req_en;     /* 是否请求使能 */
-    uint8_t online;     /* 最近是否收到反馈 */
+    uint8_t online;     /* 最近通信是否在线：最近是否收到任意合法扩展回包 */
     uint8_t ready;      /* 当前是否准备好 */
     uint8_t pat;        /* 运行态 pattern */
     uint8_t mode;       /* 当前 run_mode */
@@ -57,8 +70,13 @@ typedef struct
     motor_st_t st;      /* 当前管理状态 */
     uint32_t cmd_ms;    /* 最近一次发命令时刻 */
     uint32_t qry_ms;    /* 最近一次发查询时刻 */
-    uint32_t rx_ms;     /* 最近一次收到反馈时刻 */
-    uint32_t mode_ms;   /* 最近一次收到 0x7005 回读时刻 */
+    uint32_t rx_ms;     /* 最近一次收到任意合法扩展回包时刻 */
+    uint32_t status_ms; /* 最近一次收到主动上报状态帧(comm=2)时刻 */
+    uint32_t mode_ms;   /* 最近一次收到 0x7005(run_mode) 回读时刻 */
+    motor_wait_fb_st_t wait_fb_st; /* WAIT_FB 子步骤：当前该发使能还是查模式 */
+    uint32_t wait_fb_ms;           /* WAIT_FB 子步骤最近一次动作时刻 */
+    uint8_t last_comm;  /* 最近一次收到的通信类型 */
+    uint16_t last_idx;  /* 最近一次收到的参数索引；非 17 类帧时为 0 */
     float pos_rad;      /* 当前反馈位置 */
     float vel_rad_s;    /* 当前反馈速度 */
     float tor_nm;       /* 当前反馈力矩 */
@@ -66,6 +84,7 @@ typedef struct
     uint8_t pos_req;         /* 是否存在位置控制请求 */
     motor_pos_st_t pos_st;   /* 位置控制小状态机当前步骤 */
     uint32_t pos_ms;         /* 位置状态机最近一次动作时刻 */
+    uint32_t pos_st_ms;      /* 当前位置状态进入时刻，用于卡步超时判断 */
     float tgt_pos_rad;       /* 目标位置，单位 rad */
     float tgt_spd_rad_s;     /* CSP 限速，单位 rad/s */
 } motor_item_t;
@@ -116,7 +135,8 @@ void motor_control_step_1ms(uint32_t now_ms);
  * 当前主要处理：
  * 1. 冷启动等待
  * 2. 非阻塞使能重试
- * 3. 周期查询 run_mode
+ * 3. 位置模式调度
+ * 4. 周期查询 run_mode
  */
 void motor_control_step_10ms(uint32_t now_ms);
 
