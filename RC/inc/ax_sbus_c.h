@@ -14,6 +14,10 @@
 #include "stm32f4xx_hal.h"
 #include "usart.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* SBUS数据定义 */
 #define SBUS_RECV_MAX       25      /* SBUS帧长度: 25字节 */
 #define SBUS_CHANNEL_NUM    16      /* 通道数量: 16个 */
@@ -74,5 +78,9 @@ void AX_SBUS_EnableRxIT(void);
  * @retval 覆盖计数（表示丢了多少帧）
  */
 uint32_t AX_SBUS_GetBufStatus(uint8_t *write_idx, uint8_t *read_idx, uint8_t *ready_flag);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* __AX_SBUS_H */

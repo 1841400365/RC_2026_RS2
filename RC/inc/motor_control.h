@@ -51,7 +51,8 @@ typedef enum
     POS_ST_QRY_MODE = 3, /* 查询 0x7005，确认是否真的切到 5 */
     POS_ST_EN = 4,       /* 模式确认后重新使能电机 */
     POS_ST_SET_SPD = 5,  /* 写 0x7017，设置 CSP 速度限制 */
-    POS_ST_RUN = 6       /* 正常运行态：周期写 0x7016 位置目标 */
+    POS_ST_SET_CUR = 6,  /* 写 0x7018，设置 CSP 电流限制 */
+    POS_ST_RUN = 7       /* 正常运行态：周期写 0x7016 位置目标 */
 } motor_pos_st_t;
 
 /*

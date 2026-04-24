@@ -17,8 +17,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "diag_gait_test.h"
 #include "motor_control.h"
+#include "walking_gait_test.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -84,7 +85,8 @@ int main(void) {
 
   /* USER CODE BEGIN 2 */
   motor_control_init();
-  diag_gait_test_init();
+  walking_gait_test_init();
+
   g_1ms_ms = HAL_GetTick();
   g_10ms_ms = HAL_GetTick();
   /* USER CODE END 2 */
@@ -109,7 +111,7 @@ int main(void) {
       motor_control_step_10ms(now_ms);
     }
 
-    diag_gait_test_step();
+    walking_gait_test_step();
 
     /* USER CODE END 3 */
   }

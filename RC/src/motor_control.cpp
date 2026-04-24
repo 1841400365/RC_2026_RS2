@@ -27,12 +27,15 @@
 #define MOT_QRY_GAP_MS      500U
 #define MOT_COMM_TO_MS      500U
 #define MOT_POS_STEP_MS      10U
+#define MOT_RUN_TX_MS         1U
 #define MOT_POS_STOP_SETTLE_MS 100U
 #define MOT_POS_QRY_TO_MS   300U
 #define MOT_HOST_ID       0xFDU
 #define MOT_RUN_MODE_IDX  0x7005U
 #define MOT_POS_REF_IDX   0x7016U
 #define MOT_CSP_SPD_IDX   0x7017U
+#define MOT_CSP_CUR_IDX   0x7018U
+#define MOT_CSP_CUR_A      7.0f
 #define MOT_TRACE_ON         0U
 
 #if MOT_TRACE_ON
@@ -77,6 +80,13 @@ static uint8_t g_wait_fb_rr_ix = 0U;
  * - 而是按“同一条腿的两台电机”轮询
  */
 static uint8_t g_pos_rr_ix = 0U;
+/*
+ * RUN 态位置参考轮询起点。
+ * 作用：
+ * 1. 让已经进入 POS_ST_RUN 的电机轮流拿到高频位置帧发送机会
+ * 2. 避免每次都从低 ID 开始，导致高 ID 刷新更稀
+ */
+static uint8_t g_run_rr_ix = 0U;
 
 #define MOT_POS_GROUP_NUM 4U
 
@@ -232,7 +242,7 @@ static uint8_t send_stop_only(uint8_t id)
  * 位置状态机切换日志。
  * 作用：
  * 1. 只在位置状态机步骤真的变化时打一条短日志
- * 2. 让上板时能直接看到某台电机卡在 STOP / SET_MODE / QRY_MODE / EN / SET_SPD / RUN 哪一步
+ * 2. 让上板时能直接看到某台电机卡在 STOP / SET_MODE / QRY_MODE / EN / SET_SPD / SET_CUR / RUN 哪一步
  */
 static void set_pos_st_with_log(motor_item_t *it,
                                 motor_pos_st_t next_st,
@@ -457,7 +467,20 @@ static uint8_t step_pos_mode(uint8_t ix, uint32_t now_ms)
     if (it->pos_st == POS_ST_SET_SPD) {
         if (send_set_param_f32(it->id, MOT_CSP_SPD_IDX, it->tgt_spd_rad_s) != 0U) {
             it->pos_ms = now_ms;
-            set_pos_st_with_log(it, POS_ST_RUN, "spd_sent", now_ms);
+            set_pos_st_with_log(it, POS_ST_SET_CUR, "spd_sent", now_ms);
+            return 1U;
+        }
+        return 0U;
+    }
+
+    if (it->pos_st == POS_ST_SET_CUR) {
+        /*
+         * CSP 位置链除了速度上限，还要显式把 0x7018 电流限制写出来。
+         * 下地后支撑腿能不能顶住负载，和这个限制直接相关。
+         */
+        if (send_set_param_f32(it->id, MOT_CSP_CUR_IDX, MOT_CSP_CUR_A) != 0U) {
+            it->pos_ms = now_ms;
+            set_pos_st_with_log(it, POS_ST_RUN, "cur_sent", now_ms);
             return 1U;
         }
         return 0U;
@@ -465,13 +488,11 @@ static uint8_t step_pos_mode(uint8_t ix, uint32_t now_ms)
 
     if (it->pos_st == POS_ST_RUN) {
         /*
-         * 进入 RUN 后，当前位置目标由上层持续更新，
-         * 这里周期性写 0x7016 即可。
+         * RUN 态单独走 1ms 高频轮询。
+         * 原因：
+         * 1. 切模式阶段需要保守调度，RUN 态则需要更高刷新率
+         * 2. 如果 RUN 也继续混在 10ms 轮询里，四条腿同时走时会明显“一帧一帧”
          */
-        if (send_set_param_f32(it->id, MOT_POS_REF_IDX, it->tgt_pos_rad) != 0U) {
-            it->pos_ms = now_ms;
-            return 1U;
-        }
         return 0U;
     }
 
@@ -704,6 +725,71 @@ static void step_pos_mode_rr(uint32_t now_ms)
 }
 
 /*
+ * RUN 态高频位置发送单步。
+ * 作用：
+ * 1. 只处理已经进入 POS_ST_RUN 的电机
+ * 2. 每次最多给 1 台电机发 1 帧位置参考
+ * 3. 让稳态位置控制和切模式阶段解耦
+ */
+static uint8_t step_pos_run(uint8_t ix, uint32_t now_ms)
+{
+    /* it: 当前电机状态项。 */
+    motor_item_t *it = &g_it[ix];
+
+    if (it->req_en == 0U) {
+        return 0U;
+    }
+    if (it->ready == 0U) {
+        return 0U;
+    }
+    if (it->pos_req == 0U) {
+        return 0U;
+    }
+    if (it->pos_st != POS_ST_RUN) {
+        return 0U;
+    }
+
+    /*
+     * RUN 态不需要再等 10ms。
+     * 这里把最小发送间隔收紧到 1ms，
+     * 目标是让四腿同时走时单腿也能保持较高刷新率。
+     */
+    if ((now_ms - it->pos_ms) < MOT_RUN_TX_MS) {
+        return 0U;
+    }
+
+    if (send_set_param_f32(it->id, MOT_POS_REF_IDX, it->tgt_pos_rad) != 0U) {
+        it->pos_ms = now_ms;
+        return 1U;
+    }
+
+    return 0U;
+}
+
+/*
+ * RUN 态高频轮询调度器。
+ * 作用：
+ * 1. 在 1ms 周期里高频轮询 RUN 态电机
+ * 2. 每次只发 1 帧，避免把 3 个邮箱瞬间打满
+ * 3. 先解决整身步态时“位置参考更新过稀”的问题
+ */
+static void step_pos_run_rr(uint32_t now_ms)
+{
+    /* off: 相对轮询偏移。 */
+    uint8_t off = 0U;
+
+    for (off = 0U; off < MOTOR_MAX_NUM; off++) {
+        /* ix: 当前被轮询到的电机下标。 */
+        uint8_t ix = (uint8_t)((g_run_rr_ix + off) % MOTOR_MAX_NUM);
+
+        if (step_pos_run(ix, now_ms) != 0U) {
+            g_run_rr_ix = (uint8_t)((ix + 1U) % MOTOR_MAX_NUM);
+            break;
+        }
+    }
+}
+
+/*
  * WAIT_FB 轮询调度器。
  * 作用：
  * 1. 每个 10ms 周期最多只给 1 台 WAIT_FB 电机发 1 帧
@@ -775,6 +861,7 @@ extern "C" void motor_control_init(void)
     g_mot_dbg.rec_cnt = 0U;
     g_wait_fb_rr_ix = 0U;
     g_pos_rr_ix = 0U;
+    g_run_rr_ix = 0U;
 }
 
 extern "C" void motor_control_req_en(uint8_t id)
@@ -1063,6 +1150,8 @@ extern "C" void motor_control_step_1ms(uint32_t now_ms)
             }
         }
     }
+
+    step_pos_run_rr(now_ms);
 }
 
 extern "C" void motor_control_step_10ms(uint32_t now_ms)

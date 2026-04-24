@@ -60,7 +60,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         RC/src/sbus_test.c
         RC/src/diag_fl_rr_gait.c
         RC/src/diag_gait_test.c
-
+        RC/src/walking_gait.cpp
+        RC/src/walking_gait_test.c
+        RC/src/turn_gait_test.c
 )
 
 # Add include paths
